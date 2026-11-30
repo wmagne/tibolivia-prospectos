@@ -202,6 +202,20 @@ if (args.Contains("--borrar-plantilla-sicoes-anterior"))
     return;
 }
 
+// Manda UNA plantilla de prueba al primer celular autorizado de SICOES (el de gerencia), nunca a un prospecto:
+// sirve para confirmar que Meta ya acepta envíos (por ejemplo, después de cargar la forma de pago).
+if (args.Contains("--probar-whatsapp"))
+{
+    using var scope = app.Services.CreateScope();
+    var sp = scope.ServiceProvider;
+    var destino = Telefonos.Normalizar(sp.GetRequiredService<IOptions<SicoesOptions>>().Value.WhatsAppPermitidos.FirstOrDefault());
+    if (destino is null) { Console.WriteLine("ERR no hay celular autorizado en Sicoes:WhatsAppPermitidos"); return; }
+    var r = await sp.GetRequiredService<IEnviadorWhatsApp>().EnviarPlantillaAsync(destino, ConfiguradorMeta.PlantillaAvisoSicoes, "es",
+        ["Prueba de TI Bolivia", "Mensaje de prueba del sistema de prospectos", "Sin monto (prueba)", "Sin fecha (prueba)"], CancellationToken.None);
+    Console.WriteLine(r.Exito ? $"OK enviado a ...{destino[^4..]} (id {r.ProveedorId})" : $"ERR {r.Error}");
+    return;
+}
+
 // Prueba de solo lectura de la comprobación de correos: verifica una muestra de la base y no marca nada.
 // dotnet TiBolivia.Prospeccion.dll --verificar-correos 200
 if (args.Contains("--verificar-correos"))
