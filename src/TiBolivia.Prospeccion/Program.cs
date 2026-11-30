@@ -299,6 +299,39 @@ if (args.Contains("--responder-pendientes"))
     return;
 }
 
+// WhatsApp de seguimiento (plantilla aprobada "seguimiento_propuesta") a una empresa que YA respondió y pidió que le
+// escriban por WhatsApp, al número que ella indicó. Solo a empresas con una respuesta registrada: no es un envío masivo.
+// dotnet TiBolivia.Prospeccion.dll --whatsapp-seguimiento <idProspecto> <telefono> "<tema>"
+if (args.Contains("--whatsapp-seguimiento"))
+{
+    using var scope = app.Services.CreateScope();
+    var sp = scope.ServiceProvider;
+    var resto = args.SkipWhile(a => a != "--whatsapp-seguimiento").Skip(1).ToArray();
+    var db = sp.GetRequiredService<AppDbContext>();
+    var tel = resto.Length > 1 ? Telefonos.Normalizar(resto[1]) : null;
+    if (resto.Length < 3 || !int.TryParse(resto[0], out var id) || tel is null) { Console.WriteLine("ERR uso: --whatsapp-seguimiento <id> <telefono> \"<tema>\""); return; }
+    var p = await db.Prospectos.FirstOrDefaultAsync(x => x.Id == id);
+    if (p is null || !await db.Mensajes.AnyAsync(m => m.ProspectoId == id && m.Direccion == DireccionMensaje.Entrante))
+    { Console.WriteLine("ERR esa empresa no tiene una respuesta registrada"); return; }
+    if (p.BajaWhatsApp) { Console.WriteLine("ERR la empresa pidió no recibir WhatsApp"); return; }
+    string[] parametros = [AvisoInteresado.Limpio("equipo de " + p.Empresa), AvisoInteresado.Limpio(resto[2]), AvisoInteresado.Limpio(p.Empresa)];
+    var r = await sp.GetRequiredService<IEnviadorWhatsApp>().EnviarPlantillaAsync(tel, "seguimiento_propuesta", "es", parametros, CancellationToken.None);
+    // Las respuestas por WhatsApp se reconocen por el teléfono: se guarda el que la empresa pidió usar.
+    if (r.Exito && p.Telefono != tel)
+    {
+        p.Notas = ((p.Notas ?? "") + $" | Teléfono anterior {p.Telefono}: la empresa pidió que le escriban al WhatsApp {tel}.").Trim(' ', '|');
+        p.Telefono = tel;
+    }
+    db.Mensajes.Add(new Mensaje { ProspectoId = p.Id, Canal = Canal.WhatsApp, Direccion = DireccionMensaje.Saliente,
+        Cuerpo = $"Plantilla seguimiento_propuesta: {string.Join(" | ", parametros)}", Estado = r.Exito ? EstadoMensaje.Enviado : EstadoMensaje.Fallido,
+        ProveedorId = r.ProveedorId, Error = r.Error });
+    db.Interacciones.Add(new Interaccion { ProspectoId = p.Id, Tipo = TipoInteraccion.Sistema,
+        Detalle = r.Exito ? $"WhatsApp de seguimiento enviado al {tel}, que la empresa pidió usar." : $"No salió el WhatsApp de seguimiento: {r.Error}" });
+    await db.SaveChangesAsync();
+    Console.WriteLine(r.Exito ? $"OK WhatsApp enviado a ...{tel[^4..]}" : $"ERR {r.Error}");
+    return;
+}
+
 // Prueba de solo lectura de la comprobación de correos: verifica una muestra de la base y no marca nada.
 // dotnet TiBolivia.Prospeccion.dll --verificar-correos 200
 if (args.Contains("--verificar-correos"))

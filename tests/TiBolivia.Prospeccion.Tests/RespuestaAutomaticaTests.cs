@@ -90,3 +90,17 @@ public class RespuestaAutomaticaTests
         Assert.Empty(correo.Enviados);
     }
 }
+
+public class ContestadoresTests
+{
+    [Theory]
+    [InlineData("¡Gracias por escribirnos! En ASISCO ofrecemos asistencia administrativa. Un miembro de nuestro equipo revisará tu mensaje y responderá a la brevedad; consulte costos en la web.")]
+    [InlineData("Gracias por tu mensaje, te responderemos lo antes posible.")]
+    [InlineData("Le agradecemos por ponerse en contacto con nosotros. Esta es una respuesta automática.")]
+    public void Un_contestador_automatico_no_es_un_pedido_de_demo(string texto) =>
+        Assert.Equal(IntencionRespuesta.Otro, RespuestaAutomatica.Clasificar(texto, "Re: propuesta"));
+
+    [Fact]
+    public void Pedir_informacion_por_WhatsApp_si_es_un_pedido() =>
+        Assert.Equal(IntencionRespuesta.PideDemo, RespuestaAutomatica.Clasificar("Me podria dar mas información al numero de WhatsApp 63597071", "Diagnóstico gratuito - Importadora"));
+}

@@ -20,7 +20,7 @@ on:
         required: true
         default: diagnostico
         type: choice
-        options: [diagnostico, instalar, cambiar-correo, whatsapp-completar, whatsapp-plantillas, whatsapp-plantilla-sicoes, whatsapp-borrar-plantilla-sicoes-anterior, verificar-correos, whatsapp-probar, whatsapp-plantilla-aviso-interesado, responder-pendientes-ensayo, responder-pendientes]
+        options: [diagnostico, instalar, cambiar-correo, whatsapp-completar, whatsapp-plantillas, whatsapp-plantilla-sicoes, whatsapp-borrar-plantilla-sicoes-anterior, verificar-correos, whatsapp-probar, whatsapp-plantilla-aviso-interesado, responder-pendientes-ensayo, responder-pendientes, whatsapp-seguimiento]
       dominio:
         description: Dominio del sistema
         required: true
@@ -31,6 +31,18 @@ on:
         default: admin@tibolivia.com
       correo_nuevo:
         description: "Solo para cambiar-correo: correo nuevo"
+        required: false
+        default: ""
+      prospecto_id:
+        description: "Solo para whatsapp-seguimiento: número de ficha de la empresa"
+        required: false
+        default: ""
+      telefono:
+        description: "Solo para whatsapp-seguimiento: WhatsApp que la empresa pidió usar"
+        required: false
+        default: ""
+      tema:
+        description: "Solo para whatsapp-seguimiento: de qué le escribimos"
         required: false
         default: ""
 
@@ -114,6 +126,18 @@ jobs:
         run: |
           EXTRA=""; [ "$ACCION" = responder-pendientes ] && EXTRA="--aplicar"
           sshpass -e ssh "$USUARIO@$SERVIDOR" "docker exec -e Logging__LogLevel__Default=Warning tibolivia-prospectos-app dotnet TiBolivia.Prospeccion.dll --responder-pendientes $EXTRA 2>&1 | grep -E '^(OK|ERR)'"
+
+      - name: WhatsApp de seguimiento a una empresa que respondió
+        if: env.ACCION == 'whatsapp-seguimiento'
+        env:
+          SSHPASS: ${{ secrets.SERVIDOR_CLAVE_SSH }}
+          ID: ${{ inputs.prospecto_id }}
+          TEL: ${{ inputs.telefono }}
+          TEMA: ${{ inputs.tema }}
+        run: |
+          [[ "$ID" =~ ^[0-9]+$ && "$TEL" =~ ^[0-9+]+$ ]] || { echo "::error::Indique prospecto_id y telefono"; exit 1; }
+          # El tema viaja escapado; el programa solo lo usa como texto de la plantilla.
+          sshpass -e ssh "$USUARIO@$SERVIDOR" "docker exec -e Logging__LogLevel__Default=Warning tibolivia-prospectos-app dotnet TiBolivia.Prospeccion.dll --whatsapp-seguimiento $ID $TEL $(printf '%q' "$TEMA") 2>&1 | grep -E '^(OK|ERR)'"
 
       - name: Probar la comprobación de correos con una muestra (solo lectura)
         if: env.ACCION == 'verificar-correos'

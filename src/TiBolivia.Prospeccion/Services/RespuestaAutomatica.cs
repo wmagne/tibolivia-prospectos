@@ -21,17 +21,25 @@ public class RespuestaAutomatica(AppDbContext db, IEnviadorEmail enviador, Rende
     private static readonly string[] PalabrasDemo =
         ["demo", "demostraci", "reunión", "reunion", "reunirnos", "visita", "visitarnos", "llamar", "llámen", "llamen", "llámeme", "llameme",
          "agendar", "coordinar", "cotiza", "proforma", "precio", "costo", "cuánto", "cuanto", "tarifa", "diagnóstico", "diagnostico",
-         "me interesa", "nos interesa", "interesado", "interesada", "más información", "mas informacion", "más detalles", "mas detalles"];
+         "me interesa", "nos interesa", "interesado", "interesada", "más información", "mas informacion", "mas información", "más informacion", "más detalles", "mas detalles"];
 
     private static readonly string[] PalabrasNoInteresa =
         ["no me interesa", "no nos interesa", "no estamos interesados", "no estoy interesad", "no gracias", "no, gracias", "dar de baja",
          "darme de baja", "no deseo", "no deseamos", "no envíen", "no envien", "no me escriban", "no nos escriban", "eliminar mi correo", "spam"];
+
+    private static readonly string[] FrasesContestador =
+        ["gracias por escribirnos", "gracias por contactarnos", "gracias por tu mensaje", "gracias por su mensaje", "gracias por enviarnos",
+         "gracias por ponerse en contacto", "le agradecemos por ponerse en contacto", "agradecerle por ponerse en contacto", "respuesta automática",
+         "respuesta automatica", "nos pondremos en contacto", "miembro de nuestro equipo", "un funcionario se pondrá", "un funcionario se pondra",
+         "lo antes posible", "hemos recibido su", "hemos recibido tu"];
 
     /// <summary>Qué pide la empresa, mirando solo lo que escribió (no nuestro correo citado debajo) y el asunto.</summary>
     public static IntencionRespuesta Clasificar(string? texto, string? asunto)
     {
         var propio = FichaInteresado.Extracto(texto, 1500).ToLowerInvariant();
         if (PalabrasNoInteresa.Any(propio.Contains)) return IntencionRespuesta.NoInteresa;
+        // Un contestador ("gracias por escribirnos, un asesor le responderá") no pide nada aunque hable de asistencia o precios.
+        if (FrasesContestador.Any(propio.Contains)) return IntencionRespuesta.Otro;
         // El botón "Diagnóstico gratuito" de los correos llega con ese asunto y el cuerpo vacío.
         var a = (asunto ?? "").ToLowerInvariant();
         if (PalabrasDemo.Any(propio.Contains) || a.Contains("diagnóstico gratuito") || a.Contains("diagnostico gratuito")) return IntencionRespuesta.PideDemo;

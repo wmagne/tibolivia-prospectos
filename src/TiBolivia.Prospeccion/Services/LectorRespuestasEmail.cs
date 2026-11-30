@@ -199,13 +199,13 @@ public partial class LectorRespuestasEmail(
 
     private static readonly string[] PideCambioDeCorreo =
         ["correo no activo", "correo ya no está activo", "correo ya no esta activo", "ya no se encuentra activ", "dejará de funcionar",
-         "dejara de funcionar", "nuevo correo", "nuevos correos", "nueva dirección", "nueva direccion", "cambiamos de correo",
+         "dejara de funcionar", "no estará vigente", "no estara vigente", "nuevo correo", "nuevos correos", "nueva dirección", "nueva direccion", "cambiamos de correo",
          "cambio de correo", "reenviar", "reenvíe", "reenvie", "favor escribir a", "favor enviar a", "dirigir su correo", "escríbanos a", "escribanos a"];
 
     /// <summary>Frases de un aviso de casilla dada de baja (respuesta automática), a diferencia de "envíe la propuesta a…", que sí es interés.</summary>
     private static readonly string[] AvisoCasillaInactiva =
         ["correo no activo", "correo ya no está activo", "correo ya no esta activo", "ya no se encuentra activ", "dejará de funcionar",
-         "dejara de funcionar", "cambiamos de correo", "cambio de correo", "ya no está en uso", "ya no esta en uso"];
+         "dejara de funcionar", "no estará vigente", "no estara vigente", "cambiamos de correo", "cambio de correo", "ya no está en uso", "ya no esta en uso"];
 
     private static bool EsSoloAvisoDeCambio(string texto) => AvisoCasillaInactiva.Any(texto.ToLowerInvariant().Contains);
 
@@ -254,7 +254,7 @@ public partial class LectorRespuestasEmail(
     /// <summary>Aplica los pedidos de cambio de correo que llegaron antes de que existiera esta función (una sola vez por mensaje).</summary>
     private async Task<int> RevisarCambiosDeCorreoGuardadosAsync(CancellationToken ct)
     {
-        var desde = tiempo.GetUtcNow().UtcDateTime.AddDays(-30);
+        var desde = tiempo.GetUtcNow().UtcDateTime.AddDays(-60);
         var candidatos = await db.Mensajes
             .Where(m => m.Canal == Canal.Email && m.Direccion == DireccionMensaje.Entrante && m.Estado == EstadoMensaje.Recibido && m.CreadoEn >= desde
                 && m.Cuerpo != null && !db.Interacciones.Any(i => i.ProspectoId == m.ProspectoId && i.Detalle.StartsWith("Cambio de correo")))
