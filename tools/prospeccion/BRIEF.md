@@ -47,10 +47,10 @@ LISTADO por rubro y ciudad de esos directorios y saca de cada página varias emp
 Eso rinde mucho más que los resúmenes del buscador. Usa WebSearch sobre todo para encontrar las URL de esos listados.
 cybo.com y vymaps.com responden 403: no insistas con ellos.
 **Desde el 29/11/2026 hay fuentes nuevas** (autorizadas por gerencia porque los directorios ya rinden poco):
-- www.att.gob.bo → «Nómina de proveedores» (/index.php/en/nomina-de-proveedores-0): ISP, cableras y operadores con licencia. Solo razón social, ciudad y contacto publicado de la empresa.
+- www.att.gob.bo: su «Nómina de proveedores» es de los proveedores de la propia ATT, NO de operadores (comprobado 30/11); úsala solo si buscas operadores en otra sección del sitio.
 - www.anh.gob.bo → talleres de conversión a GNV y estaciones de servicio registrados.
-- www.cainco.org.bo → directorio de socios de la Cámara (empresas de Santa Cruz).
-- www.nexdu.com → directorio de empresas por rubro y ciudad.
+- www.cainco.org.bo no publica directorio de socios (comprobado 30/11): solo sirve para noticias.
+- www.nexdu.com tiene un control anti-bots (403/Cloudflare): no insistas.
 - www.aemp.gob.bo, www.impuestos.gob.bo, www.santacruz.gob.bo → solo para CONFIRMAR normas nuevas (oportunidades), no para sacar empresas.
 - www.eldeber.com.bo, www.larazon.bo → noticias para el agente de oportunidades.
 - www.cre.com.bo, www.gnb.com.bo, www.infomovil.com.bo no respondían el 29/11 (502); bo.todosnegocios.com y bo.eldirectorio.co bloquean (403): pruébalos una vez y si fallan, sigue.
