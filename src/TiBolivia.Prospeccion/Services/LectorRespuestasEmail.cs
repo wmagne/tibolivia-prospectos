@@ -18,6 +18,7 @@ namespace TiBolivia.Prospeccion.Services;
 public partial class LectorRespuestasEmail(
     AppDbContext db,
     AvisoInteresado aviso,
+    RespuestaAutomatica respuesta,
     IOptions<ImapOptions> imapOpciones,
     IOptions<SmtpOptions> smtpOpciones,
     TimeProvider tiempo,
@@ -108,6 +109,7 @@ public partial class LectorRespuestasEmail(
                 db.Interacciones.Add(new Interaccion { ProspectoId = prospecto.Id, Tipo = TipoInteraccion.Sistema, Detalle = "Respondió por correo: " + r.Envelope.Subject });
                 await db.SaveChangesAsync(ct);
                 await aviso.EnviarAsync(prospecto, "correo", r.Envelope.Subject, texto, ct);
+                await respuesta.ResponderAsync(prospecto, r.Envelope.Subject, texto, ct);
             }
             await db.SaveChangesAsync(ct);
             nuevos++;

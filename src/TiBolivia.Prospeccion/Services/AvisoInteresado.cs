@@ -9,34 +9,84 @@ using TiBolivia.Prospeccion.Domain;
 namespace TiBolivia.Prospeccion.Services;
 
 /// <summary>
-/// Avisa por correo al dueño y a gerencia apenas una empresa responde de verdad (no respuestas automáticas).
-/// En ventas, contestar en la primera hora multiplica las chances de cerrar: el reporte de la tarde llega tarde.
+/// Avisa al dueño apenas una empresa responde de verdad (no respuestas automáticas): por correo con la ficha completa
+/// y por WhatsApp a su celular, que es lo que realmente se mira. En ventas, contestar en la primera hora multiplica
+/// las chances de cerrar: el reporte de la tarde llega tarde.
 /// </summary>
-public class AvisoInteresado(AppDbContext db, IEnviadorEmail enviador, IOptions<ReportesOptions> reportes,
-    IOptions<CampanasOptions> campanas, ILogger<AvisoInteresado> log)
+public class AvisoInteresado(AppDbContext db, IEnviadorEmail enviador, IEnviadorWhatsApp whatsApp, IOptions<ReportesOptions> reportes,
+    IOptions<CampanasOptions> campanas, IOptionsMonitor<WhatsAppOptions> opcionesWhatsApp, ILogger<AvisoInteresado> log)
 {
+    /// <summary>Plantilla de utilidad de Meta: aviso interno al comercial, no publicidad.</summary>
+    // Meta no acepta una variable al principio ni al final del texto: por eso la frase de cierre.
+    public const string PlantillaAviso = "tibolivia_aviso_interesado";
+    public const string TextoPlantillaAviso =
+        "Aviso del sistema de prospectos de TI Bolivia. La empresa {{1}} respondió por {{2}}. Lo que escribió: {{3}}. Contacto: {{4}}. Siguiente paso: {{5}}. Recibe este aviso porque es el responsable comercial de TI Bolivia.";
+    public static readonly string[] EjemplosPlantillaAviso =
+        ["Importadora Ejemplo SRL", "correo", "Quisiera una demostración el martes", "+59170000000", "PIDE DEMO O LLAMADA: llámelo hoy"];
+
     public async Task EnviarAsync(Prospecto p, string canal, string? asunto, string? texto, CancellationToken ct)
     {
         var o = reportes.Value;
-        if (!o.Habilitado || string.IsNullOrWhiteSpace(o.Para)) return;
+        var intencion = RespuestaAutomatica.Clasificar(texto, asunto);
+        var paso = RespuestaAutomatica.PasoSiguiente(intencion);
+        if (o.Habilitado && !string.IsNullOrWhiteSpace(o.Para))
+        {
+            try
+            {
+                var servicio = await db.Inscripciones.Where(i => i.ProspectoId == p.Id)
+                    .OrderByDescending(i => i.CreadoEn).Select(i => i.Campana.Nombre).FirstOrDefaultAsync(ct);
+                var html = new StringBuilder();
+                html.Append("<div style=\"font-family:Arial,Helvetica,sans-serif;max-width:620px;color:#1f2937;\">");
+                html.Append($"<p style=\"font-size:15px;\"><b>{WebUtility.HtmlEncode(p.Empresa)}</b> respondió por {WebUtility.HtmlEncode(canal)}. <b>{WebUtility.HtmlEncode(paso)}</b>.</p>");
+                html.Append(FichaInteresado.Html(p, servicio, asunto, texto, DateTime.UtcNow, campanas.Value.UrlPublica));
+                html.Append("</div>");
+                var titulo = intencion == IntencionRespuesta.PideDemo ? $"LLAMAR HOY: {p.Empresa} pide demo" : $"Nuevo interesado: {p.Empresa}";
+                var r = await enviador.EnviarAsync(new CorreoSaliente(o.Para, null, titulo, html.ToString(),
+                    campanas.Value.UrlPublica, p.Email, Copia: o.Copia, Interno: true), ct);
+                if (!r.Exito) log.LogWarning("No se pudo enviar el aviso de interesado de {Empresa}: {Error}", p.Empresa, r.Error);
+            }
+            catch (Exception ex) when (!ct.IsCancellationRequested)
+            {
+                // Un aviso que falla no debe frenar el registro de la respuesta.
+                log.LogWarning(ex, "Error al avisar del interesado {Empresa}", p.Empresa);
+            }
+        }
+        await AvisarPorWhatsAppAsync(p, canal, texto, paso, ct);
+    }
+
+    /// <summary>
+    /// WhatsApp al celular del comercial. Primero la plantilla aprobada (llega siempre); si Meta todavía no la aprobó,
+    /// texto libre, que solo llega si el comercial le escribió al número de la empresa en las últimas 24 horas.
+    /// </summary>
+    public async Task AvisarPorWhatsAppAsync(Prospecto p, string canal, string? texto, string paso, CancellationToken ct)
+    {
+        var destino = Telefonos.Normalizar(opcionesWhatsApp.CurrentValue.NumeroComercial);
+        if (destino is null) return;
         try
         {
-            var servicio = await db.Inscripciones.Where(i => i.ProspectoId == p.Id)
-                .OrderByDescending(i => i.CreadoEn).Select(i => i.Campana.Nombre).FirstOrDefaultAsync(ct);
-            var html = new StringBuilder();
-            html.Append("<div style=\"font-family:Arial,Helvetica,sans-serif;max-width:620px;color:#1f2937;\">");
-            html.Append($"<p style=\"font-size:15px;\"><b>{WebUtility.HtmlEncode(p.Empresa)}</b> respondió por {WebUtility.HtmlEncode(canal)}. Contáctela hoy, mejor en la próxima hora.</p>");
-            html.Append(FichaInteresado.Html(p, servicio, asunto, texto, DateTime.UtcNow, campanas.Value.UrlPublica));
-            html.Append("</div>");
-            var r = await enviador.EnviarAsync(new CorreoSaliente(o.Para, null, $"Nuevo interesado: {p.Empresa}", html.ToString(),
-                campanas.Value.UrlPublica, p.Email, Copia: o.Copia, Interno: true), ct);
-            if (!r.Exito) log.LogWarning("No se pudo enviar el aviso de interesado de {Empresa}: {Error}", p.Empresa, r.Error);
+            var tel = Telefonos.Normalizar(p.Telefono);
+            var contacto = tel is not null ? "+" + tel : p.Email ?? "sin teléfono";
+            var escrito = FichaInteresado.Extracto(texto, 200);
+            string[] parametros = [Limpio(p.Empresa), Limpio(canal), Limpio(escrito.Length > 0 ? escrito : "(sin texto)"), Limpio(contacto), Limpio(paso)];
+            var r = await whatsApp.EnviarPlantillaAsync(destino, PlantillaAviso, "es", parametros, ct);
+            if (r.Exito) return;
+            log.LogWarning("WhatsApp: el aviso de interesado por plantilla no salió ({Error}); se intenta como texto", r.Error);
+            var r2 = await whatsApp.EnviarTextoAsync(destino,
+                $"*{paso}*\n{p.Empresa} respondió por {canal}.\n«{escrito}»\nContacto: {contacto}", ct);
+            if (!r2.Exito) log.LogWarning("WhatsApp: tampoco salió el aviso de interesado como texto: {Error}", r2.Error);
         }
         catch (Exception ex) when (!ct.IsCancellationRequested)
         {
-            // Un aviso que falla no debe frenar el registro de la respuesta.
-            log.LogWarning(ex, "Error al avisar del interesado {Empresa}", p.Empresa);
+            log.LogWarning(ex, "WhatsApp: error al avisar del interesado {Empresa}", p.Empresa);
         }
+    }
+
+    /// <summary>Meta rechaza parámetros con saltos de línea, tabulaciones o más de cuatro espacios seguidos.</summary>
+    public static string Limpio(string? s)
+    {
+        var t = System.Text.RegularExpressions.Regex.Replace(s ?? "", @"\s+", " ").Trim();
+        if (t.Length == 0) t = "-";
+        return t.Length > 300 ? t[..300] + "…" : t;
     }
 }
 

@@ -20,7 +20,7 @@ on:
         required: true
         default: diagnostico
         type: choice
-        options: [diagnostico, instalar, cambiar-correo, whatsapp-completar, whatsapp-plantillas, whatsapp-plantilla-sicoes, whatsapp-borrar-plantilla-sicoes-anterior, verificar-correos, whatsapp-probar]
+        options: [diagnostico, instalar, cambiar-correo, whatsapp-completar, whatsapp-plantillas, whatsapp-plantilla-sicoes, whatsapp-borrar-plantilla-sicoes-anterior, verificar-correos, whatsapp-probar, whatsapp-plantilla-aviso-interesado, responder-pendientes-ensayo, responder-pendientes]
       dominio:
         description: Dominio del sistema
         required: true
@@ -99,6 +99,21 @@ jobs:
           SSHPASS: ${{ secrets.SERVIDOR_CLAVE_SSH }}
         run: |
           sshpass -e ssh "$USUARIO@$SERVIDOR" "docker exec -e Logging__LogLevel__Default=Warning tibolivia-prospectos-app dotnet TiBolivia.Prospeccion.dll --probar-whatsapp 2>&1 | grep -E '^(OK|ERR)'"
+
+      - name: Crear en Meta la plantilla del aviso de interesados
+        if: env.ACCION == 'whatsapp-plantilla-aviso-interesado'
+        env:
+          SSHPASS: ${{ secrets.SERVIDOR_CLAVE_SSH }}
+        run: |
+          sshpass -e ssh "$USUARIO@$SERVIDOR" "docker exec -e Logging__LogLevel__Default=Warning tibolivia-prospectos-app dotnet TiBolivia.Prospeccion.dll --crear-plantilla-aviso-interesado 2>&1 | grep -E '^(OK|ERR)'"
+
+      - name: Responder a las empresas que contestaron (ensayo o envío)
+        if: env.ACCION == 'responder-pendientes-ensayo' || env.ACCION == 'responder-pendientes'
+        env:
+          SSHPASS: ${{ secrets.SERVIDOR_CLAVE_SSH }}
+        run: |
+          EXTRA=""; [ "$ACCION" = responder-pendientes ] && EXTRA="--aplicar"
+          sshpass -e ssh "$USUARIO@$SERVIDOR" "docker exec -e Logging__LogLevel__Default=Warning tibolivia-prospectos-app dotnet TiBolivia.Prospeccion.dll --responder-pendientes $EXTRA 2>&1 | grep -E '^(OK|ERR)'"
 
       - name: Probar la comprobación de correos con una muestra (solo lectura)
         if: env.ACCION == 'verificar-correos'

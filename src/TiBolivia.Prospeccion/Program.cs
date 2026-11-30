@@ -74,6 +74,7 @@ builder.Services.AddScoped<InscripcionAutomatica>();
 builder.Services.AddScoped<ReporteDiario>();
 builder.Services.AddScoped<LectorRespuestasEmail>();
 builder.Services.AddScoped<AvisoInteresado>();
+builder.Services.AddScoped<RespuestaAutomatica>();
 builder.Services.AddScoped<ImportadorProspectos>();
 // Módulo Alertas SICOES: tablas, servicios y proceso propios (ver Domain/Sicoes.cs).
 builder.Services.Configure<SicoesOptions>(builder.Configuration.GetSection("Sicoes"));
@@ -213,6 +214,88 @@ if (args.Contains("--probar-whatsapp"))
     var r = await sp.GetRequiredService<IEnviadorWhatsApp>().EnviarPlantillaAsync(destino, ConfiguradorMeta.PlantillaAvisoSicoes, "es",
         ["Prueba de TI Bolivia", "Mensaje de prueba del sistema de prospectos", "Sin monto (prueba)", "Sin fecha (prueba)"], CancellationToken.None);
     Console.WriteLine(r.Exito ? $"OK enviado a ...{destino[^4..]} (id {r.ProveedorId})" : $"ERR {r.Error}");
+    return;
+}
+
+// Envía a revisión de Meta la plantilla del aviso por WhatsApp al comercial cuando una empresa responde.
+if (args.Contains("--crear-plantilla-aviso-interesado"))
+{
+    using var scope = app.Services.CreateScope();
+    var sp = scope.ServiceProvider;
+    var nombre = AvisoInteresado.PlantillaAviso;
+    try
+    {
+        var existe = (await sp.GetRequiredService<DiagnosticoWhatsApp>().ListarPlantillasAsync(CancellationToken.None))
+            .FirstOrDefault(t => t.Nombre == nombre && t.Idioma == "es");
+        if (existe is not null) Console.WriteLine($"OK {nombre}: ya existe en Meta ({existe.Estado})");
+        else
+        {
+            await sp.GetRequiredService<ConfiguradorMeta>().CrearPlantillaUtilidadAsync(nombre, "es",
+                AvisoInteresado.TextoPlantillaAviso, AvisoInteresado.EjemplosPlantillaAviso, CancellationToken.None);
+            Console.WriteLine($"OK {nombre}: enviada a revisión de Meta");
+        }
+    }
+    catch (Exception ex) { Console.WriteLine($"ERR {nombre}: {ex.Message}"); }
+    return;
+}
+
+// Respuestas de empresas que nadie contestó todavía (60 días). Sin --aplicar solo cuenta; con --aplicar les responde
+// por correo, avisa por WhatsApp al comercial de las que piden demo o preguntan, y le manda por correo el resumen
+// con lo que escribió cada una. El registro del servidor es público: aquí no se imprime lo que escribieron.
+if (args.Contains("--responder-pendientes"))
+{
+    using var scope = app.Services.CreateScope();
+    var sp = scope.ServiceProvider;
+    var aplicar = args.Contains("--aplicar");
+    var db = sp.GetRequiredService<AppDbContext>();
+    var desde = DateTime.UtcNow.AddDays(-60);
+    var entrantes = await db.Mensajes
+        .Where(m => m.Direccion == DireccionMensaje.Entrante && m.Estado == EstadoMensaje.Recibido && m.CreadoEn >= desde
+            && m.Prospecto!.Empresa != "(sin empresa)")
+        .OrderBy(m => m.CreadoEn).Select(m => new { m.ProspectoId, m.Canal, m.Asunto, m.Cuerpo, m.CreadoEn }).ToListAsync();
+    var porEmpresa = entrantes.GroupBy(m => m.ProspectoId).Select(g => g.Last()).ToList();
+    var marcas = await db.Interacciones.Where(i => i.Detalle.StartsWith(RespuestaAutomatica.MarcaInteraccion))
+        .Select(i => new { i.ProspectoId, i.Fecha }).ToListAsync();
+    var pendientes = porEmpresa.Where(m => !marcas.Any(x => x.ProspectoId == m.ProspectoId && x.Fecha >= m.CreadoEn)).ToList();
+    Console.WriteLine($"OK empresas que respondieron en 60 días: {porEmpresa.Count}; sin respuesta nuestra: {pendientes.Count}");
+
+    var respuesta = sp.GetRequiredService<RespuestaAutomatica>();
+    var aviso = sp.GetRequiredService<AvisoInteresado>();
+    var campanas = sp.GetRequiredService<IOptions<CampanasOptions>>().Value;
+    var resumen = new System.Text.StringBuilder();
+    int enviadas = 0, sinCorreo = 0, noInteresa = 0;
+    foreach (var m in pendientes)
+    {
+        var p = await db.Prospectos.FirstAsync(x => x.Id == m.ProspectoId);
+        var intencion = RespuestaAutomatica.Clasificar(m.Cuerpo, m.Asunto);
+        var paso = RespuestaAutomatica.PasoSiguiente(intencion);
+        Console.WriteLine($"OK   {intencion}{(string.IsNullOrWhiteSpace(p.Email) || p.BajaEmail ? " (sin correo válido)" : "")}");
+        if (intencion == IntencionRespuesta.NoInteresa) noInteresa++;
+        if (!aplicar) continue;
+        var enviada = await respuesta.ResponderAsync(p, m.Asunto, m.Cuerpo, CancellationToken.None);
+        if (enviada) enviadas++; else if (intencion != IntencionRespuesta.NoInteresa) sinCorreo++;
+        if (intencion is IntencionRespuesta.PideDemo or IntencionRespuesta.Pregunta)
+            await aviso.AvisarPorWhatsAppAsync(p, m.Canal == Canal.Email ? "correo" : "WhatsApp", m.Cuerpo, paso, CancellationToken.None);
+        resumen.Append($"<p style=\"font-size:14px;margin:14px 0 0;\"><b>{System.Net.WebUtility.HtmlEncode(paso)}</b> · " +
+            $"{(enviada ? "le respondimos por correo hoy" : "no se le pudo responder por correo: llámelo")}</p>");
+        resumen.Append(FichaInteresado.Html(p, null, m.Asunto, m.Cuerpo, m.CreadoEn, campanas.UrlPublica));
+    }
+    if (aplicar)
+    {
+        var o = sp.GetRequiredService<IOptions<ReportesOptions>>().Value;
+        if (!string.IsNullOrWhiteSpace(o.Para) && pendientes.Count > 0)
+        {
+            var html = "<div style=\"font-family:Arial,Helvetica,sans-serif;max-width:620px;color:#1f2937;\">" +
+                $"<p style=\"font-size:15px;\">Se respondió por correo a {enviadas} empresas que habían contestado las campañas. " +
+                "Abajo está lo que escribió cada una, con su teléfono para llamar. Las que piden demo o hicieron una pregunta, primero.</p>" +
+                resumen + "</div>";
+            var r = await sp.GetRequiredService<IEnviadorEmail>().EnviarAsync(new CorreoSaliente(o.Para, null,
+                $"Respuestas de empresas: {pendientes.Count} contestadas hoy", html, campanas.UrlPublica, null, Copia: o.Copia, Interno: true), CancellationToken.None);
+            Console.WriteLine(r.Exito ? "OK resumen enviado al correo del dueño" : $"ERR resumen: {r.Error}");
+        }
+        Console.WriteLine($"OK respondidas por correo: {enviadas}; sin correo válido: {sinCorreo}; no les interesa: {noInteresa}");
+    }
+    else Console.WriteLine("OK ensayo: no se envió nada (agregue --aplicar)");
     return;
 }
 

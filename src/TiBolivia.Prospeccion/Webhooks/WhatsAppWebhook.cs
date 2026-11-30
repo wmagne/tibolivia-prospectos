@@ -79,7 +79,7 @@ public static class WhatsAppWebhook
 
             if (value.TryGetProperty("statuses", out var estados))
                 foreach (var s in estados.EnumerateArray())
-                    await ActualizarEstadoAsync(db, s, ct);
+                    await ActualizarEstadoAsync(db, s, log, ct);
 
             if (value.TryGetProperty("messages", out var mensajes))
                 foreach (var m in mensajes.EnumerateArray())
@@ -87,11 +87,22 @@ public static class WhatsAppWebhook
         }
     }
 
-    private static async Task ActualizarEstadoAsync(AppDbContext db, JsonElement s, CancellationToken ct)
+    private static async Task ActualizarEstadoAsync(AppDbContext db, JsonElement s, ILogger log, CancellationToken ct)
     {
         var id = s.GetProperty("id").GetString();
         var mensaje = await db.Mensajes.FirstOrDefaultAsync(m => m.ProveedorId == id, ct);
-        if (mensaje is null) return;
+        if (mensaje is null)
+        {
+            // Avisos al comercial y pruebas no se guardan como mensajes: sin esto no habría forma de saber si llegaron.
+            var estado = s.TryGetProperty("status", out var st) ? st.GetString() : "?";
+            var para = s.TryGetProperty("recipient_id", out var rc) ? rc.GetString() : "?";
+            var fin = para is { Length: > 4 } ? para[^4..] : para;
+            if (estado == "failed")
+                log.LogWarning("WhatsApp: Meta no entregó un aviso a ...{Destino}: {Errores}", fin, s.TryGetProperty("errors", out var er) ? er.ToString() : "");
+            else
+                log.LogInformation("WhatsApp: aviso a ...{Destino} quedó {Estado}", fin, estado);
+            return;
+        }
         mensaje.Estado = s.GetProperty("status").GetString() switch
         {
             "delivered" => EstadoMensaje.Entregado,
