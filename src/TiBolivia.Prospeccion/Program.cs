@@ -256,7 +256,9 @@ if (args.Contains("--responder-pendientes"))
     var porEmpresa = entrantes.GroupBy(m => m.ProspectoId).Select(g => g.Last()).ToList();
     var marcas = await db.Interacciones.Where(i => i.Detalle.StartsWith(RespuestaAutomatica.MarcaInteraccion))
         .Select(i => new { i.ProspectoId, i.Fecha }).ToListAsync();
-    var pendientes = porEmpresa.Where(m => !marcas.Any(x => x.ProspectoId == m.ProspectoId && x.Fecha >= m.CreadoEn)).ToList();
+    // Si ya le respondimos en los últimos 3 días, lo que llegó después es su contestador: no se cuenta de nuevo.
+    var hace3Dias = DateTime.UtcNow.AddDays(-3);
+    var pendientes = porEmpresa.Where(m => !marcas.Any(x => x.ProspectoId == m.ProspectoId && (x.Fecha >= m.CreadoEn || x.Fecha >= hace3Dias))).ToList();
     Console.WriteLine($"OK empresas que respondieron en 60 días: {porEmpresa.Count}; sin respuesta nuestra: {pendientes.Count}");
 
     var respuesta = sp.GetRequiredService<RespuestaAutomatica>();
