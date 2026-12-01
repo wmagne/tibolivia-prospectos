@@ -113,7 +113,7 @@ else
   echo "== SICOES: módulo todavía no instalado en el servidor"
 fi
 echo "== Últimos avisos del sistema sobre WhatsApp/Meta (24 h)"
-docker logs --since 24h tibolivia-prospectos-app 2>&1 | grep -iE "whatsapp|meta respondi|graph" | tail -10 || true
+docker logs --timestamps --since 24h tibolivia-prospectos-app 2>&1 | grep -iE "whatsapp|meta respondi|graph" | tail -10 || true
 echo "== Últimos avisos sobre correo y campañas (24 h)"
 docker logs --since 24h tibolivia-prospectos-app 2>&1 | grep -iE "smtp|correo|campa|mail" | tail -15 || true
 echo "== DNS de correo de tibolivia.com (SPF, DMARC, MX, DKIM)"
