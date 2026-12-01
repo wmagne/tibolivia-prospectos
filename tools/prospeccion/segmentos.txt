@@ -22,7 +22,7 @@ Santa Cruz — inmobiliarias, constructoras, materiales de construcción, ferret
 La Paz y Cochabamba — inmobiliarias, constructoras, materiales de construcción
 # agotado 2026-11-30 (última pasada: 8 nuevas; directorios ya cubiertos): Santa Cruz — hoteles, apart hoteles, salones de eventos, catering, agencias de viaje
 La Paz, Cochabamba y Uyuni — hoteles, agencias de turismo, eventos
-Santa Cruz — talleres mecánicos, lubricentros, lavaderos de autos, repuestos, rent a car, concesionarios
+# agotado 2026-12-01 (última pasada: 4 nuevas; directorios ya cubiertos): Santa Cruz — talleres mecánicos, lubricentros, lavaderos de autos, repuestos, rent a car, concesionarios
 La Paz y Cochabamba — talleres, repuestos, lubricentros, concesionarios
 Santa Cruz — servicios empresariales: contables, abogados, consultoras, seguridad privada, limpieza, publicidad
 La Paz y Cochabamba — servicios empresariales: contables, consultoras, seguridad, limpieza, publicidad
