@@ -36,7 +36,9 @@ public class RespuestaAutomatica(AppDbContext db, IEnviadorEmail enviador, Rende
          "gracias por comunicarte", "gracias por comunicarse", "cómo podemos ayudarte", "como podemos ayudarte", "cómo podemos ayudarle",
          "como podemos ayudarle", "en qué podemos ayudar", "en que podemos ayudar", "bienvenid", "en seguida lo atendemos", "enseguida lo atendemos",
          "en breve le atenderemos", "en breve te atenderemos", "con quien tengo el gusto", "con quién tengo el gusto", "dejanos los siguientes datos",
-         "déjanos los siguientes datos", "horario de atención", "horario de atencion"];
+         "déjanos los siguientes datos", "horario de atención", "horario de atencion", "horarios de atención", "horarios de atencion",
+         "gracias por su preferencia", "estamos para servirte", "estamos para servirle", "atenderemos su mensaje", "atenderemos tu mensaje",
+         "en breve le responderemos", "en breve te responderemos", "en un momento le atenderemos"];
 
     /// <summary>Saludo o contestador automático (correo o WhatsApp Business): no es una persona respondiendo.</summary>
     public static bool EsContestador(string? texto)

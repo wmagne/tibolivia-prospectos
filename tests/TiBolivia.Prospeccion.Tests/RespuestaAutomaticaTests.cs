@@ -126,3 +126,16 @@ public class SaludosWhatsAppTests
     public void Una_persona_que_pide_precio_si_cuenta() =>
         Assert.Equal(IntencionRespuesta.PideDemo, RespuestaAutomatica.Clasificar("Hola, ¿qué precio tiene el sistema para hoteles?", null));
 }
+
+public class MasSaludosTests
+{
+    [Theory]
+    [InlineData("Gracias por su preferencia! Por favor indíquenos cual de nuestros hoteles le gustaría reservar")]
+    [InlineData("Hola! Cornerstone Café Bistró te saluda, estamos para servirte! Nuestros horarios de atención son de Lunes a Domingos")]
+    public void Otros_saludos_de_negocio(string texto) => Assert.True(RespuestaAutomatica.EsContestador(texto));
+
+    [Theory]
+    [InlineData("Tienen alguna empresa con la que trabajan...?")]
+    [InlineData("Hola! 😊")]
+    public void Una_persona_no_es_contestador(string texto) => Assert.False(RespuestaAutomatica.EsContestador(texto));
+}

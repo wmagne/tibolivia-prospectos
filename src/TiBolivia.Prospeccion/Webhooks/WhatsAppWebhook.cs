@@ -177,7 +177,11 @@ public static class WhatsAppWebhook
         // El saludo automático de WhatsApp Business ("Gracias por comunicarte con…, ¿cómo podemos ayudarte?") llega a los
         // segundos de cada plantilla nuestra. No es interés: no se pausa la campaña, no se avisa al comercial y no se le
         // contesta (dos contestadores conversando solo gastan la calidad del número).
-        if (RespuestaAutomatica.EsContestador(texto))
+        // Además del texto, la hora: lo que llega menos de 90 segundos después de nuestra plantilla lo escribió una máquina.
+        var ultimoNuestro = await db.Mensajes.Where(m => m.ProspectoId == prospecto.Id && m.Canal == Canal.WhatsApp
+                && m.Direccion == DireccionMensaje.Saliente).OrderByDescending(m => m.CreadoEn).Select(m => (DateTime?)m.CreadoEn).FirstOrDefaultAsync(ct);
+        var alInstante = ultimoNuestro is { } u && (ahora - u).TotalSeconds is >= 0 and < 90;
+        if (alInstante || RespuestaAutomatica.EsContestador(texto))
         {
             prospecto.Interacciones.Add(new Interaccion { Tipo = TipoInteraccion.Sistema, Detalle = "Respuesta automática de WhatsApp: " + FichaInteresado.Extracto(texto, 200) });
             await db.SaveChangesAsync(ct);
