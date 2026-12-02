@@ -31,7 +31,23 @@ public class RespuestaAutomatica(AppDbContext db, IEnviadorEmail enviador, Rende
         ["gracias por escribirnos", "gracias por contactarnos", "gracias por tu mensaje", "gracias por su mensaje", "gracias por enviarnos",
          "gracias por ponerse en contacto", "le agradecemos por ponerse en contacto", "agradecerle por ponerse en contacto", "respuesta automática",
          "respuesta automatica", "nos pondremos en contacto", "miembro de nuestro equipo", "un funcionario se pondrá", "un funcionario se pondra",
-         "lo antes posible", "hemos recibido su", "hemos recibido tu"];
+         "lo antes posible", "hemos recibido su", "hemos recibido tu",
+         // Saludos automáticos de WhatsApp Business: llegan segundos después de cualquier mensaje nuestro.
+         "gracias por comunicarte", "gracias por comunicarse", "cómo podemos ayudarte", "como podemos ayudarte", "cómo podemos ayudarle",
+         "como podemos ayudarle", "en qué podemos ayudar", "en que podemos ayudar", "bienvenid", "en seguida lo atendemos", "enseguida lo atendemos",
+         "en breve le atenderemos", "en breve te atenderemos", "con quien tengo el gusto", "con quién tengo el gusto", "dejanos los siguientes datos",
+         "déjanos los siguientes datos", "horario de atención", "horario de atencion"];
+
+    /// <summary>Saludo o contestador automático (correo o WhatsApp Business): no es una persona respondiendo.</summary>
+    public static bool EsContestador(string? texto)
+    {
+        var t = FichaInteresado.Extracto(texto, 1500).ToLowerInvariant();
+        return t.Length > 0 && FrasesContestador.Any(t.Contains);
+    }
+
+    // "podemos" contiene "demo" y "previsitar" contiene "visita": las palabras se buscan enteras (o como comienzo de palabra).
+    private static bool ContienePalabra(string texto, string palabra) =>
+        System.Text.RegularExpressions.Regex.IsMatch(texto, @"(?<![\p{L}])" + System.Text.RegularExpressions.Regex.Escape(palabra));
 
     /// <summary>Qué pide la empresa, mirando solo lo que escribió (no nuestro correo citado debajo) y el asunto.</summary>
     public static IntencionRespuesta Clasificar(string? texto, string? asunto)
@@ -39,10 +55,10 @@ public class RespuestaAutomatica(AppDbContext db, IEnviadorEmail enviador, Rende
         var propio = FichaInteresado.Extracto(texto, 1500).ToLowerInvariant();
         if (PalabrasNoInteresa.Any(propio.Contains)) return IntencionRespuesta.NoInteresa;
         // Un contestador ("gracias por escribirnos, un asesor le responderá") no pide nada aunque hable de asistencia o precios.
-        if (FrasesContestador.Any(propio.Contains)) return IntencionRespuesta.Otro;
+        if (EsContestador(propio)) return IntencionRespuesta.Otro;
         // El botón "Diagnóstico gratuito" de los correos llega con ese asunto y el cuerpo vacío.
         var a = (asunto ?? "").ToLowerInvariant();
-        if (PalabrasDemo.Any(propio.Contains) || a.Contains("diagnóstico gratuito") || a.Contains("diagnostico gratuito")) return IntencionRespuesta.PideDemo;
+        if (PalabrasDemo.Any(w => ContienePalabra(propio, w)) || a.Contains("diagnóstico gratuito") || a.Contains("diagnostico gratuito")) return IntencionRespuesta.PideDemo;
         if (propio.Contains('?') || propio.Contains('¿')) return IntencionRespuesta.Pregunta;
         return IntencionRespuesta.Otro;
     }

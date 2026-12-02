@@ -104,3 +104,25 @@ public class ContestadoresTests
     public void Pedir_informacion_por_WhatsApp_si_es_un_pedido() =>
         Assert.Equal(IntencionRespuesta.PideDemo, RespuestaAutomatica.Clasificar("Me podria dar mas información al numero de WhatsApp 63597071", "Diagnóstico gratuito - Importadora"));
 }
+
+public class SaludosWhatsAppTests
+{
+    [Theory]
+    [InlineData("Gracias por comunicarte con Met Hotel La Paz. ¿Cómo podemos ayudarte?")]
+    [InlineData("Bienvenid@ a Electrodomésticos Luana, ¿con quien tengo el gusto? Le hacemos cotizaciones y asesoramiento gratuito.")]
+    [InlineData("Hola como esta Empresa Jhimbo Encuentranos en Santa Cruz En seguida lo Atendemos")]
+    [InlineData("Gracias por comunicarte con Pintura Caracol. Por favor dejanos los siguientes datos para derivar su solicitud")]
+    public void El_saludo_automatico_de_WhatsApp_Business_no_es_interes(string texto)
+    {
+        Assert.True(RespuestaAutomatica.EsContestador(texto));
+        Assert.Equal(IntencionRespuesta.Otro, RespuestaAutomatica.Clasificar(texto, null));
+    }
+
+    [Fact]
+    public void Podemos_no_es_pedir_una_demo() =>
+        Assert.NotEqual(IntencionRespuesta.PideDemo, RespuestaAutomatica.Clasificar("Sí, podemos hablar el lunes", null));
+
+    [Fact]
+    public void Una_persona_que_pide_precio_si_cuenta() =>
+        Assert.Equal(IntencionRespuesta.PideDemo, RespuestaAutomatica.Clasificar("Hola, ¿qué precio tiene el sistema para hoteles?", null));
+}
