@@ -204,3 +204,15 @@ public class VerificadorCorreoTests
         }
     }
 }
+
+public class WhatsAppCampanasPausadasTests
+{
+    [Fact]
+    public void El_interruptor_nace_encendido_y_el_archivo_de_configuracion_lo_apaga()
+    {
+        // Por defecto el código deja enviar; la pausa es una decisión de gerencia que vive en appsettings.json.
+        Assert.True(new TiBolivia.Prospeccion.Services.WhatsAppOptions().CampanasPorApi);
+        var json = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "appsettings.json")));
+        Assert.False(json.RootElement.GetProperty("WhatsApp").GetProperty("CampanasPorApi").GetBoolean());
+    }
+}

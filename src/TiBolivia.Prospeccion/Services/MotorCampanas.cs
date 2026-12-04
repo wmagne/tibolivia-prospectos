@@ -166,6 +166,8 @@ public class MotorCampanas(
         var texto = renderizador.Renderizar(plantilla.Cuerpo, p, servicio, html: false);
         var mensaje = NuevoMensaje(i, Canal.WhatsApp, null, texto);
 
+        if (whatsApp.RequierePlantillasAprobadas && !whatsAppOpciones.Value.CampanasPorApi)
+            return Omitir(mensaje, "WhatsApp automático de campañas pausado (cada envío de Meta se cobra)");
         if (!p.PuedeRecibirWhatsApp)
             return Omitir(mensaje, p.BajaWhatsApp ? "El prospecto se dio de baja de WhatsApp" : "Sin número de WhatsApp");
         if (whatsAppOpciones.Value.RequerirConsentimiento && !p.ConsentimientoWhatsApp

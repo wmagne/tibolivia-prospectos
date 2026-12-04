@@ -64,6 +64,13 @@ public class WhatsAppOptions
     /// para que el cliente no reciba dos saludos ni el comercial dos avisos por la misma persona.
     /// </summary>
     public bool NuevosYAnunciosLosAtiendeElCrm { get; set; }
+
+    /// <summary>
+    /// false: las campañas no mandan ningún WhatsApp por la API de Meta (cada mensaje entregado se cobra). Los pasos se
+    /// saltan con el motivo anotado. No afecta los avisos al comercial, SICOES ni las respuestas a quien escribe.
+    /// Pausado por gerencia el 04/12/2026, después del cobro de los envíos del 01/12.
+    /// </summary>
+    public bool CampanasPorApi { get; set; } = true;
     public TextMeBotOptions TextMeBot { get; set; } = new();
     public bool EsMeta => !string.Equals(Proveedor, ProveedoresWhatsApp.TextMeBot, StringComparison.OrdinalIgnoreCase);
 
