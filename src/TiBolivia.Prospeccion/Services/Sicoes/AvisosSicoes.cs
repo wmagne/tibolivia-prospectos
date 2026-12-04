@@ -13,8 +13,11 @@ namespace TiBolivia.Prospeccion.Services.Sicoes;
 /// En modo pruebas solo salen a los destinos permitidos en la configuración: nada a terceros y nada masivo.
 /// </summary>
 public class AvisosSicoes(AppDbContext db, IEnviadorEmail correo, IEnviadorWhatsApp whatsapp, IOptions<SicoesOptions> opciones,
-    IOptions<CampanasOptions> campanas, ILogger<AvisosSicoes> log)
+    IOptions<CampanasOptions> campanas, ILogger<AvisosSicoes> log, IOptionsMonitor<WhatsAppOptions>? opcionesWhatsApp = null)
 {
+    /// <summary>Con la API de Meta apagada, los avisos que iban por WhatsApp salen por correo.</summary>
+    private bool UsaWhatsApp => opcionesWhatsApp?.CurrentValue.UsarApiMeta ?? true;
+
     private static readonly EstadoOportunidadSicoes[] Cerradas =
         [EstadoOportunidadSicoes.Ganada, EstadoOportunidadSicoes.Perdida, EstadoOportunidadSicoes.Descartada];
 
@@ -44,7 +47,7 @@ public class AvisosSicoes(AppDbContext db, IEnviadorEmail correo, IEnviadorWhats
     {
         var limite = DateTime.UtcNow.AddDays(opciones.Value.DiasCierreUrgente);
         var lista = await db.SicoesOportunidades.Include(o => o.Proceso).Include(o => o.Perfil)
-            .Where(o => o.Perfil.Activo && o.Perfil.WhatsAppAvisos != null && !Cerradas.Contains(o.Estado)
+            .Where(o => o.Perfil.Activo && (o.Perfil.WhatsAppAvisos != null || o.Perfil.CorreoAvisos != null) && !Cerradas.Contains(o.Estado)
                 && (o.Proceso.FechaLimite == null || o.Proceso.FechaLimite > DateTime.UtcNow)
                 && !db.SicoesAvisos.Any(a => a.OportunidadId == o.Id && a.Tipo == "urgente"))
             .ToListAsync(ct);
@@ -52,7 +55,15 @@ public class AvisosSicoes(AppDbContext db, IEnviadorEmail correo, IEnviadorWhats
         foreach (var o in lista.Where(o => o.Proceso.EsConsultaDePrecios || (o.Proceso.FechaLimite is { } f && f < limite)).Take(20))
         {
             var motivo = o.Proceso.EsConsultaDePrecios ? "Consulta de Precios" : "Cierra pronto";
-            if (await EnviarWhatsAppAsync(o, "urgente", $"SICOES · {motivo}", ct)) enviados++;
+            if (UsaWhatsApp && o.Perfil.WhatsAppAvisos is not null)
+            {
+                if (await EnviarWhatsAppAsync(o, "urgente", $"SICOES · {motivo}", ct)) enviados++;
+            }
+            else if (o.Perfil.CorreoAvisos is { } para)
+            {
+                var html = Envolver($"<p style=\"font-size:15px;\"><b>{motivo}</b>: conviene revisarlo hoy.</p>" + Ficha(o), $"SICOES · {motivo}");
+                if (await EnviarCorreoAsync(para, $"SICOES urgente: {motivo} · {Corto(o.Proceso.Objeto, 60)}", html, "urgente", o.Id, null, ct)) enviados++;
+            }
         }
         return enviados;
     }
@@ -75,7 +86,7 @@ public class AvisosSicoes(AppDbContext db, IEnviadorEmail correo, IEnviadorWhats
                     + Ficha(o), "Recordatorio de cierre");
                 ok |= await EnviarCorreoAsync(para, $"SICOES: cierra en menos de 48 h · {Corto(o.Proceso.Objeto, 60)}", html, "recordatorio48h", o.Id, null, ct);
             }
-            if (o.Perfil.WhatsAppAvisos is not null) ok |= await EnviarWhatsAppAsync(o, "recordatorio48h", "SICOES · cierra en 48 h", ct);
+            if (UsaWhatsApp && o.Perfil.WhatsAppAvisos is not null) ok |= await EnviarWhatsAppAsync(o, "recordatorio48h", "SICOES · cierra en 48 h", ct);
             if (ok) enviados++;
         }
         return enviados;

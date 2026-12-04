@@ -46,6 +46,8 @@ public class EnviadorWhatsAppCloud(HttpClient http, IOptionsSnapshot<WhatsAppOpt
     private async Task<ResultadoEnvio> EnviarAsync(object payload, string telefono, string descripcion, CancellationToken ct)
     {
         var o = opciones.Value;
+        if (!o.UsarApiMeta)
+            return ResultadoEnvio.Falla("WhatsApp por Meta desactivado: el sistema trabaja por correo.");
         if (o.Simulacion)
         {
             log.LogInformation("[SIMULACIÓN] WhatsApp a {Telefono}: {Descripcion}", telefono, descripcion);

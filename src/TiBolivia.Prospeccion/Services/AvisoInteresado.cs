@@ -60,6 +60,7 @@ public class AvisoInteresado(AppDbContext db, IEnviadorEmail enviador, IEnviador
     /// </summary>
     public async Task AvisarPorWhatsAppAsync(Prospecto p, string canal, string? texto, string paso, CancellationToken ct)
     {
+        if (!opcionesWhatsApp.CurrentValue.UsarApiMeta) return; // solo correo
         var destino = Telefonos.Normalizar(opcionesWhatsApp.CurrentValue.NumeroComercial);
         if (destino is null) return;
         try

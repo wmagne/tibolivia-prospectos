@@ -83,7 +83,14 @@ public class ServicioSicoesTests
         { Enviados.Add(telefono); return Task.FromResult(ResultadoEnvio.Ok("x")); }
     }
 
-    private static (AvisosSicoes Avisos, CorreoFalso Correo, WhatsAppFalso WhatsApp) Avisos(AppDbContext db)
+    private sealed class MonitorWhatsApp(WhatsAppOptions v) : IOptionsMonitor<WhatsAppOptions>
+    {
+        public WhatsAppOptions CurrentValue => v;
+        public WhatsAppOptions Get(string? name) => v;
+        public IDisposable? OnChange(Action<WhatsAppOptions, string?> l) => null;
+    }
+
+    private static (AvisosSicoes Avisos, CorreoFalso Correo, WhatsAppFalso WhatsApp) Avisos(AppDbContext db, bool usarApiMeta = true)
     {
         var correo = new CorreoFalso();
         var wa = new WhatsAppFalso();
@@ -91,7 +98,8 @@ public class ServicioSicoesTests
         {
             ModoPruebas = true, CorreosPermitidos = ["gerencia@tibolivia.com"], WhatsAppPermitidos = ["70935349"],
         });
-        return (new AvisosSicoes(db, correo, wa, opciones, Options.Create(new CampanasOptions()), NullLogger<AvisosSicoes>.Instance), correo, wa);
+        return (new AvisosSicoes(db, correo, wa, opciones, Options.Create(new CampanasOptions()), NullLogger<AvisosSicoes>.Instance,
+            new MonitorWhatsApp(new WhatsAppOptions { UsarApiMeta = usarApiMeta })), correo, wa);
     }
 
     [Fact]
@@ -112,6 +120,22 @@ public class ServicioSicoesTests
         Assert.Equal(2, wa.Enviados.Count);
         Assert.Single(correo.Enviados);
         Assert.Equal("gerencia@tibolivia.com", correo.Enviados[0].Para);
+    }
+
+    [Fact]
+    public async Task Sin_la_API_de_Meta_el_urgente_y_el_recordatorio_van_por_correo()
+    {
+        await using var db = NuevaBase();
+        var cierre = DateTime.UtcNow.AddHours(30);
+        await new ServicioSicoes(db, NullLogger<ServicioSicoes>.Instance).ProcesarAsync(Lista(limite: cierre), "prueba", null, default);
+        var (avisos, correo, wa) = Avisos(db, usarApiMeta: false);
+
+        Assert.Equal(1, await avisos.EnviarUrgentesAsync(default));
+        Assert.Equal(1, await avisos.EnviarRecordatoriosAsync(default));
+        Assert.Equal(0, await avisos.EnviarUrgentesAsync(default));
+        Assert.Empty(wa.Enviados);
+        Assert.Equal(2, correo.Enviados.Count);
+        Assert.Contains(correo.Enviados, c => c.Asunto.StartsWith("SICOES urgente"));
     }
 
     [Fact]

@@ -71,6 +71,12 @@ public class WhatsAppOptions
     /// Pausado por gerencia el 04/12/2026, después del cobro de los envíos del 01/12.
     /// </summary>
     public bool CampanasPorApi { get; set; } = true;
+
+    /// <summary>
+    /// false: el sistema no usa la API de WhatsApp de Meta para nada (no se envía ni se cobra). Los avisos al comercial y
+    /// los de SICOES salen por correo. Decisión de gerencia del 04/12/2026: trabajar solo por correo.
+    /// </summary>
+    public bool UsarApiMeta { get; set; } = true;
     public TextMeBotOptions TextMeBot { get; set; } = new();
     public bool EsMeta => !string.Equals(Proveedor, ProveedoresWhatsApp.TextMeBot, StringComparison.OrdinalIgnoreCase);
 
