@@ -115,6 +115,20 @@ public partial class ConfiguradorMeta(HttpClient http, IOptionsSnapshot<WhatsApp
             throw new InvalidOperationException(DiagnosticoWhatsApp.ErrorLegible(await resp.Content.ReadAsStringAsync(ct), (int)resp.StatusCode));
     }
 
+    /// <summary>
+    /// Saca el número de la API de WhatsApp en la nube («deregister») para poder usarlo en la app WhatsApp Business.
+    /// No lo borra de la cuenta: eso solo se hace en el Administrador de WhatsApp. Pide los últimos 8 dígitos del
+    /// número como candado, para no soltar otro número por error. Meta admite 10 pedidos cada 72 horas por número.
+    /// </summary>
+    public async Task<string> LiberarNumeroAsync(string confirmacion, string numeroMostrado, CancellationToken ct)
+    {
+        var digitos = new string((numeroMostrado ?? "").Where(char.IsDigit).ToArray());
+        var pedido = new string((confirmacion ?? "").Where(char.IsDigit).ToArray());
+        if (pedido.Length < 8 || !digitos.EndsWith(pedido, StringComparison.Ordinal))
+            throw new InvalidOperationException($"El número configurado es {numeroMostrado}: no coincide con {confirmacion}. No se tocó nada.");
+        return await PostAsync(O.Url($"{O.PhoneNumberId}/deregister"), null, ct);
+    }
+
     /// <summary>Suscribe la app a la cuenta de WhatsApp: sin esto Meta no envía los mensajes entrantes al webhook.</summary>
     public Task SuscribirAppAsync(CancellationToken ct) => PostAsync(O.Url($"{O.BusinessAccountId}/subscribed_apps"), null, ct);
 

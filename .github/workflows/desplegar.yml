@@ -20,7 +20,7 @@ on:
         required: true
         default: diagnostico
         type: choice
-        options: [diagnostico, instalar, cambiar-correo, whatsapp-completar, whatsapp-plantillas, whatsapp-plantilla-sicoes, whatsapp-borrar-plantilla-sicoes-anterior, verificar-correos, whatsapp-probar, whatsapp-plantilla-aviso-interesado, responder-pendientes-ensayo, responder-pendientes, whatsapp-seguimiento]
+        options: [diagnostico, instalar, cambiar-correo, whatsapp-completar, whatsapp-plantillas, whatsapp-plantilla-sicoes, whatsapp-borrar-plantilla-sicoes-anterior, verificar-correos, whatsapp-probar, whatsapp-plantilla-aviso-interesado, responder-pendientes-ensayo, responder-pendientes, whatsapp-seguimiento, whatsapp-liberar-numero]
       dominio:
         description: Dominio del sistema
         required: true
@@ -138,6 +138,15 @@ jobs:
           [[ "$ID" =~ ^[0-9]+$ && "$TEL" =~ ^[0-9+]+$ ]] || { echo "::error::Indique prospecto_id y telefono"; exit 1; }
           # El tema viaja escapado; el programa solo lo usa como texto de la plantilla.
           sshpass -e ssh "$USUARIO@$SERVIDOR" "docker exec -e Logging__LogLevel__Default=Warning tibolivia-prospectos-app dotnet TiBolivia.Prospeccion.dll --whatsapp-seguimiento $ID $TEL $(printf '%q' "$TEMA") 2>&1 | grep -E '^(OK|ERR)'"
+
+      - name: Sacar el número de la API de WhatsApp (para usarlo en la app WhatsApp Business)
+        if: env.ACCION == 'whatsapp-liberar-numero'
+        env:
+          SSHPASS: ${{ secrets.SERVIDOR_CLAVE_SSH }}
+          TEL: ${{ inputs.telefono }}
+        run: |
+          [[ "$TEL" =~ ^[0-9]{8,15}$ ]] || { echo "::error::Indique en telefono los dígitos del número a liberar"; exit 1; }
+          sshpass -e ssh "$USUARIO@$SERVIDOR" "docker exec -e Logging__LogLevel__Default=Warning tibolivia-prospectos-app dotnet TiBolivia.Prospeccion.dll --liberar-numero $TEL 2>&1 | grep -E '^(OK|ERR)'"
 
       - name: Probar la comprobación de correos con una muestra (solo lectura)
         if: env.ACCION == 'verificar-correos'

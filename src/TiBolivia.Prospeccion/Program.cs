@@ -334,6 +334,30 @@ if (args.Contains("--whatsapp-seguimiento"))
     return;
 }
 
+// Saca el número de la API de WhatsApp para usarlo en la app WhatsApp Business. Pedido explícito de gerencia (04/12/2026).
+// dotnet TiBolivia.Prospeccion.dll --liberar-numero 64609998
+if (args.Contains("--liberar-numero"))
+{
+    using var scope = app.Services.CreateScope();
+    var sp = scope.ServiceProvider;
+    var confirmacion = args.SkipWhile(a => a != "--liberar-numero").Skip(1).FirstOrDefault() ?? "";
+    try
+    {
+        var info = await sp.GetRequiredService<DiagnosticoWhatsApp>().ObtenerNumeroAsync(CancellationToken.None);
+        Console.WriteLine($"OK número configurado: {info.Numero} ({info.NombreVerificado})");
+        var r = await sp.GetRequiredService<ConfiguradorMeta>().LiberarNumeroAsync(confirmacion, info.Numero ?? "", CancellationToken.None);
+        Console.WriteLine($"OK Meta respondió: {r}");
+    }
+    catch (Exception ex) { Console.WriteLine($"ERR {ex.Message}"); }
+    try
+    {
+        var estado = await sp.GetRequiredService<DiagnosticoWhatsApp>().ListarNumerosAsync(CancellationToken.None);
+        foreach (var n in estado) Console.WriteLine($"OK en la cuenta: {n.Numero} · estado {n.Estado} · verificación {n.Verificacion}");
+    }
+    catch (Exception ex) { Console.WriteLine($"ERR no se pudo leer el estado: {ex.Message}"); }
+    return;
+}
+
 // Prueba de solo lectura de la comprobación de correos: verifica una muestra de la base y no marca nada.
 // dotnet TiBolivia.Prospeccion.dll --verificar-correos 200
 if (args.Contains("--verificar-correos"))
