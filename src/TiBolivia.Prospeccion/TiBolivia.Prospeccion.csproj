@@ -25,4 +25,7 @@
     <None Update="Data\Listas\*.csv" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="TiBolivia.Prospeccion.Tests" />
+  </ItemGroup>
 </Project>

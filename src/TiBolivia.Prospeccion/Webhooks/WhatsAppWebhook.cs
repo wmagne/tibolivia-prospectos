@@ -116,13 +116,15 @@ public static class WhatsAppWebhook
     }
 
     private static Task RecibirMensajeAsync(AppDbContext db, IServiceProvider sp, JsonElement m, ILogger log, CancellationToken ct) =>
-        ProcesarEntranteAsync(db, sp, Telefonos.Normalizar(m.GetProperty("from").GetString())!, m.GetProperty("id").GetString(), ExtraerTexto(m), log, ct);
+        ProcesarEntranteAsync(db, sp, Telefonos.Normalizar(m.GetProperty("from").GetString())!, m.GetProperty("id").GetString(), ExtraerTexto(m), log, ct,
+            desdeAnuncio: m.TryGetProperty("referral", out _));
 
     /// <summary>
     /// Procesa un mensaje entrante de cualquier proveedor: lo registra, atiende las bajas, pausa la secuencia
     /// y lo pasa al chatbot. Se usa desde el webhook de Meta y el de TextMeBot.
     /// </summary>
-    internal static async Task ProcesarEntranteAsync(AppDbContext db, IServiceProvider sp, string telefono, string? wamid, string texto, ILogger log, CancellationToken ct)
+    internal static async Task ProcesarEntranteAsync(AppDbContext db, IServiceProvider sp, string telefono, string? wamid, string texto, ILogger log, CancellationToken ct,
+        bool desdeAnuncio = false)
     {
         if (wamid is not null && await db.Mensajes.AnyAsync(x => x.ProveedorId == wamid, ct)) return; // el proveedor puede reenviar el mismo evento
 
@@ -130,6 +132,22 @@ public static class WhatsAppWebhook
             .Include(p => p.AsignadoA)
             .Include(p => p.Inscripciones).ThenInclude(i => i.Campana).ThenInclude(c => c.Servicio)
             .FirstOrDefaultAsync(p => p.Telefono == telefono, ct);
+
+        if (sp.GetRequiredService<IOptionsMonitor<WhatsAppOptions>>().CurrentValue.NuevosYAnunciosLosAtiendeElCrm && (prospecto is null || desdeAnuncio))
+        {
+            if (prospecto is null)
+            {
+                prospecto = new Prospecto { Empresa = "(sin empresa)", Telefono = telefono, Origen = desdeAnuncio ? "WhatsApp (anuncio)" : "WhatsApp entrante",
+                    ConsentimientoWhatsApp = true };
+                db.Prospectos.Add(prospecto);
+            }
+            prospecto.Mensajes.Add(new Mensaje { Canal = Canal.WhatsApp, Direccion = DireccionMensaje.Entrante, Cuerpo = texto,
+                Estado = EstadoMensaje.Recibido, ProveedorId = wamid });
+            prospecto.Interacciones.Add(new Interaccion { Tipo = TipoInteraccion.Sistema,
+                Detalle = (desdeAnuncio ? "Escribió desde un anuncio" : "Escribió por WhatsApp") + ": lo atiende la bandeja del CRM, aquí no se le contestó ni se avisó." });
+            await db.SaveChangesAsync(ct);
+            return;
+        }
 
         if (prospecto is null)
         {

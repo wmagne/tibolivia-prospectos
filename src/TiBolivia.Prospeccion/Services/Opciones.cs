@@ -57,6 +57,13 @@ public class WhatsAppOptions
 {
     /// <summary>"Meta" (por defecto) o "TextMeBot".</summary>
     public string Proveedor { get; set; } = ProveedoresWhatsApp.Meta;
+
+    /// <summary>
+    /// true cuando la bandeja de WhatsApp del CRM está suscrita al mismo número: los mensajes de números que no están
+    /// en la base y los que vienen de un anuncio los atiende el CRM. Aquí solo se registran, sin contestar ni avisar,
+    /// para que el cliente no reciba dos saludos ni el comercial dos avisos por la misma persona.
+    /// </summary>
+    public bool NuevosYAnunciosLosAtiendeElCrm { get; set; }
     public TextMeBotOptions TextMeBot { get; set; } = new();
     public bool EsMeta => !string.Equals(Proveedor, ProveedoresWhatsApp.TextMeBot, StringComparison.OrdinalIgnoreCase);
 
