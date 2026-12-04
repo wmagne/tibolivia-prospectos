@@ -59,7 +59,8 @@
                     <td>@n.Verificacion</td>
                     <td>@n.Estado</td>
                     <td>
-                        @if (!actual)
+                        @* También el número en uso cuando quedó desconectado de la API: hay que volver a verificarlo y registrarlo. *@
+                        @if (!actual || n.Estado != "CONNECTED")
                         {
                             <div class="d-flex flex-wrap gap-1">
                                 <form method="post" asp-page-handler="Codigo" class="d-inline"><input type="hidden" name="NumeroId" value="@n.Id" />
