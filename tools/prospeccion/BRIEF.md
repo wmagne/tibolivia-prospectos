@@ -41,11 +41,14 @@ Empresa,Contacto,Cargo,Email,Telefono,Rubro,Ciudad,SitioWeb,ConsentimientoWhatsA
 ## Presupuesto de búsquedas (IMPORTANTE)
 El límite de búsquedas web es compartido entre varios agentes: usa como máximo **22 búsquedas WebSearch**, en modo "standard".
 **Desde el 17/11/2026 la red permite abrir los directorios** www.amarillas.bo, www.directorio.com.bo, www.boliviaentusmanos.com,
-www.construex.com.bo, www.ibce.org.bo, www.fexpocruz.com.bo, www.asfi.gob.bo, www.boliviaemprende.com, bolivia.paginasamarillas.com
+www.ibce.org.bo, www.fexpocruz.com.bo, www.asfi.gob.bo, www.boliviaemprende.com, bolivia.paginasamarillas.com
 y algunos diarios (lostiempos.com, eju.tv, correodelsur.com). Úsalos: abre con WebFetch (o `curl -sL` por Bash) las páginas de
 LISTADO por rubro y ciudad de esos directorios y saca de cada página varias empresas con su teléfono y correo publicados.
 Eso rinde mucho más que los resúmenes del buscador. Usa WebSearch sobre todo para encontrar las URL de esos listados.
 cybo.com y vymaps.com responden 403: no insistas con ellos.
+**PROHIBIDO usar www.construex.com.bo** (desde el 04/12/2026): su robots.txt bloquea a ClaudeBot, anthropic-ai y Claude-Web.
+**Antes de recorrer un directorio nuevo, lee su /robots.txt**: si bloquea a ClaudeBot, anthropic-ai o Claude-Web (o a todos con
+«Disallow: /»), no lo uses y anótalo en tu informe.
 **Desde el 29/11/2026 hay fuentes nuevas** (autorizadas por gerencia porque los directorios ya rinden poco):
 - www.att.gob.bo: su «Nómina de proveedores» es de los proveedores de la propia ATT, NO de operadores (comprobado 30/11); úsala solo si buscas operadores en otra sección del sitio.
 - www.anh.gob.bo → talleres de conversión a GNV y estaciones de servicio registrados.
