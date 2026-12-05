@@ -40,7 +40,12 @@ public class AvisoInteresado(AppDbContext db, IEnviadorEmail enviador, IEnviador
                 html.Append($"<p style=\"font-size:15px;\"><b>{WebUtility.HtmlEncode(p.Empresa)}</b> respondió por {WebUtility.HtmlEncode(canal)}. <b>{WebUtility.HtmlEncode(paso)}</b>.</p>");
                 html.Append(FichaInteresado.Html(p, servicio, asunto, texto, DateTime.UtcNow, campanas.Value.UrlPublica));
                 html.Append("</div>");
-                var titulo = intencion == IntencionRespuesta.PideDemo ? $"LLAMAR HOY: {p.Empresa} pide demo" : $"Nuevo interesado: {p.Empresa}";
+                var titulo = intencion switch
+                {
+                    IntencionRespuesta.PideDemo => $"LLAMAR HOY: {p.Empresa} pide demo",
+                    IntencionRespuesta.NoInteresa => $"No le interesa: {p.Empresa}",
+                    _ => $"Nuevo interesado: {p.Empresa}",
+                };
                 var r = await enviador.EnviarAsync(new CorreoSaliente(o.Para, null, titulo, html.ToString(),
                     campanas.Value.UrlPublica, p.Email, Copia: o.Copia, Interno: true), ct);
                 if (!r.Exito) log.LogWarning("No se pudo enviar el aviso de interesado de {Empresa}: {Error}", p.Empresa, r.Error);

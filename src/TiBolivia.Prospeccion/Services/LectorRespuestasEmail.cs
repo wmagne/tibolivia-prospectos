@@ -105,7 +105,8 @@ public partial class LectorRespuestasEmail(
             }
             else
             {
-                Respuestas.Registrar(prospecto, fecha);
+                Respuestas.Registrar(prospecto, fecha,
+                    RespuestaAutomatica.Clasificar(texto, r.Envelope.Subject) == IntencionRespuesta.NoInteresa);
                 db.Interacciones.Add(new Interaccion { ProspectoId = prospecto.Id, Tipo = TipoInteraccion.Sistema, Detalle = "Respondió por correo: " + r.Envelope.Subject });
                 await db.SaveChangesAsync(ct);
                 await aviso.EnviarAsync(prospecto, "correo", r.Envelope.Subject, texto, ct);

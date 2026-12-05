@@ -207,7 +207,7 @@ public static class WhatsAppWebhook
         }
 
         // El prospecto respondió: se pausa la secuencia automática para que lo atienda una persona / el chatbot.
-        Respuestas.Registrar(prospecto, ahora);
+        Respuestas.Registrar(prospecto, ahora, RespuestaAutomatica.Clasificar(texto, null) == IntencionRespuesta.NoInteresa);
         await db.SaveChangesAsync(ct);
 
         // Un aviso por conversación, no uno por cada mensaje: solo el primero en 12 horas.
