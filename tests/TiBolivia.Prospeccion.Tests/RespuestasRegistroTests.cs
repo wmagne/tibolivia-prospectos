@@ -33,4 +33,22 @@ public class RespuestasRegistroTests
         Assert.Equal(EstadoInscripcion.Detenida, i.Estado);
         Assert.Null(i.ProximoEnvio);
     }
+
+    // Textos reales que el informe del 04/12/2026 mostraba como «interesados».
+    [Theory]
+    [InlineData("No pude identificar su mensaje anterior. Si necesita información sobre algún inmueble, cuénteme cómo puedo ayudarle!")]
+    [InlineData("¡Hola! Bienvenido a Zedani ✨ Para guiarle mejor: ¿desde qué ciudad de Bolivia nos escribe?")]
+    [InlineData("Con gusto le cotizamos su flete. Envíe su solicitud a comercial@ejemplo.com, para que quede registrada.")]
+    [InlineData("Gracias por comunicarte con Met Hotel La Paz. ¿Cómo podemos ayudarte?")]
+    public void Los_bots_de_WhatsApp_no_son_interesados(string texto) =>
+        Assert.True(RespuestaAutomatica.EsContestador(texto));
+
+    [Theory]
+    [InlineData("Ahora no", IntencionRespuesta.NoInteresa)]
+    [InlineData("Ahora no.", IntencionRespuesta.NoInteresa)]
+    [InlineData("Hola, buenas tardes. Por ahora no estamos interesados en el servicio.", IntencionRespuesta.NoInteresa)]
+    [InlineData("Sí, me interesa", IntencionRespuesta.PideDemo)]
+    [InlineData("Ahora no puedo, llámeme el lunes", IntencionRespuesta.PideDemo)]
+    public void El_boton_ahora_no_es_un_no(string texto, IntencionRespuesta esperada) =>
+        Assert.Equal(esperada, RespuestaAutomatica.Clasificar(texto, null));
 }

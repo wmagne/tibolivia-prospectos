@@ -180,6 +180,7 @@ public static partial class PaqueteCampanas
         await WhatsAppConPermisoAsync(db, software);
         await CampanasPorRubroNuevoAsync(db);
         await ServiciosDelSitioWebAsync(db);
+        await SistemaTiboliviaAsync(db);
         await db.SaveChangesAsync();
     }
 

@@ -38,7 +38,16 @@ public class RespuestaAutomatica(AppDbContext db, IEnviadorEmail enviador, Rende
          "en breve le atenderemos", "en breve te atenderemos", "con quien tengo el gusto", "con quién tengo el gusto", "dejanos los siguientes datos",
          "déjanos los siguientes datos", "horario de atención", "horario de atencion", "horarios de atención", "horarios de atencion",
          "gracias por su preferencia", "estamos para servirte", "estamos para servirle", "atenderemos su mensaje", "atenderemos tu mensaje",
-         "en breve le responderemos", "en breve te responderemos", "en un momento le atenderemos"];
+         "en breve le responderemos", "en breve te responderemos", "en un momento le atenderemos",
+         // Bots de WhatsApp que piden datos para derivar o contestan cualquier cosa (vistos el 01/12/2026).
+         "no pude identificar su mensaje", "para guiarle mejor", "para guiarte mejor", "catalogo virtual", "catálogo virtual",
+         "así podremos derivarlo", "asi podremos derivarlo", "envíe su solicitud a", "envie su solicitud a"];
+
+    /// <summary>
+    /// Respuestas que son un «no» aunque no lo digan con esas palabras: el botón «Ahora no» de la plantilla de WhatsApp
+    /// llega como texto suelto. Se compara el mensaje entero: «ahora no puedo, llámeme el lunes» sí es interés.
+    /// </summary>
+    private static readonly string[] NoInteresaExacto = ["ahora no", "no", "no gracias", "no, gracias"];
 
     /// <summary>Saludo o contestador automático (correo o WhatsApp Business): no es una persona respondiendo.</summary>
     public static bool EsContestador(string? texto)
@@ -56,6 +65,7 @@ public class RespuestaAutomatica(AppDbContext db, IEnviadorEmail enviador, Rende
     {
         var propio = FichaInteresado.Extracto(texto, 1500).ToLowerInvariant();
         if (PalabrasNoInteresa.Any(propio.Contains)) return IntencionRespuesta.NoInteresa;
+        if (NoInteresaExacto.Contains(propio.Trim().TrimEnd('.', '!', ' '))) return IntencionRespuesta.NoInteresa;
         // Un contestador ("gracias por escribirnos, un asesor le responderá") no pide nada aunque hable de asistencia o precios.
         if (EsContestador(propio)) return IntencionRespuesta.Otro;
         // El botón "Diagnóstico gratuito" de los correos llega con ese asunto y el cuerpo vacío.

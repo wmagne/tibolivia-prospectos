@@ -242,6 +242,52 @@ if (args.Contains("--crear-plantilla-aviso-interesado"))
 // Respuestas de empresas que nadie contestó todavía (60 días). Sin --aplicar solo cuenta; con --aplicar les responde
 // por correo, avisa por WhatsApp al comercial de las que piden demo o preguntan, y le manda por correo el resumen
 // con lo que escribió cada una. El registro del servidor es público: aquí no se imprime lo que escribieron.
+if (args.Contains("--reclasificar-interesados"))
+{
+    // Los «interesados» que entraron antes de que el sistema reconociera los bots de WhatsApp (01/12/2026): saludos
+    // automáticos y el botón «Ahora no» los dejaron como interesados y llenaron el informe diario de falsos negocios.
+    // Se mira lo último que escribió cada uno: si es un contestador vuelve a «Contactado» (las campañas de recontacto lo
+    // retoman), si dijo que no queda perdido y no se le escribe más. Sin --aplicar solo muestra lo que haría.
+    using var scope = app.Services.CreateScope();
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    var aplicar = args.Contains("--aplicar");
+    var interesados = await db.Prospectos.Include(p => p.Inscripciones).ThenInclude(i => i.Campana)
+        .Where(p => p.Estado == EstadoProspecto.Interesado).ToListAsync();
+    int bots = 0, noes = 0, quedan = 0;
+    foreach (var p in interesados)
+    {
+        var m = await db.Mensajes.Where(x => x.ProspectoId == p.Id && x.Direccion == DireccionMensaje.Entrante)
+            .OrderByDescending(x => x.CreadoEn).Select(x => new { x.Asunto, x.Cuerpo }).FirstOrDefaultAsync();
+        if (m is null) { quedan++; Console.WriteLine($"OK queda  | {p.Empresa} | sin mensaje guardado"); continue; }
+        var esBot = RespuestaAutomatica.EsContestador(m.Cuerpo);
+        var intencion = RespuestaAutomatica.Clasificar(m.Cuerpo, m.Asunto);
+        var texto = FichaInteresado.Extracto(m.Cuerpo, 70);
+        if (intencion == IntencionRespuesta.NoInteresa)
+        {
+            noes++; Console.WriteLine($"OK no     | {p.Empresa} | {texto}");
+            if (aplicar)
+            {
+                Respuestas.Registrar(p, p.UltimaRespuestaEn ?? DateTime.UtcNow, noInteresa: true);
+                db.Interacciones.Add(new Interaccion { ProspectoId = p.Id, Tipo = TipoInteraccion.Sistema, Detalle = "Reclasificado: no le interesa (" + texto + ")" });
+            }
+        }
+        else if (esBot)
+        {
+            bots++; Console.WriteLine($"OK bot    | {p.Empresa} | {texto}");
+            if (aplicar)
+            {
+                p.Estado = EstadoProspecto.Contactado;
+                p.ActualizadoEn = DateTime.UtcNow;
+                db.Interacciones.Add(new Interaccion { ProspectoId = p.Id, Tipo = TipoInteraccion.Sistema, Detalle = "Reclasificado: era una respuesta automática (" + texto + ")" });
+            }
+        }
+        else { quedan++; Console.WriteLine($"OK queda  | {p.Empresa} | {intencion} | {texto}"); }
+    }
+    if (aplicar) await db.SaveChangesAsync();
+    Console.WriteLine($"OK interesados: {interesados.Count} · bots: {bots} · no les interesa: {noes} · quedan como interesados: {quedan}{(aplicar ? " · APLICADO" : " · ensayo, nada cambió")}");
+    return;
+}
+
 if (args.Contains("--responder-pendientes"))
 {
     using var scope = app.Services.CreateScope();

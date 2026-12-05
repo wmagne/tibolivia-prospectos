@@ -20,7 +20,7 @@ on:
         required: true
         default: diagnostico
         type: choice
-        options: [diagnostico, instalar, cambiar-correo, whatsapp-completar, whatsapp-plantillas, whatsapp-plantilla-sicoes, whatsapp-borrar-plantilla-sicoes-anterior, verificar-correos, whatsapp-probar, whatsapp-plantilla-aviso-interesado, responder-pendientes-ensayo, responder-pendientes, whatsapp-seguimiento, whatsapp-liberar-numero]
+        options: [diagnostico, instalar, cambiar-correo, whatsapp-completar, whatsapp-plantillas, whatsapp-plantilla-sicoes, whatsapp-borrar-plantilla-sicoes-anterior, verificar-correos, whatsapp-probar, whatsapp-plantilla-aviso-interesado, responder-pendientes-ensayo, responder-pendientes, reclasificar-interesados-ensayo, reclasificar-interesados, whatsapp-seguimiento, whatsapp-liberar-numero]
       dominio:
         description: Dominio del sistema
         required: true
@@ -118,6 +118,14 @@ jobs:
           SSHPASS: ${{ secrets.SERVIDOR_CLAVE_SSH }}
         run: |
           sshpass -e ssh "$USUARIO@$SERVIDOR" "docker exec -e Logging__LogLevel__Default=Warning tibolivia-prospectos-app dotnet TiBolivia.Prospeccion.dll --crear-plantilla-aviso-interesado 2>&1 | grep -E '^(OK|ERR)'"
+
+      - name: Reclasificar interesados (bots y «no»)
+        if: env.ACCION == 'reclasificar-interesados-ensayo' || env.ACCION == 'reclasificar-interesados'
+        env:
+          SSHPASS: ${{ secrets.SERVIDOR_CLAVE_SSH }}
+        run: |
+          EXTRA=""; [ "$ACCION" = reclasificar-interesados ] && EXTRA="--aplicar"
+          sshpass -e ssh "$USUARIO@$SERVIDOR" "docker exec -e Logging__LogLevel__Default=Warning tibolivia-prospectos-app dotnet TiBolivia.Prospeccion.dll --reclasificar-interesados $EXTRA 2>&1 | grep -E '^(OK|ERR)'"
 
       - name: Responder a las empresas que contestaron (ensayo o envío)
         if: env.ACCION == 'responder-pendientes-ensayo' || env.ACCION == 'responder-pendientes'
