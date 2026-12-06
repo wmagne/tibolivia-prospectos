@@ -7,14 +7,14 @@ Cochabamba — negocios con DELIVERY: restaurantes, pollerías, pizzerías, farm
 Tarija, Sucre, Oruro, Potosí, Trinidad — negocios con DELIVERY y empresas de mensajería (WhatsApp de pedidos)
 Santa Cruz — tiendas con venta por WhatsApp/Instagram: ropa, calzado, cosméticos, tecnología, accesorios, mascotas
 La Paz — tiendas con venta por WhatsApp/Instagram y catálogos en línea
-Cochabamba — tiendas con venta por WhatsApp/Instagram y catálogos en línea
+# agotado 2026-12-06 (8 nuevas; amarillas.bo y boliviaentusmanos ya cargados, sitios propios no abren): Cochabamba — tiendas con venta por WhatsApp/Instagram y catálogos en línea
 # agotado 2026-11-29 (última pasada: 13 nuevas; los directorios abiertos ya no traen más): Santa Cruz — clínicas, consultorios, odontológicas, laboratorios, fisioterapia, estética (citas por WhatsApp)
-La Paz y El Alto — clínicas, consultorios, odontológicas, laboratorios, estética
-Cochabamba — clínicas, consultorios, odontológicas, laboratorios, estética
+# agotado 2026-12-06 (3 nuevas; boliviaentusmanos recorrido entero): La Paz y El Alto — clínicas, consultorios, odontológicas, laboratorios, estética
+# agotado 2026-12-06 (6 nuevas; servicios.lostiempos.com no abre desde la sesión): Cochabamba — clínicas, consultorios, odontológicas, laboratorios, estética
 # agotado 2026-11-29 (última pasada: 10 nuevas; los directorios abiertos ya no traen más): Santa Cruz — gimnasios, academias, institutos, centros de idiomas, guarderías, colegios privados
 La Paz y Cochabamba — gimnasios, academias, institutos, centros de idiomas, colegios privados
 Santa Cruz — distribuidoras e importadoras (alimentos, bebidas, limpieza, ferretería, repuestos)
-La Paz y El Alto — distribuidoras, importadoras e industrias medianas
+# agotado 2026-12-06 (11 nuevas; amarillas.bo y boliviaentusmanos ya cargados): La Paz y El Alto — distribuidoras, importadoras e industrias medianas
 Cochabamba — distribuidoras, importadoras e industrias medianas
 Santa Cruz — transporte de carga, logística, almacenes, agencias aduaneras
 Bolivia — transporte interdepartamental, encomiendas y carga (todas las ciudades)
