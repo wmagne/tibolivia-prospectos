@@ -15,16 +15,16 @@ La Paz — tiendas con venta por WhatsApp/Instagram y catálogos en línea
 La Paz y Cochabamba — gimnasios, academias, institutos, centros de idiomas, colegios privados
 Santa Cruz — distribuidoras e importadoras (alimentos, bebidas, limpieza, ferretería, repuestos)
 # agotado 2026-12-06 (11 nuevas; amarillas.bo y boliviaentusmanos ya cargados): La Paz y El Alto — distribuidoras, importadoras e industrias medianas
-Cochabamba — distribuidoras, importadoras e industrias medianas
+# agotado 2026-12-07 (2 nuevas; más del 95 % ya cargado, icam.bo no abre): Cochabamba — distribuidoras, importadoras e industrias medianas
 Santa Cruz — transporte de carga, logística, almacenes, agencias aduaneras
 Bolivia — transporte interdepartamental, encomiendas y carga (todas las ciudades)
 Santa Cruz — inmobiliarias, constructoras, materiales de construcción, ferreterías grandes
 La Paz y Cochabamba — inmobiliarias, constructoras, materiales de construcción
 # agotado 2026-11-30 (última pasada: 8 nuevas; directorios ya cubiertos): Santa Cruz — hoteles, apart hoteles, salones de eventos, catering, agencias de viaje
-La Paz, Cochabamba y Uyuni — hoteles, agencias de turismo, eventos
+# agotado 2026-12-07 (4 nuevas; turismo.produccion.gob.bo no abre desde la sesión): La Paz, Cochabamba y Uyuni — hoteles, agencias de turismo, eventos
 # agotado 2026-12-01 (última pasada: 4 nuevas; directorios ya cubiertos): Santa Cruz — talleres mecánicos, lubricentros, lavaderos de autos, repuestos, rent a car, concesionarios
 La Paz y Cochabamba — talleres, repuestos, lubricentros, concesionarios
-Santa Cruz — servicios empresariales: contables, abogados, consultoras, seguridad privada, limpieza, publicidad
+# agotado 2026-12-07 (13 nuevas; no hay lista pública de empresas de seguridad con licencia): Santa Cruz — servicios empresariales: contables, abogados, consultoras, seguridad privada, limpieza, publicidad
 La Paz y Cochabamba — servicios empresariales: contables, consultoras, seguridad, limpieza, publicidad
 Montero, Warnes, Cotoca, La Guardia, Yapacaní, Camiri — comercios y agroindustria con WhatsApp publicado
 Tarija y Sucre — comercios, distribuidoras, clínicas, hoteles y colegios
