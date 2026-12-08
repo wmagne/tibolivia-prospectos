@@ -6,7 +6,7 @@ en `src/TiBolivia.Prospeccion/Data/PaqueteCampanasWeb.cs` (correo con enlace a s
 seguimiento y llamada) y su regla en `appsettings.json` (`Campanas:OtrasAutoInscripciones`, antes de las reglas
 generales), se agrega la fila aquí y se avisa en el informe del día.
 
-Revisado por última vez: 2026-12-07 (commit 843c860 del sitio: página nueva /sistema/ y su guía /sistema/ayuda/).
+Revisado por última vez: 2026-12-08 (commit 2dca454 del sitio: sin productos ni precios nuevos; solo deja de publicar la cantidad y los nombres de clientes, que pasan a ser confidenciales).
 
 | Producto en el sitio | Página | Campaña en el sistema | A quién se inscribe (regla) |
 | --- | --- | --- | --- |
