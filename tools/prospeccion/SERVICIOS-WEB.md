@@ -6,11 +6,12 @@ en `src/TiBolivia.Prospeccion/Data/PaqueteCampanasWeb.cs` (correo con enlace a s
 seguimiento y llamada) y su regla en `appsettings.json` (`Campanas:OtrasAutoInscripciones`, antes de las reglas
 generales), se agrega la fila aquí y se avisa en el informe del día.
 
-Revisado por última vez: 2026-12-08 (commit 2dca454 del sitio: sin productos ni precios nuevos; solo deja de publicar la cantidad y los nombres de clientes, que pasan a ser confidenciales).
+Revisado por última vez: 2026-12-09 (commit 8c7c1c2 del sitio: rubros nuevos condominios y estaciones de servicio, con campaña por correo; comisión del equipo de ventas 40 %, 10 % y 5 %, sin campaña hasta que Waldo decida cómo se paga con el sistema gratis. OJO: el sitio todavía publica «15 días gratis» y «US$ 10/US$ 20», pero desde el 09/12 el sistema es GRATIS (docs/campana/PARA_LA_CAMPANA_09-12-2026.md del CRM) y las campañas dicen eso).
 
 | Producto en el sitio | Página | Campaña en el sistema | A quién se inscribe (regla) |
 | --- | --- | --- | --- |
-| Sistema TIBolivia (nuevo, 07/12): ventas, caja y stock, 15 días gratis; US$ 20 al mes, promoción US$ 10 los 3 primeros meses para quien se registre hasta el 15/12/2026 | /sistema/ (registro en sistema.tibolivia.com/registro) | Sistema TIBolivia: prueba gratis (Farmacias, Tiendas, Ferreterías, Restaurantes, Gimnasios, Inmobiliarias). El precio sale de `ParrafoPrecioSistema`, que deja de ofrecer la promoción el 16/12 | Cada rubro por palabras del nombre (30/día nuevos + 25/día recontacto a 21 días) |
+| Sistema TIBolivia (07/12; GRATIS desde el 09/12, con cobro QR gratis y venta sin internet; sin precios en lo público) | /sistema/ (registro en sistema.tibolivia.com/registro) | Sistema TIBolivia: prueba gratis (<rubro>) por correo y WhatsApp Sistema: <segmento> (celular) | Por palabras del rubro: farmacias, tiendas, ferreterías, restaurantes, gimnasios, inmobiliarias, condominios y estaciones (correo); tiendas, restaurantes y panaderías, gimnasios, condominios, estaciones, seguridad y limpieza (celular, 8/día cada una) |
+| Condominios y estaciones de servicio en el Sistema (nuevo, 08/12) | /sistema/#nuevos-rubros | Sistema TIBolivia: prueba gratis (Condominios) y (Estaciones de servicio) | Nombre, necesidad o notas con condominio o estación de servicio, con correo (20/día) y recontacto (20/día) |
 | Facturación en línea SIAT (desde Bs 79) | /facturacion/ | Facturación SIAT desde Bs 79 (sitio web) | Comercios, ferreterías, librerías, distribuidoras e importadoras (80/día) |
 | Cobros con QR confirmados por el banco | /cobros-qr/ | Cobros con QR confirmados por el banco (sitio web) | Gastronomía (100/día) y comercio minorista (40/día) |
 | Sistema de ventas e inventario | / (#productos) | Publicidad por rubro (correo) y la de Novedades | Resto de empresas con correo |

@@ -13,7 +13,7 @@ public class CampanasCrmTests
         await PaqueteCampanas.AplicarAsync(db);
         var campanas = await db.Campanas.Include(c => c.Pasos).ThenInclude(p => p.Plantilla)
             .Where(c => c.Nombre.StartsWith("Sistema TIBolivia")).ToListAsync();
-        Assert.Equal(6, campanas.Count);
+        Assert.Equal(8, campanas.Count);
         foreach (var c in campanas)
         {
             Assert.True(c.Activa);
@@ -36,8 +36,8 @@ public class CampanasCrmTests
         var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "appsettings.json")));
         var nombres = json.RootElement.GetProperty("Campanas").GetProperty("OtrasAutoInscripciones").EnumerateArray()
             .Select(r => r.GetProperty("Campana").GetString()!).Where(n => n.StartsWith("Sistema TIBolivia")).Distinct().ToList();
-        Assert.Equal(6, nombres.Count);
-        Assert.All(nombres, n => Assert.Matches(@"^Sistema TIBolivia: prueba gratis \((Farmacias|Tiendas|Ferreterías|Restaurantes|Gimnasios|Inmobiliarias)\)$", n));
+        Assert.Equal(8, nombres.Count);
+        Assert.All(nombres, n => Assert.Matches(@"^Sistema TIBolivia: prueba gratis \((Farmacias|Tiendas|Ferreterías|Restaurantes|Gimnasios|Inmobiliarias|Condominios|Estaciones de servicio)\)$", n));
     }
 
     [Fact]
@@ -45,7 +45,7 @@ public class CampanasCrmTests
     {
         var db = new AppDbContext(new DbContextOptionsBuilder<AppDbContext>().UseInMemoryDatabase(Guid.NewGuid().ToString()).Options);
         await PaqueteCampanas.AplicarAsync(db);
-        foreach (var (rubro, modulo) in new[] { ("Gimnasios", "módulo de gimnasio"), ("Inmobiliarias", "módulo de inmobiliaria") })
+        foreach (var (rubro, modulo) in new[] { ("Gimnasios", "módulo de gimnasio"), ("Inmobiliarias", "módulo de inmobiliaria"), ("Condominios", "módulo de condominios"), ("Estaciones de servicio", "módulo de estaciones de servicio") })
         {
             var c = await db.Campanas.Include(x => x.Pasos).ThenInclude(p => p.Plantilla).FirstAsync(x => x.Nombre == $"Sistema TIBolivia: prueba gratis ({rubro})");
             Assert.All(c.Pasos.Where(p => p.Canal == Domain.Canal.Email), p => Assert.Contains(modulo, p.Plantilla.Cuerpo));

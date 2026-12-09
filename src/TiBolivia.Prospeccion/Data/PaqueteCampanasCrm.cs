@@ -83,6 +83,19 @@ public static partial class PaqueteCampanas
                 ["<b>Urbanizaciones con plano</b> y estado de cada lote.",
                  "Contratos en <b>cuotas en bolivianos o dólares</b>, con tipo de cambio.",
                  "Mora y cobranza, y una <b>cuenta del cliente con QR</b> para pagar sus cuotas."], "inmobiliaria"),
+            // Rubros nuevos del sitio desde el 08/12 (sección «Ahora también para condominios y estaciones de servicio»).
+            ("Condominios", "administradoras de condominios y edificios",
+                "{{Empresa}}: expensas, mora y portería de sus condominios en un solo sistema",
+                "Expensas al día y portería con QR",
+                ["Unidades con coeficiente y <b>expensas</b> por coeficiente, m² o fijas, con cuotas extraordinarias.",
+                 "Cobro con recibo, <b>morosidad con aviso por WhatsApp</b>, gastos e informe para la asamblea.",
+                 "<b>Portería y seguridad</b>: autorizados con permiso QR, turnos de guardia y rondas con QR en el mapa."], "condominios"),
+            ("Estaciones de servicio", "estaciones de servicio",
+                "{{Empresa}}: turnos, tanques y flotas de su estación en un solo sistema",
+                "Turnos de playeros cuadrados y tanques bajo control",
+                ["<b>Venta en playa</b> con placa y turnos del playero con lectura de totalizadores y arqueo.",
+                 "<b>Tanques</b>, cisternas y varillaje, y precios con historial.",
+                 "<b>Flotas con crédito</b>, cupos y vales. No emite todavía la factura de combustible."], "estaciones de servicio"),
         ];
 
         foreach (var r in rubros)
