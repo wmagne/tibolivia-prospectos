@@ -35,24 +35,33 @@ public class CampanasWhatsAppSistemaTests
     }
 
     [Fact]
-    public async Task La_promocion_de_US_10_no_se_ofrece_a_los_rubros_que_pagan_modulo_aparte()
+    public async Task El_primer_mensaje_es_una_pregunta_sin_enlace_y_el_segundo_lleva_el_registro()
     {
         foreach (var c in await CampanasAsync())
         {
-            var textos = c.Pasos.Select(p => p.Plantilla.Cuerpo).ToList();
-            var conModulo = ConModulo.Any(m => c.Nombre.Contains(m));
-            if (conModulo) Assert.All(textos, t => Assert.DoesNotContain("15/12", t));
-            else Assert.Contains(textos, t => t.Contains("US$ 20"));
+            var pasos = c.Pasos.OrderBy(p => p.Orden).Select(p => p.Plantilla.Cuerpo).ToList();
+            // Un primer mensaje con enlace a un desconocido es lo que más se reporta como spam.
+            Assert.DoesNotContain("http", pasos[0]);
+            Assert.Contains("?", pasos[0]);
+            if (!c.Nombre.Contains("Condominios") && !c.Nombre.Contains("Estaciones")) Assert.Contains(PaqueteCampanas.UrlRegistroCrm, pasos[1]);
+            Assert.Contains("no le vuelvo a escribir", pasos[1]);
         }
     }
 
     [Fact]
-    public void La_frase_del_precio_deja_la_promocion_el_16_de_diciembre()
+    public async Task Ningun_mensaje_dice_precios_ni_lo_que_todavia_no_se_puede_anunciar()
     {
-        Assert.Contains("US$ 10", PaqueteCampanas.PrecioWhatsAppSistema(new DateTime(2026, 12, 16, 3, 30, 0, DateTimeKind.Utc)));
-        var despues = PaqueteCampanas.PrecioWhatsAppSistema(new DateTime(2026, 12, 16, 12, 0, 0, DateTimeKind.Utc));
-        Assert.DoesNotContain("US$ 10", despues);
-        Assert.Contains("US$ 20 al mes", despues);
+        foreach (var c in await CampanasAsync())
+            foreach (var p in c.Pasos)
+                foreach (var x in PaqueteCampanas.ProhibidoEnCampanas)
+                    Assert.DoesNotContain(x, p.Plantilla.Cuerpo, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    public async Task Los_rubros_con_modulo_dicen_que_el_modulo_es_aparte()
+    {
+        foreach (var c in (await CampanasAsync()).Where(c => ConModulo.Any(m => c.Nombre.Contains(m))))
+            Assert.Contains(c.Pasos, p => p.Plantilla.Cuerpo.Contains("es aparte"));
     }
 
     [Fact]

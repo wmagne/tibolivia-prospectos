@@ -290,15 +290,18 @@ if (args.Contains("--reclasificar-interesados"))
 
 if (args.Contains("--revisar-plantillas-sistema"))
 {
-    // Solo lectura: confirma en la base del servidor que los correos del Sistema TIBolivia dicen el precio y el enlace del sitio.
+    // Solo lectura: confirma en la base del servidor que los correos y WhatsApp del Sistema TIBolivia dicen GRATIS, llevan el
+    // registro y no dicen nada de lo que ya no es cierto o todavía no se puede anunciar.
     using var scope = app.Services.CreateScope();
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-    var lista = await db.Plantillas.Where(p => p.Nombre.StartsWith("CRM ") && p.Canal == Canal.Email).OrderBy(p => p.Nombre).ToListAsync();
+    var lista = await db.Plantillas.Where(p => (p.Nombre.StartsWith("CRM ") && p.Canal == Canal.Email) || p.Nombre.StartsWith("WhatsApp Sistema ")).OrderBy(p => p.Nombre).ToListAsync();
     foreach (var p in lista)
     {
         var c = p.Cuerpo ?? "";
-        var bien = c.Contains("US$ 20 al mes") && c.Contains(PaqueteCampanas.UrlRegistroCrm) && !c.Contains("Bs 250") && !c.Contains("{Url");
-        Console.WriteLine($"{(bien ? "OK " : "ERR")} {p.Nombre} | promoción US$ 10: {(c.Contains("US$ 10") ? "sí" : "no")}");
+        var prohibido = PaqueteCampanas.ProhibidoEnCampanas.FirstOrDefault(x => c.Contains(x, StringComparison.OrdinalIgnoreCase));
+        var bien = prohibido is null && !c.Contains("{Url") && !c.Contains("{s.")
+            && (p.Canal != Canal.Email || (c.Contains("GRATIS") && c.Contains(PaqueteCampanas.UrlRegistroCrm)));
+        Console.WriteLine($"{(bien ? "OK " : "ERR")} {p.Nombre}{(prohibido is null ? "" : $" | dice «{prohibido}»")}");
     }
     var inscritos = await db.Inscripciones.CountAsync(i => i.Campana.Nombre.StartsWith("Sistema TIBolivia"));
     Console.WriteLine($"OK plantillas: {lista.Count} · inscritos en las campañas del Sistema TIBolivia: {inscritos}");

@@ -8,68 +8,57 @@ namespace TiBolivia.Prospeccion.Data;
 /// base). No envía nada solo: arma la tarea con el texto listo y el comercial lo revisa y lo manda con el botón WhatsApp,
 /// así que no hay plantilla de Meta ni envío masivo. Pocas por día y por rubro, porque cada respuesta la atiende una persona
 /// y un número que recibe muchos reportes de spam se pierde.
-/// Precio: solo el que es verdad para ese rubro. La promoción de US$ 10 es del plan sin módulos; donde hace falta un módulo
-/// (gimnasio, condominio, estación, planillas) se dice su precio del catálogo y se ofrece la prueba gratis.
+/// Cómo escribir (docs/campana/PARA_LA_CAMPANA_09-12-2026.md del CRM): el primer mensaje es corto, SIN enlace y con una pregunta;
+/// el segundo lleva el enlace (y el video del rubro cuando exista); si dice que no, no se le vuelve a escribir. En lo público solo
+/// «GRATIS»: ningún precio. Donde hace falta un módulo (gimnasio, condominio, estación, planillas) se dice que es aparte y se consulta.
 /// Las reglas de inscripción están en appsettings.json (Campanas:OtrasAutoInscripciones, destino "Celular").
 /// </summary>
 public static partial class PaqueteCampanas
 {
     public const string PrefijoWhatsAppSistema = "WhatsApp Sistema: ";
 
-    /// <summary>La frase del precio para los rubros que no necesitan módulo. Cambia sola el 16/12, como el correo.</summary>
-    public static string PrecioWhatsAppSistema(DateTime ahoraUtc) =>
-        ahoraUtc < FinPromocionSistema
-            ? "Pruébelo gratis 15 días; si se registra hasta el 15/12, los 3 primeros meses son US$ 10 al mes y después US$ 20."
-            : "Pruébelo gratis 15 días; después son US$ 20 al mes.";
-
     private static async Task SistemaPorWhatsAppAsync(AppDbContext db)
     {
         var sistema = await ServicioAsync(db, "Sistema TIBolivia (CRM): prueba gratis", "");
-        var precio = PrecioWhatsAppSistema(DateTime.UtcNow);
-        const string saludo = "Hola, le escribe {{Comercial}} de TIBolivia, empresa cruceña de sistemas. ";
+        const string saludo = "Hola, le escribe {{Comercial}} de TIBolivia, empresa boliviana de sistemas. ";
+        const string gratis = "El sistema es GRATIS y el cobro con QR también, sin tarjeta y sin instalar nada, con soporte en línea por WhatsApp. ";
+        const string registro = "Se registra en " + UrlRegistroCrm + " y si quiere lo configuramos juntos por aquí.";
         const string baja = " Si no le interesa, me avisa y no le vuelvo a escribir.";
 
         (string Clave, string Para, string Primero, string Segundo)[] segmentos =
         [
             ("Tiendas", "tiendas, minimarkets, licorerías y almacenes",
-                saludo + "¿En {{Empresa}} la caja cuadra todos los días? Tenemos un sistema que se usa desde el celular o la computadora: " +
-                "cobra con código de barras, vende por unidad, six pack o caja, avisa qué se está acabando y cierra la caja por turno. " +
-                precio + $" Se registra aquí: {UrlRegistroCrm} ¿Le muestro cómo funciona en 10 minutos?",
-                "Le dejo la guía con videos cortos de cómo se vende y se cierra la caja: " + UrlGuiaSistema + " " + precio + baja),
+                saludo + "¿En {{Empresa}} anotan las ventas en cuaderno o ya usan un sistema? Le pregunto porque tenemos uno gratis para tiendas.",
+                gratis + "Cobra con lector de código de barras, calcula el vuelto, avisa qué se está acabando y le muestra la ganancia del día. " +
+                "Trae miles de productos ya cargados. " + registro + baja),
             ("Restaurantes y panaderías", "restaurantes, panaderías y venta de comida",
-                saludo + "¿Sabe cuánto gastó hoy en insumos en {{Empresa}} contra lo que vendió? Nuestro sistema descuenta los insumos " +
-                "de cada venta según la receta, maneja sabores, tamaños y extras, cierra la caja y cobra con QR confirmado por el banco. " +
-                precio + $" Se registra aquí: {UrlRegistroCrm} ¿Le paso un video corto?",
-                "Le dejo la guía con videos de cómo funciona: " + UrlGuiaSistema + " Si quiere, lo configuramos juntos con sus productos en una llamada corta." + baja),
+                saludo + "¿En {{Empresa}} saben cuánto gastan en insumos contra lo que venden cada día? Tenemos un sistema gratis que lo calcula solo.",
+                gratis + "Descuenta los insumos de cada venta según la receta, maneja sabores, tamaños y extras, cierra la caja y cobra con QR que se confirma solo. " +
+                registro + baja),
             ("Gimnasios", "gimnasios y academias",
-                saludo + "Para {{Empresa}}: membresías libres o por sesiones, control de ingreso por carnet en recepción, renovaciones sin perder días, " +
-                "congelar la membresía y aviso de vencimiento por WhatsApp. Se prueba gratis 15 días; después es el plan del sistema, US$ 20 al mes, " +
-                $"más el módulo de gimnasio, US$ 8,5 al mes. Se registra aquí: {UrlRegistroCrm} ¿Le muestro cómo funciona en 10 minutos?",
-                "Retomo mi mensaje sobre el sistema para gimnasios. Si quiere, cargamos juntos sus planes y unos socios de prueba en una llamada corta." + baja),
+                saludo + "¿En {{Empresa}} cómo controlan hoy las membresías y quién entra con la mensualidad vencida?",
+                "Tenemos un sistema para gimnasios y academias: membresías libres o por sesiones, ingreso por carnet en recepción, renovaciones sin perder días, " +
+                "congelar la membresía y aviso de vencimiento por WhatsApp. " + gratis + "El módulo de gimnasio es aparte: se lo explico si le interesa. " + registro + baja),
             ("Condominios", "administradoras de condominios y edificios",
-                saludo + "Para administrar condominios: expensas por coeficiente, m² o fijas, cuotas extraordinarias, mora y recibos, " +
+                saludo + "¿Cuántos edificios o unidades administra {{Empresa}}, y cómo llevan hoy las expensas y la mora?",
+                "Tenemos un sistema para administrar condominios: expensas por coeficiente, m² o fijas, cuotas extraordinarias, mora y recibos, " +
                 "la cuenta de cada propietario con QR para pagar, informe para la asamblea, portería con autorizados y rondas de guardias con QR. " +
-                "¿Cuántos edificios o unidades administra {{Empresa}}? Le preparo una prueba gratis con uno de ellos.",
-                "Retomo mi mensaje sobre el sistema para condominios. El plan para administradoras es US$ 90 al mes más el módulo de condominios, " +
-                "desde US$ 12,5 al mes con 100 unidades. Se prueba gratis 15 días con uno de sus edificios. ¿Coordinamos 15 minutos?" + baja),
+                "El módulo de condominios es aparte. ¿Coordinamos 15 minutos para mostrárselo con uno de sus edificios?" + baja),
             ("Estaciones de servicio", "estaciones de servicio",
-                saludo + "Tenemos un sistema para estaciones de servicio: turnos de playeros con lectura de totalizadores y arqueo, tanques y varillaje, " +
-                "cisternas, venta en playa con placa, flotas a crédito con cupos y vales, y el parte diario para la ANH. " +
-                "¿Le muestro cómo funciona en 15 minutos con una de las islas de {{Empresa}}?",
-                "Retomo mi mensaje sobre el sistema para estaciones de servicio. Es para la administración de la estación (no emite todavía la factura de combustible). " +
-                "El módulo cuesta US$ 25 al mes hasta 8 mangueras, más el plan del sistema, y se prueba gratis 15 días. ¿Coordinamos una demostración?" + baja),
+                saludo + "¿En {{Empresa}} cómo hacen hoy el arqueo de los turnos de playeros y el parte diario para la ANH?",
+                "Tenemos un sistema para la administración de estaciones de servicio: turnos con lectura de totalizadores y arqueo, tanques y varillaje, " +
+                "cisternas, venta en playa con placa, flotas a crédito con cupos y vales, y el parte diario para la ANH. Todavía no emite la factura de combustible. " +
+                "El módulo de estaciones es aparte. ¿Le muestro cómo funciona en 15 minutos?" + baja),
             ("Seguridad y limpieza", "empresas de seguridad privada y de limpieza",
-                saludo + "Para empresas con mucho personal como {{Empresa}}: planillas de sueldos con aportes, RC-IVA, aguinaldo y finiquito, " +
-                "las novedades de cada empleado y los asientos contables, todo en el mismo sistema de ventas y contabilidad. " +
-                "¿Cuántas personas tienen en planilla? Le preparo una prueba gratis de 15 días.",
-                "Retomo mi mensaje sobre las planillas. El módulo de Recursos Humanos cuesta US$ 10 al mes con 10 empleados y US$ 0,65 por cada empleado más, " +
-                "sobre el plan del sistema. ¿Le muestro en 15 minutos cómo sale una planilla?" + baja),
+                saludo + "¿En {{Empresa}} cuántas personas tienen en planilla y con qué hacen hoy los sueldos?",
+                "Tenemos planillas de sueldos con aportes, RC-IVA, aguinaldo y finiquito, las novedades de cada empleado y los asientos contables, " +
+                "dentro del mismo sistema de ventas y contabilidad. " + gratis + "El módulo de recursos humanos es aparte: se lo explico si le interesa. " + registro + baja),
         ];
 
         foreach (var s in segmentos)
             await CampanaAsync(db, PrefijoWhatsAppSistema + s.Clave + " (celular)",
                 $"Para {s.Para} que solo publican celular. Cada día aparecen en \"Tareas\" unos pocos WhatsApp con el texto listo: " +
-                "botón WhatsApp, revisar y enviar desde su celular. Seguimiento a los 3 días.",
+                "botón WhatsApp, revisar y enviar desde su celular, mejor de 10 a 11 o de 15 a 17. Primero una pregunta sin enlace; a los 3 días, el enlace.",
                 sistema,
                 [
                     new(0, await TareaVigenteAsync(db, $"WhatsApp Sistema {s.Clave} 1 (tarea)", "Enviar WhatsApp del Sistema TIBolivia a {{Empresa}}", s.Primero)),
