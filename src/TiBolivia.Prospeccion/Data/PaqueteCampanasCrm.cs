@@ -8,8 +8,8 @@ namespace TiBolivia.Prospeccion.Data;
 /// de que alguien llame. Una campaña por rubro del CRM, con lo que ese rubro trae de propio; la llamada queda como tarea manual.
 /// Oferta desde el 09/12/2026 (docs/campana/PARA_LA_CAMPANA_09-12-2026.md del CRM): el sistema es GRATIS y el cobro con QR también.
 /// En lo público solo se dice «GRATIS»: ni el tope, ni los escalones, ni precios en dólares, ni la promoción ni la prueba de 15 días,
-/// que ya no existen. Solo virtudes, sin nombrar a otros sistemas. Todavía NO se dice «sin internet», que la IA carga productos ni
-/// «empresa certificada».
+/// que ya no existen. Solo virtudes, sin nombrar a otros sistemas. Todavía NO se dice que la IA carga productos ni «empresa
+/// certificada». La venta sin internet se anuncia desde el 09/12 (la publicó el CRM), pero sin prometer facturas sin internet.
 /// Las reglas de inscripción están en appsettings.json (Campanas:OtrasAutoInscripciones).
 /// </summary>
 public static partial class PaqueteCampanas
@@ -28,7 +28,7 @@ public static partial class PaqueteCampanas
     /// campaña del Sistema lo diga.
     /// </summary>
     public static readonly string[] ProhibidoEnCampanas =
-        ["US$", "USD", "15 días", "15/12", "sin internet", "certificad", "la IA carga", "inteligencia artificial carga"];
+        ["US$", "USD", "15 días", "15/12", "factura sin internet", "facturas sin internet", "facturar sin internet", "certificad", "la IA carga", "inteligencia artificial carga"];
 
     private static string BotonRegistro(string texto) =>
         $"<p style=\"margin:18px 0;\"><a href=\"{UrlRegistroCrm}\" style=\"display:inline-block;background:#00a8a8;color:#ffffff;text-decoration:none;" +
@@ -102,6 +102,7 @@ public static partial class PaqueteCampanas
                         {lista}
                           <li>Caja, compras, inventario con aviso de stock bajo, varias sucursales con usuarios y permisos, y la ganancia del día, desde la computadora o el celular.</li>
                           <li><b>Cobro con QR</b> del banco que se confirma solo. La <b>facturación electrónica</b> es un módulo aparte.</li>
+                          <li><b>Si se corta el internet, sigue vendiendo</b>: todo se guarda y se sube solo cuando vuelve.</li>
                         </ul>
                         """ + destacado + precios + modulo
                         + BotonRegistro("Empezar gratis") + $"""

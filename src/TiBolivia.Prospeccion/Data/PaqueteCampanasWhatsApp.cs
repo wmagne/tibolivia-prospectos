@@ -30,10 +30,10 @@ public static partial class PaqueteCampanas
             ("Tiendas", "tiendas, minimarkets, licorerías y almacenes",
                 saludo + "¿En {{Empresa}} anotan las ventas en cuaderno o ya usan un sistema? Le pregunto porque tenemos uno gratis para tiendas.",
                 gratis + "Cobra con lector de código de barras, calcula el vuelto, avisa qué se está acabando y le muestra la ganancia del día. " +
-                "Trae miles de productos ya cargados. " + registro + baja),
+                "Trae miles de productos ya cargados, y si se corta el internet sigue vendiendo: todo se guarda y se sube solo cuando vuelve. " + registro + baja),
             ("Restaurantes y panaderías", "restaurantes, panaderías y venta de comida",
                 saludo + "¿En {{Empresa}} saben cuánto gastan en insumos contra lo que venden cada día? Tenemos un sistema gratis que lo calcula solo.",
-                gratis + "Descuenta los insumos de cada venta según la receta, maneja sabores, tamaños y extras, cierra la caja y cobra con QR que se confirma solo. " +
+                gratis + "Descuenta los insumos de cada venta según la receta, maneja sabores, tamaños y extras, cierra la caja y cobra con QR que se confirma solo. Si se corta el internet, sigue vendiendo. " +
                 registro + baja),
             ("Gimnasios", "gimnasios y academias",
                 saludo + "¿En {{Empresa}} cómo controlan hoy las membresías y quién entra con la mensualidad vencida?",

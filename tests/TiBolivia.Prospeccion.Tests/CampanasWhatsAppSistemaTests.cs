@@ -58,6 +58,17 @@ public class CampanasWhatsAppSistemaTests
     }
 
     [Fact]
+    public async Task Tiendas_y_restaurantes_anuncian_la_venta_sin_internet_sin_prometer_facturas()
+    {
+        // Publicada en el CRM el 09/12: solo el punto de venta; la factura sin internet todavía no existe.
+        foreach (var c in (await CampanasAsync()).Where(c => c.Nombre.Contains("Tiendas") || c.Nombre.Contains("Restaurantes")))
+        {
+            Assert.Contains(c.Pasos, p => p.Plantilla.Cuerpo.Contains("se corta el internet"));
+            Assert.All(c.Pasos, p => Assert.DoesNotContain("factura", p.Plantilla.Cuerpo, StringComparison.OrdinalIgnoreCase));
+        }
+    }
+
+    [Fact]
     public async Task Los_rubros_con_modulo_dicen_que_el_modulo_es_aparte()
     {
         foreach (var c in (await CampanasAsync()).Where(c => ConModulo.Any(m => c.Nombre.Contains(m))))
