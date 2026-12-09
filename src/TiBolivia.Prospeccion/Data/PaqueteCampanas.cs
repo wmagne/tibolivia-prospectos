@@ -181,6 +181,7 @@ public static partial class PaqueteCampanas
         await CampanasPorRubroNuevoAsync(db);
         await ServiciosDelSitioWebAsync(db);
         await SistemaTiboliviaAsync(db);
+        await SistemaPorWhatsAppAsync(db);
         await db.SaveChangesAsync();
     }
 
