@@ -115,8 +115,9 @@ public static partial class PaqueteCampanas
         foreach (var r in rubros)
         {
             var lista = string.Join("\n", r.Puntos.Select(p => $"  <li>{p}</li>"));
-            // El rubro con módulo propio no se anuncia como todo gratis: el módulo se consulta, sin publicar su precio.
-            var modulo = r.Modulo is null ? "" : $"<p>El sistema es gratis; el <b>módulo de {r.Modulo}</b> es aparte: consúltenos y se lo explicamos.</p>";
+            // Desde el 10/12/2026 el escalón trae incluido el módulo del rubro (PLANES.md de tibolivia-skills): se dice que viene incluido,
+            // sin precio. No se dice que todo es gratis para siempre, porque lo que pasa de lo incluido (unidades, mangueras) se cobra.
+            var modulo = r.Modulo is null ? "" : $"<p>El sistema ya trae incluido el <b>módulo de {r.Modulo}</b>: no se contrata aparte.</p>";
             await CampanaAsync(db, $"Sistema TIBolivia: prueba gratis ({r.Clave})",
                 $"Para {r.Para}. Correo con el enlace al registro gratis del CRM, seguimiento a los 4 días y llamada (tarea) a los 3 siguientes.",
                 sistema,

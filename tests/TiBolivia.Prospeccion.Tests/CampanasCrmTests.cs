@@ -41,14 +41,15 @@ public class CampanasCrmTests
     }
 
     [Fact]
-    public async Task Los_rubros_con_modulo_propio_no_se_anuncian_como_todo_gratis()
+    public async Task El_modulo_del_rubro_se_anuncia_incluido()
     {
         var db = new AppDbContext(new DbContextOptionsBuilder<AppDbContext>().UseInMemoryDatabase(Guid.NewGuid().ToString()).Options);
         await PaqueteCampanas.AplicarAsync(db);
         foreach (var (rubro, modulo) in new[] { ("Gimnasios", "módulo de gimnasio"), ("Inmobiliarias", "módulo de inmobiliaria"), ("Condominios", "módulo de condominios"), ("Estaciones de servicio", "módulo de estaciones de servicio") })
         {
             var c = await db.Campanas.Include(x => x.Pasos).ThenInclude(p => p.Plantilla).FirstAsync(x => x.Nombre == $"Sistema TIBolivia: prueba gratis ({rubro})");
-            Assert.All(c.Pasos.Where(p => p.Canal == Domain.Canal.Email), p => Assert.Contains(modulo, p.Plantilla.Cuerpo));
+            Assert.All(c.Pasos.Where(p => p.Canal == Domain.Canal.Email), p => Assert.Contains("incluido el <b>" + modulo, p.Plantilla.Cuerpo));
+            Assert.All(c.Pasos.Where(p => p.Canal == Domain.Canal.Email), p => Assert.DoesNotContain(modulo + "</b> es aparte", p.Plantilla.Cuerpo));
         }
         var farmacias = await db.Plantillas.FirstAsync(p => p.Nombre == "CRM Farmacias 1 · Prueba gratis");
         Assert.DoesNotContain("módulo de", farmacias.Cuerpo.Replace("módulo aparte", ""));

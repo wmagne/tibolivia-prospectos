@@ -7,7 +7,7 @@ namespace TiBolivia.Prospeccion.Tests;
 
 public class CampanasWhatsAppSistemaTests
 {
-    private static readonly string[] ConModulo = ["Gimnasios", "Condominios", "Estaciones de servicio", "Seguridad y limpieza"];
+    private static readonly string[] ConModuloIncluido = ["Gimnasios", "Condominios", "Estaciones de servicio"];
 
     private static async Task<List<Campana>> CampanasAsync()
     {
@@ -69,10 +69,17 @@ public class CampanasWhatsAppSistemaTests
     }
 
     [Fact]
-    public async Task Los_rubros_con_modulo_dicen_que_el_modulo_es_aparte()
+    public async Task El_modulo_del_rubro_viene_incluido_y_el_de_planillas_es_aparte()
     {
-        foreach (var c in (await CampanasAsync()).Where(c => ConModulo.Any(m => c.Nombre.Contains(m))))
-            Assert.Contains(c.Pasos, p => p.Plantilla.Cuerpo.Contains("es aparte"));
+        // Desde el 10/12/2026 el escalón trae el módulo del rubro; recursos humanos se sigue cobrando aparte.
+        var campanas = await CampanasAsync();
+        foreach (var c in campanas.Where(c => ConModuloIncluido.Any(m => c.Nombre.Contains(m))))
+        {
+            Assert.Contains(c.Pasos, p => p.Plantilla.Cuerpo.Contains("incluido el módulo de"));
+            Assert.All(c.Pasos, p => Assert.DoesNotContain("es aparte", p.Plantilla.Cuerpo));
+        }
+        var planillas = campanas.Single(c => c.Nombre.Contains("Seguridad y limpieza"));
+        Assert.Contains(planillas.Pasos, p => p.Plantilla.Cuerpo.Contains("recursos humanos es aparte"));
     }
 
     [Fact]
