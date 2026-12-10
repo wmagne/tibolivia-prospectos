@@ -6,7 +6,7 @@ en `src/TiBolivia.Prospeccion/Data/PaqueteCampanasWeb.cs` (correo con enlace a s
 seguimiento y llamada) y su regla en `appsettings.json` (`Campanas:OtrasAutoInscripciones`, antes de las reglas
 generales), se agrega la fila aquí y se avisa en el informe del día.
 
-Revisado por última vez: 2026-12-09 (commit 8c7c1c2 del sitio: rubros nuevos condominios y estaciones de servicio, con campaña por correo; comisión del equipo de ventas 40 %, 10 % y 5 %, sin campaña hasta que Waldo decida cómo se paga con el sistema gratis. OJO: el sitio todavía publica «15 días gratis» y «US$ 10/US$ 20», pero desde el 09/12 el sistema es GRATIS (docs/campana/PARA_LA_CAMPANA_09-12-2026.md del CRM) y las campañas dicen eso).
+Revisado por última vez: 2026-12-10 (commit b1e40d5 del sitio: sin productos nuevos. El sitio ya dice «GRATIS» y la venta sin internet, y quitó los «15 días» y la promoción de US$ 10, igual que las campañas. El tope interno pasó a USD 800 de ventas al mes (CRM f0aadbc8), y no se publica. La comisión del equipo de ventas sigue sin campaña hasta que Waldo decida cómo se paga con el sistema gratis).
 
 | Producto en el sitio | Página | Campaña en el sistema | A quién se inscribe (regla) |
 | --- | --- | --- | --- |
