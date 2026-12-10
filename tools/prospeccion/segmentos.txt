@@ -2,9 +2,9 @@
 # agotado 2026-12-05 (16 nuevas; amarillas.bo y boliviaentusmanos ya recorridos, el resto ya cargado): Santa Cruz — negocios con DELIVERY propio: restaurantes, pizzerías, hamburgueserías, pollerías, comida rápida (WhatsApp de pedidos publicado)
 # agotado 2026-12-05 (9 nuevas; ~95% ya cargado, medicamentos.bo no abre desde la sesión): Santa Cruz — DELIVERY de farmacias, licorerías, minimarkets, panaderías, heladerías, florerías y regalos (WhatsApp de pedidos)
 # agotado 2026-11-28 (última pasada: 2 nuevas; los directorios abiertos ya no traen más): Santa Cruz — empresas de DELIVERY y mensajería: motoboys, courier urbano, mandados, delivery de encomiendas
-La Paz y El Alto — negocios con DELIVERY: restaurantes, comida rápida, pastelerías, farmacias, licorerías (WhatsApp de pedidos)
-Cochabamba — negocios con DELIVERY: restaurantes, pollerías, pizzerías, farmacias, licorerías, minimarkets (WhatsApp de pedidos)
-Tarija, Sucre, Oruro, Potosí, Trinidad — negocios con DELIVERY y empresas de mensajería (WhatsApp de pedidos)
+# agotado 2026-12-10 (última pasada: 9 nuevas; amarillas.bo y boliviaentusmanos ya recorridos): La Paz y El Alto — negocios con DELIVERY: restaurantes, comida rápida, pastelerías, farmacias, licorerías (WhatsApp de pedidos)
+# agotado 2026-12-10 (última pasada: 6 nuevas; amarillas.bo y boliviaentusmanos ya recorridos): Cochabamba — negocios con DELIVERY: restaurantes, pollerías, pizzerías, farmacias, licorerías, minimarkets (WhatsApp de pedidos)
+# agotado 2026-12-10 (última pasada: 10 nuevas; amarillas.bo y boliviaentusmanos ya recorridos): Tarija, Sucre, Oruro, Potosí, Trinidad — negocios con DELIVERY y empresas de mensajería (WhatsApp de pedidos)
 Santa Cruz — tiendas con venta por WhatsApp/Instagram: ropa, calzado, cosméticos, tecnología, accesorios, mascotas
 La Paz — tiendas con venta por WhatsApp/Instagram y catálogos en línea
 # agotado 2026-12-06 (8 nuevas; amarillas.bo y boliviaentusmanos ya cargados, sitios propios no abren): Cochabamba — tiendas con venta por WhatsApp/Instagram y catálogos en línea
@@ -12,7 +12,7 @@ La Paz — tiendas con venta por WhatsApp/Instagram y catálogos en línea
 # agotado 2026-12-06 (3 nuevas; boliviaentusmanos recorrido entero): La Paz y El Alto — clínicas, consultorios, odontológicas, laboratorios, estética
 # agotado 2026-12-06 (6 nuevas; servicios.lostiempos.com no abre desde la sesión): Cochabamba — clínicas, consultorios, odontológicas, laboratorios, estética
 # agotado 2026-11-29 (última pasada: 10 nuevas; los directorios abiertos ya no traen más): Santa Cruz — gimnasios, academias, institutos, centros de idiomas, guarderías, colegios privados
-La Paz y Cochabamba — gimnasios, academias, institutos, centros de idiomas, colegios privados
+# agotado 2026-12-10 (última pasada: 6 nuevas; amarillas.bo y boliviaentusmanos ya recorridos): La Paz y Cochabamba — gimnasios, academias, institutos, centros de idiomas, colegios privados
 Santa Cruz — distribuidoras e importadoras (alimentos, bebidas, limpieza, ferretería, repuestos)
 # agotado 2026-12-06 (11 nuevas; amarillas.bo y boliviaentusmanos ya cargados): La Paz y El Alto — distribuidoras, importadoras e industrias medianas
 # agotado 2026-12-07 (2 nuevas; más del 95 % ya cargado, icam.bo no abre): Cochabamba — distribuidoras, importadoras e industrias medianas
@@ -73,7 +73,7 @@ Santa Cruz de la Sierra, Montero, Warnes, Cotoca — estaciones de servicio de g
 # agotado 2026-12-05 (16 nuevas; ANH solo registra ~8 plantas y las agencias no publican contacto): Santa Cruz de la Sierra, Montero y Warnes — distribuidoras de GLP en garrafa, sus agencias y puntos de venta (contacto publicado)
 Santa Cruz de la Sierra, Cochabamba, La Paz — clínicas y consultorios veterinarios, pet shops con consultorio y peluquerías caninas (contacto publicado)
 Santa Cruz de la Sierra, Montero, Warnes — empresas de seguridad privada y vigilancia, guardias y monitoreo de alarmas (contacto publicado)
-Santa Cruz de la Sierra, Cochabamba, La Paz — escuelas de conducción y autoescuelas (contacto publicado)
+# agotado 2026-12-10 (última pasada: 1 nuevas; amarillas.bo y boliviaentusmanos ya recorridos): Santa Cruz de la Sierra, Cochabamba, La Paz — escuelas de conducción y autoescuelas (contacto publicado)
 # Agotado 2026-12-09 (1 nueva): La Paz, El Alto, Cochabamba, Santa Cruz de la Sierra — panaderías y panificadoras de pan de batalla (contacto publicado)
-Santa Cruz de la Sierra — líneas, sindicatos y cooperativas de micros y trufis del transporte público urbano (contacto publicado)
+# agotado 2026-12-10 (última pasada: 8 nuevas; amarillas.bo y boliviaentusmanos ya recorridos): Santa Cruz de la Sierra — líneas, sindicatos y cooperativas de micros y trufis del transporte público urbano (contacto publicado)
 Santa Cruz de la Sierra, Cochabamba, El Alto — fábricas e industrias pymes de alimentos, bebidas, muebles, plásticos y textiles con productos «Hecho en Bolivia» (contacto publicado)
