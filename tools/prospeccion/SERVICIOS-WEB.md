@@ -6,7 +6,7 @@ en `src/TiBolivia.Prospeccion/Data/PaqueteCampanasWeb.cs` (correo con enlace a s
 seguimiento y llamada) y su regla en `appsettings.json` (`Campanas:OtrasAutoInscripciones`, antes de las reglas
 generales), se agrega la fila aquí y se avisa en el informe del día.
 
-Revisado por última vez: 2026-12-10 (commit b1e40d5 del sitio: sin productos nuevos. El sitio ya dice «GRATIS» y la venta sin internet, y quitó los «15 días» y la promoción de US$ 10, igual que las campañas. El tope interno pasó a USD 800 de ventas al mes (CRM f0aadbc8), y no se publica. La comisión del equipo de ventas sigue sin campaña hasta que Waldo decida cómo se paga con el sistema gratis).
+Revisado por última vez: 2026-12-10 (commit b1e40d5 del sitio: sin productos nuevos. El sitio ya dice «GRATIS» y la venta sin internet, y quitó los «15 días» y la promoción de US$ 10, igual que las campañas. Los precios internos no se escriben aquí: este repositorio es público; están en el documento de campaña del CRM. La comisión del equipo de ventas sigue sin campaña hasta que Waldo decida cómo se paga con el sistema gratis).
 
 | Producto en el sitio | Página | Campaña en el sistema | A quién se inscribe (regla) |
 | --- | --- | --- | --- |
