@@ -93,4 +93,29 @@ public class CampanasWhatsAppSistemaTests
             Assert.InRange(r.GetProperty("MaximoPorDia").GetInt32(), 1, 10);
         }
     }
+
+    [Fact]
+    public async Task Cada_enlace_al_registro_dice_de_que_campana_y_medio_viene()
+    {
+        // El CRM guarda utm_source y utm_campaign con cada registro: un enlace sin ellos es un registro que nadie sabe de dónde vino.
+        var db = new AppDbContext(new DbContextOptionsBuilder<AppDbContext>().UseInMemoryDatabase(Guid.NewGuid().ToString()).Options);
+        await PaqueteCampanas.AplicarAsync(db);
+        var plantillas = await db.Plantillas.Where(p => p.Nombre.StartsWith("CRM ") || p.Nombre.StartsWith("WhatsApp Sistema ")).ToListAsync();
+        Assert.NotEmpty(plantillas);
+        var enlaces = 0;
+        foreach (var p in plantillas)
+        {
+            var partes = p.Cuerpo.Split(PaqueteCampanas.UrlRegistroCrm);
+            foreach (var resto in partes.Skip(1))
+            {
+                enlaces++;
+                Assert.StartsWith("?utm_source=", resto);
+                var hasta = resto.IndexOfAny([' ', '"', '<']);
+                var url = hasta < 0 ? resto : resto[..hasta];
+                Assert.Contains("utm_medium=prospeccion", url);
+                Assert.Matches("utm_campaign=sistema-[a-z0-9-]+$", url);
+            }
+        }
+        Assert.True(enlaces >= 24, $"Solo {enlaces} enlaces al registro");
+    }
 }

@@ -30,8 +30,22 @@ public static partial class PaqueteCampanas
     public static readonly string[] ProhibidoEnCampanas =
         ["US$", "USD", "15 días", "15/12", "factura sin internet", "facturas sin internet", "facturar sin internet", "certificad", "la IA carga", "inteligencia artificial carga"];
 
-    private static string BotonRegistro(string texto) =>
-        $"<p style=\"margin:18px 0;\"><a href=\"{UrlRegistroCrm}\" style=\"display:inline-block;background:#00a8a8;color:#ffffff;text-decoration:none;" +
+    /// <summary>
+    /// El enlace al registro con utm_source, utm_medium y utm_campaign: el CRM los guarda con cada empresa que se registra, y así
+    /// se sabe qué campaña y qué medio la trajo. El nombre de la campaña va sin tildes ni espacios para que se lea igual en el reporte.
+    /// </summary>
+    public static string UrlRegistro(string medio, string clave) =>
+        $"{UrlRegistroCrm}?utm_source={medio}&utm_medium=prospeccion&utm_campaign=sistema-{Slug(clave)}";
+
+    internal static string Slug(string texto)
+    {
+        var sinTildes = new string(texto.Normalize(System.Text.NormalizationForm.FormD)
+            .Where(c => System.Globalization.CharUnicodeInfo.GetUnicodeCategory(c) != System.Globalization.UnicodeCategory.NonSpacingMark).ToArray());
+        return System.Text.RegularExpressions.Regex.Replace(sinTildes.ToLowerInvariant(), "[^a-z0-9]+", "-").Trim('-');
+    }
+
+    private static string BotonRegistro(string texto, string url) =>
+        $"<p style=\"margin:18px 0;\"><a href=\"{url}\" style=\"display:inline-block;background:#00a8a8;color:#ffffff;text-decoration:none;" +
         $"font-weight:bold;padding:12px 20px;border-radius:8px;\">{texto}</a></p>";
 
     private static async Task SistemaTiboliviaAsync(AppDbContext db)
@@ -118,7 +132,7 @@ public static partial class PaqueteCampanas
                           <li><b>Si se corta el internet, sigue vendiendo</b>: todo se guarda y se sube solo cuando vuelve.</li>
                         </ul>
                         """ + destacado + precios + modulo
-                        + BotonRegistro("Empezar gratis") + $"""
+                        + BotonRegistro("Empezar gratis", UrlRegistro("correo", r.Clave)) + $"""
                         <p style="font-size:14px;color:#6b7280;">El registro toma unos minutos: le enviamos un código a su correo y el sistema crea su empresa.
                         Antes, si quiere, mire <a href="{UrlPaginaSistema}">cómo funciona</a> y la <a href="{UrlGuiaSistema}">guía con videos</a>.</p>
                         """ + """
@@ -129,13 +143,13 @@ public static partial class PaqueteCampanas
                         <p>Estimados de {{Empresa}}:</p>
                         <p>Retomo mi correo sobre el Sistema TIBolivia. Lo pueden usar con sus propios productos desde hoy.
                         Si prefieren que lo configuremos juntos, respondan este correo o escríbannos por WhatsApp y les ayudamos.</p>
-                        """ + destacado + precios + modulo + BotonRegistro("Crear mi empresa gratis") + """
+                        """ + destacado + precios + modulo + BotonRegistro("Crear mi empresa gratis", UrlRegistro("correo", r.Clave)) + """
                         <p>Si no es el momento, me lo indican y no les vuelvo a escribir.</p>
                         {{BotonesContacto}}
                         """ + firma)),
                     new(3, await TareaVigenteAsync(db, $"CRM {r.Clave} 3 · Llamada (tarea)", $"Llamar a {{{{Empresa}}}} por el Sistema TIBolivia gratis",
                         $"Guion: \"Buenos días, soy {{{{Comercial}}}} de TIBolivia. Les escribimos sobre el Sistema TIBolivia para {r.Para}, que es gratis, con cobro con QR también gratis. ¿Qué usan hoy para vender y controlar el inventario?\" " +
-                        $"Si le interesa, ayúdele a registrarse en {UrlRegistroCrm} durante la llamada.")),
+                        $"Si le interesa, ayúdele a registrarse en {UrlRegistro("llamada", r.Clave)} durante la llamada.")),
                 ], activa: true);
         }
     }

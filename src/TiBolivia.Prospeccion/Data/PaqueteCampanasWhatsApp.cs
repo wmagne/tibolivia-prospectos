@@ -22,7 +22,7 @@ public static partial class PaqueteCampanas
         var sistema = await ServicioAsync(db, "Sistema TIBolivia (CRM): prueba gratis", "");
         const string saludo = "Hola, le escribe {{Comercial}} de TIBolivia, empresa boliviana de sistemas. ";
         const string gratis = "El sistema es GRATIS y el cobro con QR también, sin tarjeta y sin instalar nada, con soporte en línea por WhatsApp. ";
-        const string registro = "Se registra en " + UrlRegistroCrm + " y si quiere lo configuramos juntos por aquí.";
+        static string registro(string clave) => "Se registra en " + UrlRegistro("whatsapp", clave) + " y si quiere lo configuramos juntos por aquí.";
         const string baja = " Si no le interesa, me avisa y no le vuelvo a escribir.";
 
         (string Clave, string Para, string Primero, string Segundo)[] segmentos =
@@ -30,15 +30,15 @@ public static partial class PaqueteCampanas
             ("Tiendas", "tiendas, minimarkets, licorerías y almacenes",
                 saludo + "¿En {{Empresa}} anotan las ventas en cuaderno o ya usan un sistema? Le pregunto porque tenemos uno gratis para tiendas.",
                 gratis + "Cobra con lector de código de barras, calcula el vuelto, avisa qué se está acabando y le muestra la ganancia del día. " +
-                "Trae miles de productos ya cargados, y si se corta el internet sigue vendiendo: todo se guarda y se sube solo cuando vuelve. " + registro + baja),
+                "Trae miles de productos ya cargados, y si se corta el internet sigue vendiendo: todo se guarda y se sube solo cuando vuelve. " + registro("Tiendas") + baja),
             ("Restaurantes y panaderías", "restaurantes, panaderías y venta de comida",
                 saludo + "¿En {{Empresa}} saben cuánto gastan en insumos contra lo que venden cada día? Tenemos un sistema gratis que lo calcula solo.",
                 gratis + "Descuenta los insumos de cada venta según la receta, maneja sabores, tamaños y extras, cierra la caja y cobra con QR que se confirma solo. Si se corta el internet, sigue vendiendo. " +
-                registro + baja),
+                registro("Restaurantes y panaderías") + baja),
             ("Gimnasios", "gimnasios y academias",
                 saludo + "¿En {{Empresa}} cómo controlan hoy las membresías y quién entra con la mensualidad vencida?",
                 "Tenemos un sistema para gimnasios y academias: membresías libres o por sesiones, ingreso por carnet en recepción, renovaciones sin perder días, " +
-                "congelar la membresía y aviso de vencimiento por WhatsApp. " + gratis + "El módulo de gimnasio es aparte: se lo explico si le interesa. " + registro + baja),
+                "congelar la membresía y aviso de vencimiento por WhatsApp. " + gratis + "El módulo de gimnasio es aparte: se lo explico si le interesa. " + registro("Gimnasios") + baja),
             ("Condominios", "administradoras de condominios y edificios",
                 saludo + "¿Cuántos edificios o unidades administra {{Empresa}}, y cómo llevan hoy las expensas y la mora?",
                 "Tenemos un sistema para administrar condominios: expensas por coeficiente, m² o fijas, cuotas extraordinarias, mora y recibos, " +
@@ -52,7 +52,7 @@ public static partial class PaqueteCampanas
             ("Seguridad y limpieza", "empresas de seguridad privada y de limpieza",
                 saludo + "¿En {{Empresa}} cuántas personas tienen en planilla y con qué hacen hoy los sueldos?",
                 "Tenemos planillas de sueldos con aportes, RC-IVA, aguinaldo y finiquito, las novedades de cada empleado y los asientos contables, " +
-                "dentro del mismo sistema de ventas y contabilidad. " + gratis + "El módulo de recursos humanos es aparte: se lo explico si le interesa. " + registro + baja),
+                "dentro del mismo sistema de ventas y contabilidad. " + gratis + "El módulo de recursos humanos es aparte: se lo explico si le interesa. " + registro("Seguridad y limpieza") + baja),
         ];
 
         foreach (var s in segmentos)
