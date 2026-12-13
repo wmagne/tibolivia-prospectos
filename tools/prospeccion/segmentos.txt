@@ -5,8 +5,8 @@
 # agotado 2026-12-10 (última pasada: 9 nuevas; amarillas.bo y boliviaentusmanos ya recorridos): La Paz y El Alto — negocios con DELIVERY: restaurantes, comida rápida, pastelerías, farmacias, licorerías (WhatsApp de pedidos)
 # agotado 2026-12-10 (última pasada: 6 nuevas; amarillas.bo y boliviaentusmanos ya recorridos): Cochabamba — negocios con DELIVERY: restaurantes, pollerías, pizzerías, farmacias, licorerías, minimarkets (WhatsApp de pedidos)
 # agotado 2026-12-10 (última pasada: 10 nuevas; amarillas.bo y boliviaentusmanos ya recorridos): Tarija, Sucre, Oruro, Potosí, Trinidad — negocios con DELIVERY y empresas de mensajería (WhatsApp de pedidos)
-Santa Cruz — tiendas con venta por WhatsApp/Instagram: ropa, calzado, cosméticos, tecnología, accesorios, mascotas
-La Paz — tiendas con venta por WhatsApp/Instagram y catálogos en línea
+# agotado 2026-12-13 (última pasada: 1 nueva; los directorios abiertos ya están cargados): Santa Cruz — tiendas con venta por WhatsApp/Instagram: ropa, calzado, cosméticos, tecnología, accesorios, mascotas
+# agotado 2026-12-13 (última pasada: 9 nuevas; los directorios abiertos ya están cargados): La Paz — tiendas con venta por WhatsApp/Instagram y catálogos en línea
 # agotado 2026-12-06 (8 nuevas; amarillas.bo y boliviaentusmanos ya cargados, sitios propios no abren): Cochabamba — tiendas con venta por WhatsApp/Instagram y catálogos en línea
 # agotado 2026-11-29 (última pasada: 13 nuevas; los directorios abiertos ya no traen más): Santa Cruz — clínicas, consultorios, odontológicas, laboratorios, fisioterapia, estética (citas por WhatsApp)
 # agotado 2026-12-06 (3 nuevas; boliviaentusmanos recorrido entero): La Paz y El Alto — clínicas, consultorios, odontológicas, laboratorios, estética
@@ -72,11 +72,11 @@ Santa Cruz de la Sierra — pymes proveedoras del Estado con RUPE (constructoras
 # agotado 2026-12-09 (última pasada: 12 nuevas; casi todo ya cargado, sitios propios y otros directorios no abren desde la sesión): Santa Cruz de la Sierra, Montero, Warnes, San Julián, Cuatro Cañadas, Pailón — transporte de carga pesada, volqueteros y áridos, cisternas de agua y contratistas de maquinaria agrícola (contacto publicado)
 # agotado 2026-12-05 (16 nuevas; ANH solo registra ~8 plantas y las agencias no publican contacto): Santa Cruz de la Sierra, Montero y Warnes — distribuidoras de GLP en garrafa, sus agencias y puntos de venta (contacto publicado)
 Santa Cruz de la Sierra, Cochabamba, La Paz — clínicas y consultorios veterinarios, pet shops con consultorio y peluquerías caninas (contacto publicado)
-Santa Cruz de la Sierra, Montero, Warnes — empresas de seguridad privada y vigilancia, guardias y monitoreo de alarmas (contacto publicado)
+# agotado 2026-12-13 (última pasada: 3 nuevas; amarillas.bo ya cargado, nada en Montero ni Warnes): Santa Cruz de la Sierra, Montero, Warnes — empresas de seguridad privada y vigilancia, guardias y monitoreo de alarmas (contacto publicado)
 # agotado 2026-12-10 (última pasada: 1 nuevas; amarillas.bo y boliviaentusmanos ya recorridos): Santa Cruz de la Sierra, Cochabamba, La Paz — escuelas de conducción y autoescuelas (contacto publicado)
 # Agotado 2026-12-09 (1 nueva): La Paz, El Alto, Cochabamba, Santa Cruz de la Sierra — panaderías y panificadoras de pan de batalla (contacto publicado)
 # agotado 2026-12-10 (última pasada: 8 nuevas; amarillas.bo y boliviaentusmanos ya recorridos): Santa Cruz de la Sierra — líneas, sindicatos y cooperativas de micros y trufis del transporte público urbano (contacto publicado)
 Santa Cruz de la Sierra, Cochabamba, El Alto — fábricas e industrias pymes de alimentos, bebidas, muebles, plásticos y textiles con productos «Hecho en Bolivia» (contacto publicado)
-Santa Cruz de la Sierra, La Paz, Cochabamba — empresas courier, mensajerías y agencias de encomiendas con licencia postal de la ATT (contacto publicado)
-Santa Cruz de la Sierra, La Paz y Cochabamba — empresas de tecnología financiera (billeteras, pagos y préstamos en línea) y proveedores de servicios de activos virtuales en adecuación ante la ASFI (contacto publicado)
+# agotado 2026-12-13 (última pasada: 3 nuevas; el registro de licencias de la ATT no abre desde esta red): Santa Cruz de la Sierra, La Paz, Cochabamba — empresas courier, mensajerías y agencias de encomiendas con licencia postal de la ATT (contacto publicado)
+# agotado 2026-12-13 (última pasada: 1 nueva; de las 17 de la lista de la ASFI solo 1 publica contacto): Santa Cruz de la Sierra, La Paz y Cochabamba — empresas de tecnología financiera (billeteras, pagos y préstamos en línea) y proveedores de servicios de activos virtuales en adecuación ante la ASFI (contacto publicado)
 Santa Cruz de la Sierra — estudios contables y contadores independientes que preparan estados financieros de pymes (contacto publicado)
