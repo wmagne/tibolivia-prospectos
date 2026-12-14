@@ -27,7 +27,7 @@ public static partial class PaqueteCampanas
 
         (string Clave, string Para, string Primero, string Segundo)[] segmentos =
         [
-            ("Tiendas", "tiendas, minimarkets, licorerías y almacenes",
+            ("Tiendas", "tiendas, minimarkets y almacenes",
                 saludo + "¿En {{Empresa}} anotan las ventas en cuaderno o ya usan un sistema? Le pregunto porque tenemos uno gratis para tiendas.",
                 gratis + "Cobra con lector de código de barras, calcula el vuelto, avisa qué se está acabando y le muestra la ganancia del día. " +
                 "Trae miles de productos ya cargados, y si se corta el internet sigue vendiendo: todo se guarda y se sube solo cuando vuelve. " + registro("Tiendas") + baja),

@@ -25,10 +25,12 @@ public static partial class PaqueteCampanas
 
     /// <summary>
     /// Lo que ya no es cierto (precios, promoción y prueba de 15 días) o todavía no se puede anunciar. Las pruebas revisan que ninguna
-    /// campaña del Sistema lo diga.
+    /// campaña del Sistema lo diga. Desde el 13/12/2026 tampoco se nombra el alcohol en nada público (regla de Waldo, después de que
+    /// TikTok bloqueara la cuenta): el sitio ya sacó las licorerías y las campañas no pueden volver a traerlas.
     /// </summary>
     public static readonly string[] ProhibidoEnCampanas =
-        ["US$", "USD", "15 días", "15/12", "factura sin internet", "facturas sin internet", "facturar sin internet", "certificad", "la IA carga", "inteligencia artificial carga"];
+        ["US$", "USD", "15 días", "15/12", "factura sin internet", "facturas sin internet", "facturar sin internet", "certificad", "la IA carga", "inteligencia artificial carga",
+         "licor", "six pack", "cerveza", "alcohol"];
 
     /// <summary>
     /// El enlace al registro con utm_source, utm_medium y utm_campaign: el CRM los guarda con cada empresa que se registra, y así
@@ -67,11 +69,11 @@ public static partial class PaqueteCampanas
                 ["Venta por <b>lote con vencimiento</b>: sale primero lo que vence primero y le avisa lo que está por vencer.",
                  "Venta por <b>blíster o caja</b>, búsqueda por principio activo y equivalentes.",
                  "Recetas y <b>libro de controlados</b>, médicos y regente."], null),
-            ("Tiendas", "tiendas, minimarkets y licorerías",
+            ("Tiendas", "tiendas, minimarkets y almacenes",
                 "{{Empresa}}: use GRATIS el sistema para su tienda",
                 "Cobre rápido con código de barras y sepa qué tiene",
                 ["Punto de venta rápido con <b>código de barras</b>.",
-                 "Presentaciones (<b>unidad, six pack, docena, caja</b>) y promociones.",
+                 "Presentaciones (<b>unidad, paquete, docena, caja</b>) y promociones.",
                  "Inventario por sucursal, caja por turno y <b>delivery</b>."], null),
             ("Ferreterías", "ferreterías",
                 "{{Empresa}}: use GRATIS el sistema para ferreterías",

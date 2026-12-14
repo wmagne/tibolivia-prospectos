@@ -113,7 +113,7 @@ public static partial class PaqueteCampanas
             "App de clientes (catálogo, carrito, pedido y seguimiento del repartidor en el mapa), app de repartidores y panel web para el mostrador. " +
             "TIBolivia la publica en Google Play. Proyecto con precio cerrado; se integra con cobros QR y facturación.");
         await CampanaAsync(db, "Apps de pedidos y delivery (sitio web)",
-            "Para negocios con delivery propio: restaurantes, licorerías, farmacias, mensajería y courier. Correo, WhatsApp (tarea), " +
+            "Para negocios con delivery propio: restaurantes, farmacias, mensajería y courier. Correo, WhatsApp (tarea), " +
             "seguimiento a los 4 días y llamada a los 6.",
             delivery,
             [
@@ -347,7 +347,7 @@ public static partial class PaqueteCampanas
                 "Hola, le escribe TIBolivia. ¿En {{Empresa}} alguna vez les mostraron una captura de pago QR que no era real? " +
                 "Nuestro sistema genera un QR por venta y confirma el pago directamente con el banco antes de entregar el pedido. " +
                 "El dinero llega a su cuenta y la venta se cierra sola. ¿Le mostramos cómo funciona en una demo gratuita?"),
-            ("WhatsApp API: apps de delivery", "Negocios con delivery, licorerías, courier y mensajería.", delivery,
+            ("WhatsApp API: apps de delivery", "Negocios con delivery, courier y mensajería.", delivery,
                 "WhatsApp API · Apps de delivery", "tibolivia_delivery",
                 "Hola, le escribe TIBolivia. Creamos apps de pedidos con la marca de su negocio: sus clientes piden desde el celular, pagan con QR " +
                 "y siguen al repartidor en el mapa, sin comisión por pedido. Ya tenemos una funcionando en Google Play. " +
