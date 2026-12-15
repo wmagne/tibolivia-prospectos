@@ -62,7 +62,7 @@ public static partial class PaqueteCampanas
                 "botón WhatsApp, revisar y enviar desde su celular, mejor de 10 a 11 o de 15 a 17. Primero una pregunta sin enlace; a los 3 días, el enlace.",
                 sistema,
                 [
-                    new(0, await TareaVigenteAsync(db, $"WhatsApp Sistema {s.Clave} 1 (tarea)", "Enviar WhatsApp del Sistema TIBolivia a {{Empresa}}", s.Primero)),
+                    new(0, await TareaVigenteAsync(db, $"WhatsApp Sistema {s.Clave} 1 (tarea)", "Enviar WhatsApp del Sistema TIB a {{Empresa}}", s.Primero)),
                     new(3, await TareaVigenteAsync(db, $"WhatsApp Sistema {s.Clave} 2 (tarea)", "Enviar WhatsApp de seguimiento del Sistema a {{Empresa}}", s.Segundo)),
                 ], activa: true);
     }

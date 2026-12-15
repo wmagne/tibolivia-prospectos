@@ -1,4 +1,4 @@
-using System.Text.Json;
+﻿using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using TiBolivia.Prospeccion.Data;
 
@@ -27,6 +27,8 @@ public class CampanasCrmTests
             Assert.All(correos, cuerpo => Assert.Contains("GRATIS", cuerpo));
             // Desde el 14/12 el sitio dice GRATIS* con la nota: el correo tiene que decir lo mismo que la página a la que lleva.
             Assert.All(correos, cuerpo => Assert.Contains("TIBolivia se reserva el derecho de definir el tiempo del período gratis", cuerpo));
+            // Desde el 15/12 el producto se llama «Sistema TIB» (decisión de Waldo); «Sistema TIBolivia» está en ProhibidoEnCampanas.
+            Assert.All(correos, cuerpo => Assert.Contains("Sistema TIB", cuerpo));
             foreach (var x in PaqueteCampanas.ProhibidoEnCampanas)
                 Assert.All(c.Pasos, p => Assert.DoesNotContain(x, p.Plantilla.Cuerpo + " " + p.Plantilla.Asunto, StringComparison.OrdinalIgnoreCase));
         }

@@ -21,7 +21,7 @@ public static partial class PaqueteCampanas
 
     /// <summary>Lo que se dice de la oferta, igual en todos los correos. Frases que ya no se pueden decir: ver ProhibidoEnCampanas.</summary>
     public const string ParrafoGratisSistema =
-        "<b>El Sistema TIBolivia empieza GRATIS*</b> y, en el plan gratis, el <b>cobro con QR no tiene costo</b>: no le pedimos tarjeta ni tiene que instalar nada. " +
+        "<b>El Sistema TIB empieza GRATIS*</b> y, en el plan gratis, el <b>cobro con QR no tiene costo</b>: no le pedimos tarjeta ni tiene que instalar nada. " +
         "Trae miles de productos ya cargados con precio de referencia, listos para vender con un clic, y le damos <b>soporte en línea por WhatsApp</b>.</p>\n<p style=\"font-size:12px;color:#666;\">*TIBolivia se reserva el derecho de definir el tiempo del período gratis.</p>";
 
     /// <summary>
@@ -34,7 +34,7 @@ public static partial class PaqueteCampanas
 
     public static readonly string[] ProhibidoEnCampanas =
         ["US$", "USD", "15 días", "15/12", "factura sin internet", "facturas sin internet", "facturar sin internet", "certificad", "la IA carga", "inteligencia artificial carga",
-         "licor", "six pack", "cerveza", "alcohol", "QR también"];
+         "licor", "six pack", "cerveza", "alcohol", "QR también", "Sistema TIBolivia"];
 
     /// <summary>
     /// El enlace al registro con utm_source, utm_medium y utm_campaign: el CRM los guarda con cada empresa que se registra, y así
@@ -133,7 +133,7 @@ public static partial class PaqueteCampanas
                     new(0, await CorreoVigenteAsync(db, $"CRM {r.Clave} 1 · Prueba gratis", r.Asunto,
                         titulo + r.Titulo + "</h2>" + $"""
                         <p>Estimados de {"{{Empresa}}"}:</p>
-                        <p>Soy {"{{Comercial}}"}, de <b>TIBolivia</b>. Acabamos de abrir el <b>Sistema TIBolivia</b>, pensado para {r.Para}:</p>
+                        <p>Soy {"{{Comercial}}"}, de <b>TIBolivia</b>. Acabamos de abrir el <b>Sistema TIB</b>, pensado para {r.Para}:</p>
                         <ul>
                         {lista}
                           <li>Caja, compras, inventario con aviso de stock bajo, varias sucursales con usuarios y permisos, y la ganancia del día, desde la computadora o el celular.</li>
@@ -150,14 +150,14 @@ public static partial class PaqueteCampanas
                     new(4, await CorreoVigenteAsync(db, $"CRM {r.Clave} 2 · Seguimiento", "Re: " + r.Asunto,
                         """
                         <p>Estimados de {{Empresa}}:</p>
-                        <p>Retomo mi correo sobre el Sistema TIBolivia. Lo pueden usar con sus propios productos desde hoy.
+                        <p>Retomo mi correo sobre el Sistema TIB. Lo pueden usar con sus propios productos desde hoy.
                         Si prefieren que lo configuremos juntos, respondan este correo o escríbannos por WhatsApp y les ayudamos.</p>
                         """ + destacado + precios + modulo + BotonRegistro("Crear mi empresa gratis", UrlRegistro("correo", r.Clave)) + """
                         <p>Si no es el momento, me lo indican y no les vuelvo a escribir.</p>
                         {{BotonesContacto}}
                         """ + firma)),
-                    new(3, await TareaVigenteAsync(db, $"CRM {r.Clave} 3 · Llamada (tarea)", $"Llamar a {{{{Empresa}}}} por el Sistema TIBolivia gratis",
-                        $"Guion: \"Buenos días, soy {{{{Comercial}}}} de TIBolivia. Les escribimos sobre el Sistema TIBolivia para {r.Para}, que empieza gratis, y en el plan gratis el cobro con QR no tiene costo. ¿Qué usan hoy para vender y controlar el inventario?\" " +
+                    new(3, await TareaVigenteAsync(db, $"CRM {r.Clave} 3 · Llamada (tarea)", $"Llamar a {{{{Empresa}}}} por el Sistema TIB gratis",
+                        $"Guion: \"Buenos días, soy {{{{Comercial}}}} de TIBolivia. Les escribimos sobre el Sistema TIB para {r.Para}, que empieza gratis, y en el plan gratis el cobro con QR no tiene costo. ¿Qué usan hoy para vender y controlar el inventario?\" " +
                         $"Si le interesa, ayúdele a registrarse en {UrlRegistro("llamada", r.Clave)} durante la llamada.")),
                 ], activa: true);
         }
