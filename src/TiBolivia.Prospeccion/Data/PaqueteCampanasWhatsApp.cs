@@ -10,7 +10,8 @@ namespace TiBolivia.Prospeccion.Data;
 /// y un número que recibe muchos reportes de spam se pierde.
 /// Cómo escribir (docs/campana/PARA_LA_CAMPANA_09-12-2026.md del CRM): el primer mensaje es corto, SIN enlace y con una pregunta;
 /// el segundo lleva el enlace (y el video del rubro cuando exista); si dice que no, no se le vuelve a escribir. En lo público solo
-/// «GRATIS»: ningún precio. El módulo del rubro (gimnasio, condominio, estación) viene incluido desde el 10/12/2026; el de planillas sigue aparte y se consulta.
+/// «GRATIS»: ningún precio. El módulo del rubro viene incluido (gimnasio, tienda, restaurante…), salvo condominios, inmobiliaria, transporte y surtidores,
+/// que desde el 14/12/2026 se suman al plan; el de planillas también es aparte y se consulta. Nunca con precio.
 /// Las reglas de inscripción están en appsettings.json (Campanas:OtrasAutoInscripciones, destino "Celular").
 /// </summary>
 public static partial class PaqueteCampanas
@@ -43,12 +44,12 @@ public static partial class PaqueteCampanas
                 saludo + "¿Cuántos edificios o unidades administra {{Empresa}}, y cómo llevan hoy las expensas y la mora?",
                 "Tenemos un sistema para administrar condominios: expensas por coeficiente, m² o fijas, cuotas extraordinarias, mora y recibos, " +
                 "la cuenta de cada propietario con QR para pagar, informe para la asamblea, portería con autorizados y rondas de guardias con QR. " +
-                "Ya trae incluido el módulo de condominios. ¿Coordinamos 15 minutos para mostrárselo con uno de sus edificios?" + baja),
+                "El módulo de condominios se suma a su plan. ¿Coordinamos 15 minutos para mostrárselo con uno de sus edificios?" + baja),
             ("Estaciones de servicio", "estaciones de servicio",
                 saludo + "¿En {{Empresa}} cómo hacen hoy el arqueo de los turnos de playeros y el parte diario para la ANH?",
                 "Tenemos un sistema para la administración de estaciones de servicio: turnos con lectura de totalizadores y arqueo, tanques y varillaje, " +
                 "cisternas, venta en playa con placa, flotas a crédito con cupos y vales, y el parte diario para la ANH. Todavía no emite la factura de combustible. " +
-                "Ya trae incluido el módulo de estaciones. ¿Le muestro cómo funciona en 15 minutos?" + baja),
+                "El módulo de surtidores se suma a su plan. ¿Le muestro cómo funciona en 15 minutos?" + baja),
             ("Seguridad y limpieza", "empresas de seguridad privada y de limpieza",
                 saludo + "¿En {{Empresa}} cuántas personas tienen en planilla y con qué hacen hoy los sueldos?",
                 "Tenemos planillas de sueldos con aportes, RC-IVA, aguinaldo y finiquito, las novedades de cada empleado y los asientos contables, " +

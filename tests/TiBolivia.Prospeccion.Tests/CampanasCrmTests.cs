@@ -41,15 +41,18 @@ public class CampanasCrmTests
     }
 
     [Fact]
-    public async Task El_modulo_del_rubro_se_anuncia_incluido()
+    public async Task El_modulo_del_rubro_se_anuncia_incluido_salvo_los_que_se_suman_al_plan()
     {
+        // Planes del 14/12/2026: gimnasio trae su módulo; inmobiliaria, condominios y surtidores se suman al plan aunque sean el rubro.
         var db = new AppDbContext(new DbContextOptionsBuilder<AppDbContext>().UseInMemoryDatabase(Guid.NewGuid().ToString()).Options);
         await PaqueteCampanas.AplicarAsync(db);
-        foreach (var (rubro, modulo) in new[] { ("Gimnasios", "módulo de gimnasio"), ("Inmobiliarias", "módulo de inmobiliaria"), ("Condominios", "módulo de condominios"), ("Estaciones de servicio", "módulo de estaciones de servicio") })
+        var c0 = await db.Campanas.Include(x => x.Pasos).ThenInclude(p => p.Plantilla).FirstAsync(x => x.Nombre == "Sistema TIBolivia: prueba gratis (Gimnasios)");
+        Assert.All(c0.Pasos.Where(p => p.Canal == Domain.Canal.Email), p => Assert.Contains("incluido el <b>módulo de gimnasio", p.Plantilla.Cuerpo));
+        foreach (var (rubro, modulo) in new[] { ("Inmobiliarias", "módulo de inmobiliaria"), ("Condominios", "módulo de condominios"), ("Estaciones de servicio", "módulo de surtidores") })
         {
             var c = await db.Campanas.Include(x => x.Pasos).ThenInclude(p => p.Plantilla).FirstAsync(x => x.Nombre == $"Sistema TIBolivia: prueba gratis ({rubro})");
-            Assert.All(c.Pasos.Where(p => p.Canal == Domain.Canal.Email), p => Assert.Contains("incluido el <b>" + modulo, p.Plantilla.Cuerpo));
-            Assert.All(c.Pasos.Where(p => p.Canal == Domain.Canal.Email), p => Assert.DoesNotContain(modulo + "</b> es aparte", p.Plantilla.Cuerpo));
+            Assert.All(c.Pasos.Where(p => p.Canal == Domain.Canal.Email), p => Assert.Contains(modulo + "</b> se suma a su plan", p.Plantilla.Cuerpo));
+            Assert.All(c.Pasos, p => Assert.DoesNotContain("incluido", p.Plantilla.Cuerpo, StringComparison.OrdinalIgnoreCase));
         }
         var farmacias = await db.Plantillas.FirstAsync(p => p.Nombre == "CRM Farmacias 1 · Prueba gratis");
         Assert.DoesNotContain("módulo de", farmacias.Cuerpo.Replace("módulo aparte", ""));

@@ -28,6 +28,9 @@ public static partial class PaqueteCampanas
     /// campaña del Sistema lo diga. Desde el 13/12/2026 tampoco se nombra el alcohol en nada público (regla de Waldo, después de que
     /// TikTok bloqueara la cuenta): el sitio ya sacó las licorerías y las campañas no pueden volver a traerlas.
     /// </summary>
+    /// <summary>Módulos que no vienen con el plan aunque sean el rubro de la empresa (planes del 14/12/2026).</summary>
+    public static readonly string[] ModulosQueSeSuman = ["inmobiliaria", "condominios", "transporte", "surtidores"];
+
     public static readonly string[] ProhibidoEnCampanas =
         ["US$", "USD", "15 días", "15/12", "factura sin internet", "facturas sin internet", "facturar sin internet", "certificad", "la IA carga", "inteligencia artificial carga",
          "licor", "six pack", "cerveza", "alcohol"];
@@ -111,15 +114,17 @@ public static partial class PaqueteCampanas
                 "Turnos de playeros cuadrados y tanques bajo control",
                 ["<b>Venta en playa</b> con placa y turnos del playero con lectura de totalizadores y arqueo.",
                  "<b>Tanques</b>, cisternas y varillaje, y precios con historial.",
-                 "<b>Flotas con crédito</b>, cupos y vales. No emite todavía la factura de combustible."], "estaciones de servicio"),
+                 "<b>Flotas con crédito</b>, cupos y vales. No emite todavía la factura de combustible."], "surtidores"),
         ];
 
         foreach (var r in rubros)
         {
             var lista = string.Join("\n", r.Puntos.Select(p => $"  <li>{p}</li>"));
-            // Desde el 10/12/2026 el escalón trae incluido el módulo del rubro (PLANES.md de tibolivia-skills): se dice que viene incluido,
-            // sin precio. No se dice que todo es gratis para siempre, porque lo que pasa de lo incluido (unidades, mangueras) se cobra.
-            var modulo = r.Modulo is null ? "" : $"<p>El sistema ya trae incluido el <b>módulo de {r.Modulo}</b>: no se contrata aparte.</p>";
+            // Desde el 14/12/2026 el plan trae el módulo del rubro, salvo condominios, inmobiliaria, transporte y surtidores, que se suman
+            // aparte aunque sean el rubro de la empresa. El precio no va: este repositorio es público y los planes se ven en el sistema.
+            var modulo = r.Modulo is null ? ""
+                : ModulosQueSeSuman.Contains(r.Modulo) ? $"<p>El <b>módulo de {r.Modulo}</b> se suma a su plan.</p>"
+                : $"<p>El sistema ya trae incluido el <b>módulo de {r.Modulo}</b>: no se contrata aparte.</p>";
             await CampanaAsync(db, $"Sistema TIBolivia: prueba gratis ({r.Clave})",
                 $"Para {r.Para}. Correo con el enlace al registro gratis del CRM, seguimiento a los 4 días y llamada (tarea) a los 3 siguientes.",
                 sistema,

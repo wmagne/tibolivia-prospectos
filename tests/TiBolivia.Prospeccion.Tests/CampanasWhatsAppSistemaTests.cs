@@ -7,7 +7,8 @@ namespace TiBolivia.Prospeccion.Tests;
 
 public class CampanasWhatsAppSistemaTests
 {
-    private static readonly string[] ConModuloIncluido = ["Gimnasios", "Condominios", "Estaciones de servicio"];
+    private static readonly string[] ConModuloIncluido = ["Gimnasios"];
+    private static readonly string[] ConModuloQueSeSuma = ["Condominios", "Estaciones de servicio"];
 
     private static async Task<List<Campana>> CampanasAsync()
     {
@@ -77,6 +78,12 @@ public class CampanasWhatsAppSistemaTests
         {
             Assert.Contains(c.Pasos, p => p.Plantilla.Cuerpo.Contains("incluido el módulo de"));
             Assert.All(c.Pasos, p => Assert.DoesNotContain("es aparte", p.Plantilla.Cuerpo));
+        }
+        // Desde el 14/12/2026 condominios y surtidores se suman al plan aunque sean el rubro: prometerlos incluidos es prometer algo que se cobra.
+        foreach (var c in campanas.Where(c => ConModuloQueSeSuma.Any(m => c.Nombre.Contains(m))))
+        {
+            Assert.Contains(c.Pasos, p => p.Plantilla.Cuerpo.Contains("se suma a su plan"));
+            Assert.All(c.Pasos, p => Assert.DoesNotContain("incluido", p.Plantilla.Cuerpo, StringComparison.OrdinalIgnoreCase));
         }
         var planillas = campanas.Single(c => c.Nombre.Contains("Seguridad y limpieza"));
         Assert.Contains(planillas.Pasos, p => p.Plantilla.Cuerpo.Contains("recursos humanos es aparte"));
