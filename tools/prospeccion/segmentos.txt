@@ -13,11 +13,11 @@
 # agotado 2026-12-06 (6 nuevas; servicios.lostiempos.com no abre desde la sesión): Cochabamba — clínicas, consultorios, odontológicas, laboratorios, estética
 # agotado 2026-11-29 (última pasada: 10 nuevas; los directorios abiertos ya no traen más): Santa Cruz — gimnasios, academias, institutos, centros de idiomas, guarderías, colegios privados
 # agotado 2026-12-10 (última pasada: 6 nuevas; amarillas.bo y boliviaentusmanos ya recorridos): La Paz y Cochabamba — gimnasios, academias, institutos, centros de idiomas, colegios privados
-Santa Cruz — distribuidoras e importadoras (alimentos, bebidas, limpieza, ferretería, repuestos)
+# agotado 2026-12-15 (última pasada: 12 nuevas; amarillas.bo y boliviaentusmanos ya cargados): Santa Cruz — distribuidoras e importadoras (alimentos, bebidas, limpieza, ferretería, repuestos)
 # agotado 2026-12-06 (11 nuevas; amarillas.bo y boliviaentusmanos ya cargados): La Paz y El Alto — distribuidoras, importadoras e industrias medianas
 # agotado 2026-12-07 (2 nuevas; más del 95 % ya cargado, icam.bo no abre): Cochabamba — distribuidoras, importadoras e industrias medianas
 # agotado 2026-12-11 (última pasada: 14 nuevas; amarillas.bo y boliviaentusmanos ya recorridos): Santa Cruz — transporte de carga, logística, almacenes, agencias aduaneras
-Bolivia — transporte interdepartamental, encomiendas y carga (todas las ciudades)
+# agotado 2026-12-15 (última pasada: 13 nuevas; ya hay más de 1.000 empresas de transporte cargadas): Bolivia — transporte interdepartamental, encomiendas y carga (todas las ciudades)
 Santa Cruz — inmobiliarias, constructoras, materiales de construcción, ferreterías grandes
 # agotado 2026-12-11 (última pasada: 6 nuevas; amarillas.bo y boliviaentusmanos ya recorridos): La Paz y Cochabamba — inmobiliarias, constructoras, materiales de construcción
 # agotado 2026-11-30 (última pasada: 8 nuevas; directorios ya cubiertos): Santa Cruz — hoteles, apart hoteles, salones de eventos, catering, agencias de viaje
@@ -79,6 +79,6 @@ Santa Cruz de la Sierra — pymes proveedoras del Estado con RUPE (constructoras
 Santa Cruz de la Sierra, Cochabamba, El Alto — fábricas e industrias pymes de alimentos, bebidas, muebles, plásticos y textiles con productos «Hecho en Bolivia» (contacto publicado)
 # agotado 2026-12-13 (última pasada: 3 nuevas; el registro de licencias de la ATT no abre desde esta red): Santa Cruz de la Sierra, La Paz, Cochabamba — empresas courier, mensajerías y agencias de encomiendas con licencia postal de la ATT (contacto publicado)
 # agotado 2026-12-13 (última pasada: 1 nueva; de las 17 de la lista de la ASFI solo 1 publica contacto): Santa Cruz de la Sierra, La Paz y Cochabamba — empresas de tecnología financiera (billeteras, pagos y préstamos en línea) y proveedores de servicios de activos virtuales en adecuación ante la ASFI (contacto publicado)
-Santa Cruz de la Sierra — estudios contables y contadores independientes que preparan estados financieros de pymes (contacto publicado)
-El Alto, Oruro y Cochabamba — empresas y cooperativas de transporte de carga internacional e interdepartamental y operadoras logísticas (contacto publicado)
+# agotado 2026-12-15 (última pasada: 0 nuevas; ya hay unos 257 estudios cargados): Santa Cruz de la Sierra — estudios contables y contadores independientes que preparan estados financieros de pymes (contacto publicado)
+# agotado 2026-12-15 (última pasada: 6 nuevas; los directorios abiertos ya están cargados): El Alto, Oruro y Cochabamba — empresas y cooperativas de transporte de carga internacional e interdepartamental y operadoras logísticas (contacto publicado)
 Santa Cruz de la Sierra, Cochabamba, La Paz — agentes y corredores inmobiliarios independientes y oficinas de alquiler y venta de inmuebles (contacto publicado)
