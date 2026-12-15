@@ -9,6 +9,9 @@ namespace TiBolivia.Prospeccion.Data;
 /// Cada correo lleva a la página del producto, donde el asistente con IA del sitio atiende las 24 horas y avisa a
 /// gerencia de cada interesado: así el primer contacto lo cierra el agente del sitio y el comercial recibe al cliente listo.
 /// Las reglas de inscripción están en appsettings.json (Campanas:OtrasAutoInscripciones).
+/// Los precios del Facturador (Bs 79, 149, 299 y 499) son los públicos del sitio y salen de la lista oficial de precios
+/// de TIBolivia, versión 15/12/2026 (2). Esa lista la mantiene solo la sesión coordinadora del CRM. Con cada aviso
+/// «Precios nuevos» se comparan con la lista y se corrigen aquí; no se cambian por otra vía.
 /// </summary>
 public static partial class PaqueteCampanas
 {
