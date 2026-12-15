@@ -25,6 +25,8 @@ public class CampanasCrmTests
             Assert.All(correos, cuerpo => Assert.DoesNotContain("{Url", cuerpo));
             // Desde el 09/12 el sistema es GRATIS y en lo público no va ningún precio, ni la promoción ni la prueba de 15 días.
             Assert.All(correos, cuerpo => Assert.Contains("GRATIS", cuerpo));
+            // Desde el 14/12 el sitio dice GRATIS* con la nota: el correo tiene que decir lo mismo que la página a la que lleva.
+            Assert.All(correos, cuerpo => Assert.Contains("TIBolivia se reserva el derecho de definir el tiempo del período gratis", cuerpo));
             foreach (var x in PaqueteCampanas.ProhibidoEnCampanas)
                 Assert.All(c.Pasos, p => Assert.DoesNotContain(x, p.Plantilla.Cuerpo + " " + p.Plantilla.Asunto, StringComparison.OrdinalIgnoreCase));
         }

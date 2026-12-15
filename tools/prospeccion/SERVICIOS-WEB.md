@@ -6,7 +6,7 @@ en `src/TiBolivia.Prospeccion/Data/PaqueteCampanasWeb.cs` (correo con enlace a s
 seguimiento y llamada) y su regla en `appsettings.json` (`Campanas:OtrasAutoInscripciones`, antes de las reglas
 generales), se agrega la fila aquí y se avisa en el informe del día.
 
-Revisado por última vez: 2026-12-14 (commit 88b5321 del sitio: sin productos ni precios nuevos. Lo nuevo es la sección «Tutoriales» con videos de 1 minuto por negocio (farmacia, tienda, ferretería y restaurante) y que el sitio sacó las licorerías de todo lo público el 13/12, por la regla de Waldo de no nombrar el alcohol. Las campañas del Sistema y de delivery dejaron de nombrar licorerías y «six pack», y esas palabras quedan prohibidas en las campañas del Sistema. Los precios internos no se escriben aquí: este repositorio es público.)
+Revisado por última vez: 2026-12-15 (commit 2d6fa83 del sitio: sin productos nuevos. El sitio dejó el tope y ahora dice «Empiezas GRATIS*» con la nota «TIBolivia se reserva el derecho de definir el tiempo del período gratis», y que el cobro con QR no tiene costo en el plan gratis; también enlaza los tutoriales desde la portada. Las campañas del Sistema dicen ahora lo mismo, con la nota al pie de cada correo, y «QR también» queda prohibido. Los precios internos no se escriben aquí: este repositorio es público.)
 
 | Producto en el sitio | Página | Campaña en el sistema | A quién se inscribe (regla) |
 | --- | --- | --- | --- |

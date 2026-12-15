@@ -6,7 +6,8 @@ namespace TiBolivia.Prospeccion.Data;
 /// Campañas del Sistema TIBolivia (el CRM, crm.tibolivia.com), lanzado el 05/12/2026: la empresa se registra sola en
 /// sistema.tibolivia.com/registro. Por eso el correo no pide una demo: lleva directo al registro, que es donde se cierra sin depender
 /// de que alguien llame. Una campaña por rubro del CRM, con lo que ese rubro trae de propio; la llamada queda como tarea manual.
-/// Oferta desde el 09/12/2026 (docs/campana/PARA_LA_CAMPANA_09-12-2026.md del CRM): el sistema es GRATIS y el cobro con QR también.
+/// Oferta desde el 09/12/2026 (docs/campana/PARA_LA_CAMPANA_09-12-2026.md del CRM), con los planes del 14/12/2026: el sistema empieza
+/// GRATIS* (TIBolivia define el tiempo del período gratis) y el cobro con QR no tiene costo solo en el plan gratis, como dice tibolivia.com.
 /// En lo público solo se dice «GRATIS»: ni el tope, ni los escalones, ni precios en dólares, ni la promoción ni la prueba de 15 días,
 /// que ya no existen. Solo virtudes, sin nombrar a otros sistemas. Todavía NO se dice que la IA carga productos ni «empresa
 /// certificada». La venta sin internet se anuncia desde el 09/12 (la publicó el CRM), pero sin prometer facturas sin internet.
@@ -20,8 +21,8 @@ public static partial class PaqueteCampanas
 
     /// <summary>Lo que se dice de la oferta, igual en todos los correos. Frases que ya no se pueden decir: ver ProhibidoEnCampanas.</summary>
     public const string ParrafoGratisSistema =
-        "<b>El Sistema TIBolivia es GRATIS</b>, y el <b>cobro con QR también es gratis</b>: no le pedimos tarjeta ni tiene que instalar nada. " +
-        "Trae miles de productos ya cargados con precio de referencia, listos para vender con un clic, y le damos <b>soporte en línea por WhatsApp</b>.</p>";
+        "<b>El Sistema TIBolivia empieza GRATIS*</b> y, en el plan gratis, el <b>cobro con QR no tiene costo</b>: no le pedimos tarjeta ni tiene que instalar nada. " +
+        "Trae miles de productos ya cargados con precio de referencia, listos para vender con un clic, y le damos <b>soporte en línea por WhatsApp</b>.</p>\n<p style=\"font-size:12px;color:#666;\">*TIBolivia se reserva el derecho de definir el tiempo del período gratis.</p>";
 
     /// <summary>
     /// Lo que ya no es cierto (precios, promoción y prueba de 15 días) o todavía no se puede anunciar. Las pruebas revisan que ninguna
@@ -33,7 +34,7 @@ public static partial class PaqueteCampanas
 
     public static readonly string[] ProhibidoEnCampanas =
         ["US$", "USD", "15 días", "15/12", "factura sin internet", "facturas sin internet", "facturar sin internet", "certificad", "la IA carga", "inteligencia artificial carga",
-         "licor", "six pack", "cerveza", "alcohol"];
+         "licor", "six pack", "cerveza", "alcohol", "QR también"];
 
     /// <summary>
     /// El enlace al registro con utm_source, utm_medium y utm_campaign: el CRM los guarda con cada empresa que se registra, y así
@@ -62,7 +63,7 @@ public static partial class PaqueteCampanas
 
         var sistema = await ServicioAsync(db, "Sistema TIBolivia (CRM): prueba gratis",
             "Sistema de ventas, inventario, caja, compras y contabilidad en la nube, por rubro, con cobros QR y facturación SIAT. " +
-            "La empresa se registra sola en sistema.tibolivia.com/registro. El sistema y el cobro con QR son gratis.");
+            "La empresa se registra sola en sistema.tibolivia.com/registro. El sistema empieza gratis; en el plan gratis el cobro con QR no tiene costo.");
 
         (string Clave, string Para, string Asunto, string Titulo, string[] Puntos, string? Modulo)[] rubros =
         [
@@ -156,7 +157,7 @@ public static partial class PaqueteCampanas
                         {{BotonesContacto}}
                         """ + firma)),
                     new(3, await TareaVigenteAsync(db, $"CRM {r.Clave} 3 · Llamada (tarea)", $"Llamar a {{{{Empresa}}}} por el Sistema TIBolivia gratis",
-                        $"Guion: \"Buenos días, soy {{{{Comercial}}}} de TIBolivia. Les escribimos sobre el Sistema TIBolivia para {r.Para}, que es gratis, con cobro con QR también gratis. ¿Qué usan hoy para vender y controlar el inventario?\" " +
+                        $"Guion: \"Buenos días, soy {{{{Comercial}}}} de TIBolivia. Les escribimos sobre el Sistema TIBolivia para {r.Para}, que empieza gratis, y en el plan gratis el cobro con QR no tiene costo. ¿Qué usan hoy para vender y controlar el inventario?\" " +
                         $"Si le interesa, ayúdele a registrarse en {UrlRegistro("llamada", r.Clave)} durante la llamada.")),
                 ], activa: true);
         }

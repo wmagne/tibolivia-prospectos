@@ -22,7 +22,7 @@ public static partial class PaqueteCampanas
     {
         var sistema = await ServicioAsync(db, "Sistema TIBolivia (CRM): prueba gratis", "");
         const string saludo = "Hola, le escribe {{Comercial}} de TIBolivia, empresa boliviana de sistemas. ";
-        const string gratis = "El sistema es GRATIS y el cobro con QR también, sin tarjeta y sin instalar nada, con soporte en línea por WhatsApp. ";
+        const string gratis = "El sistema empieza GRATIS y en el plan gratis el cobro con QR no tiene costo, sin tarjeta y sin instalar nada, con soporte en línea por WhatsApp. ";
         static string registro(string clave) => "Se registra en " + UrlRegistro("whatsapp", clave) + " y si quiere lo configuramos juntos por aquí.";
         const string baja = " Si no le interesa, me avisa y no le vuelvo a escribir.";
 
