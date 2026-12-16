@@ -1,4 +1,4 @@
-using TiBolivia.Prospeccion.Domain;
+﻿using TiBolivia.Prospeccion.Domain;
 
 namespace TiBolivia.Prospeccion.Data;
 
@@ -10,7 +10,7 @@ namespace TiBolivia.Prospeccion.Data;
 /// gerencia de cada interesado: así el primer contacto lo cierra el agente del sitio y el comercial recibe al cliente listo.
 /// Las reglas de inscripción están en appsettings.json (Campanas:OtrasAutoInscripciones).
 /// Los precios del Facturador (Bs 79, 149, 299 y 499) son los públicos del sitio y salen de la lista oficial de precios
-/// de TIBolivia, versión 16/12/2026 (1). Esa lista la mantiene solo la sesión coordinadora del CRM. Con cada aviso
+/// de TIBolivia, versión 16/12/2026 (3). Esa lista la mantiene solo la sesión coordinadora del CRM. Con cada aviso
 /// «Precios nuevos» se comparan con la lista y se corrigen aquí; no se cambian por otra vía.
 /// </summary>
 public static partial class PaqueteCampanas
@@ -25,19 +25,22 @@ public static partial class PaqueteCampanas
     {
         const string firma = "<p style=\"margin-top:20px;\">Saludos cordiales,<br><b>{{Comercial}}</b> · TIBolivia<br>{{EmailComercial}} · {{TelefonoComercial}}</p>";
         const string titulo = "<h2 style=\"color:#0d47a1;font-size:22px;margin:0 0 16px;\">";
+        // Precio público de la instalación del Facturador, copiado de PLANES.md (wmagne/tibolivia-skills), versión 16/12/2026 (3).
+        // Lo cambia solo la sesión coordinadora; aquí se corrige con cada aviso «Precios nuevos».
+        const string InstalacionFacturador = "Bs 500";
         const string destacado = "<p style=\"background:#e8f1fb;border-left:4px solid #1565c0;padding:12px 16px;border-radius:4px;\">";
 
         // ---------- Facturación en línea SIAT ----------
         var facturacion = await ServicioAsync(db, "Facturación en línea SIAT (planes desde Bs 79)",
             "Facturación computarizada o electrónica en línea: CUIS/CUFD y catálogos automáticos, contingencia si el SIAT se cae, " +
-            "PDF carta o rollo, varias sucursales y API. Planes mensuales por NIT desde Bs 79 con alta incluida.");
+            "PDF carta o rollo, varias sucursales y API. Planes mensuales por NIT desde Bs 79 con el alta ante Impuestos incluida; la instalación es un pago único aparte.");
         await CampanaAsync(db, "Facturación SIAT desde Bs 79 (sitio web)",
             "Para comercios, ferreterías, librerías, distribuidoras e importadoras. Correo con planes y enlace a la página de facturación, " +
             "WhatsApp (tarea), seguimiento a los 3 días y llamada a los 5.",
             facturacion,
             [
-                new(0, await CorreoAsync(db, "Facturación web 1 · Planes desde Bs 79",
-                    "{{Empresa}}: facture en línea desde Bs 79 al mes, con el alta incluida",
+                new(0, await CorreoVigenteAsync(db, "Facturación web 1 · Planes desde Bs 79",
+                    "{{Empresa}}: facture en línea desde Bs 79 al mes, con el alta ante Impuestos incluida",
                     titulo + "Facture en segundos, aunque el SIAT se caiga</h2>" + """
                     <p>Estimados de {{Empresa}}:</p>
                     <p>Soy {{Comercial}}, de <b>TIBolivia</b>. Ofrecemos <b>facturación en línea del SIAT</b> (computarizada o electrónica) desde su computadora o celular:</p>
@@ -48,15 +51,15 @@ public static partial class PaqueteCampanas
                     </ul>
                     """ + destacado + """
                     Planes por NIT: <b>Emprendedor Bs 79</b> (300 facturas) · <b>Negocio Bs 149</b> (1.500) · <b>Empresa Bs 299</b> (5.000, electrónica y API) · <b>Ilimitado Bs 499</b>.
-                    El alta, las pruebas piloto y la capacitación están incluidas.</p>
-                    """ + BotonSitio("/facturacion/", "Ver planes y calcular el mío") + """
+                    """ + "La mensualidad incluye el alta ante Impuestos. La instalación (carga de productos, códigos del SIN, configuración y capacitación) " +
+                    "es un pago único aparte de " + InstalacionFacturador + ".</p>\n" + BotonSitio("/facturacion/", "Ver planes y calcular el mío") + """
                     <p style="font-size:14px;color:#6b7280;">En la página hay un asistente que responde sus dudas al momento, a cualquier hora.</p>
                     {{BotonesContacto}}
                     """ + firma)),
-                new(0, await TareaAsync(db, "Facturación web 2 · WhatsApp (tarea)",
+                new(0, await TareaVigenteAsync(db, "Facturación web 2 · WhatsApp (tarea)",
                     "Enviar WhatsApp a {{Empresa}} (facturación SIAT desde Bs 79)",
-                    "Buenos días, le saluda {{Comercial}} de TIBolivia. Hacemos la facturación en línea del SIAT desde Bs 79 al mes, con el alta incluida, y si el SIAT se cae usted sigue facturando. Aquí puede ver los planes: https://tibolivia.com/facturacion/ ¿Cuántas facturas emiten al mes? Le digo qué plan le conviene.")),
-                new(3, await CorreoAsync(db, "Facturación web 3 · Seguimiento",
+                    "Buenos días, le saluda {{Comercial}} de TIBolivia. Hacemos la facturación en línea del SIAT desde Bs 79 al mes, con el alta ante Impuestos incluida, y si el SIAT se cae usted sigue facturando. La instalación, con la carga de productos y la capacitación, se paga una sola vez aparte. Aquí puede ver los planes: https://tibolivia.com/facturacion/ ¿Cuántas facturas emiten al mes? Le digo qué plan le conviene.")),
+                new(3, await CorreoVigenteAsync(db, "Facturación web 3 · Seguimiento",
                     "Re: {{Empresa}}: facture en línea desde Bs 79 al mes",
                     """
                     <p>Estimados de {{Empresa}}:</p>
@@ -66,9 +69,9 @@ public static partial class PaqueteCampanas
                     <p>Si no es el momento, me lo indican y no les vuelvo a escribir.</p>
                     {{BotonesContacto}}
                     """ + firma)),
-                new(2, await TareaAsync(db, "Facturación web 4 · Llamada (tarea)",
+                new(2, await TareaVigenteAsync(db, "Facturación web 4 · Llamada (tarea)",
                     "Llamar a {{Empresa}} por facturación SIAT",
-                    "Guion: \"Buenos días, soy {{Comercial}} de TIBolivia. Les escribimos sobre la facturación en línea desde Bs 79 al mes. ¿Con quién veo el tema de facturación? Pregunte cuántas facturas emiten al mes y qué sistema usan hoy, y ofrezca el diagnóstico sin costo.\"")),
+                    "Guion: \"Buenos días, soy {{Comercial}} de TIBolivia. Les escribimos sobre la facturación en línea desde Bs 79 al mes. ¿Con quién veo el tema de facturación? Pregunte cuántas facturas emiten al mes y qué sistema usan hoy, y ofrezca el diagnóstico sin costo. Si preguntan por la instalación: es un pago único aparte de " + InstalacionFacturador + " (carga de productos, configuración y capacitación).\"")),
             ], activa: true);
 
         // ---------- Cobros con QR ----------
@@ -198,13 +201,13 @@ public static partial class PaqueteCampanas
             "Si responden, se trabajan como interesados.",
             novedades,
             [
-                new(0, await CorreoAsync(db, "Novedades 1 · Productos nuevos",
+                new(0, await CorreoVigenteAsync(db, "Novedades 1 · Productos nuevos",
                     "Novedades de TIBolivia para {{Empresa}}: facturación desde Bs 79 y cobros QR seguros",
                     titulo + "Venda, cobre y facture desde un solo lugar</h2>" + """
                     <p>Estimados de {{Empresa}}:</p>
                     <p>Hace unas semanas les escribimos desde <b>TIBolivia</b>. Desde entonces lanzamos productos que pueden empezar a usar sin un proyecto grande:</p>
                     <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 16px;">
-                      <tr><td style="padding:8px 0;border-bottom:1px solid #e3e8f0;"><b>🧾 Facturación en línea SIAT</b><br>Desde Bs 79 al mes, con el alta incluida y contingencia si el SIAT se cae.</td></tr>
+                      <tr><td style="padding:8px 0;border-bottom:1px solid #e3e8f0;"><b>🧾 Facturación en línea SIAT</b><br>Desde Bs 79 al mes, con el alta ante Impuestos incluida y contingencia si el SIAT se cae.</td></tr>
                       <tr><td style="padding:8px 0;border-bottom:1px solid #e3e8f0;"><b>📱 Cobros con QR confirmados por el banco</b><br>Se acabaron las capturas falsas: la venta se cierra cuando el banco confirma.</td></tr>
                       <tr><td style="padding:8px 0;border-bottom:1px solid #e3e8f0;"><b>🛒 Sistema de ventas e inventario</b><br>Caja, kárdex, compras, crédito y reportes, conectado a factura y QR.</td></tr>
                       <tr><td style="padding:8px 0;border-bottom:1px solid #e3e8f0;"><b>🛵 App propia de pedidos y delivery</b><br>Con su marca y el repartidor en el mapa. Precio cerrado.</td></tr>
