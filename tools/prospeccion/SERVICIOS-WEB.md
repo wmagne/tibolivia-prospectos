@@ -6,7 +6,7 @@ en `src/TiBolivia.Prospeccion/Data/PaqueteCampanasWeb.cs` (correo con enlace a s
 seguimiento y llamada) y su regla en `appsettings.json` (`Campanas:OtrasAutoInscripciones`, antes de las reglas
 generales), se agrega la fila aquí y se avisa en el informe del día.
 
-Revisado por última vez: 2026-12-15 (commit 2d6fa83 del sitio: sin productos nuevos. El sitio dejó el tope y ahora dice «Empiezas GRATIS*» con la nota «TIBolivia se reserva el derecho de definir el tiempo del período gratis», y que el cobro con QR no tiene costo en el plan gratis; también enlaza los tutoriales desde la portada. Las campañas del Sistema dicen ahora lo mismo, con la nota al pie de cada correo, y «QR también» queda prohibido. Los precios internos no se escriben aquí: este repositorio es público.)
+Revisado por última vez: 2026-12-16 (commit af56ff5 del sitio: sin productos nuevos. Solo cambió la respuesta «¿Cuánto cuesta?» de /cobros-qr/, alineada con PLANES.md: con el Sistema, el QR no tiene costo en el plan gratis y en los demás planes se suma al plan; sin montos.)
 
 | Producto en el sitio | Página | Campaña en el sistema | A quién se inscribe (regla) |
 | --- | --- | --- | --- |

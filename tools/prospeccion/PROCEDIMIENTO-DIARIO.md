@@ -23,9 +23,11 @@ Trabaje en una carpeta temporal (TMP) fuera del repositorio para los CSV interme
    "Ciudad/es — <clientes de ese rubro> (contacto publicado)" para que la búsqueda de los próximos días traiga clientes.
 4c. SERVICIOS NUEVOS: `git -C /home/user/tiboliviaweb pull` (si no está, add_repo wmagne/TIBoliviaWeb y clonarlo).
    Comparar los productos de `sitio/` y `contacto/ficha_ventas.md` con `tools/prospeccion/SERVICIOS-WEB.md`.
-   Si hay un producto o servicio nuevo (o cambió un precio), crear su campaña en `Data/PaqueteCampanasWeb.cs`
-   (activa, con enlace a su página), su regla en `appsettings.json` antes de las reglas generales, y la fila en
-   SERVICIOS-WEB.md; actualizar la fecha de revisión. Si no hay cambios, solo actualizar la fecha.
+   Si hay un producto o servicio nuevo (o cambió un precio), se prepara el borrador de su campaña para
+   `Data/PaqueteCampanasWeb.cs` (con enlace a su página) y de su regla en `appsettings.json`, y se manda a la sesión
+   coordinadora del CRM para su visto bueno ANTES de crearla (regla de coordinación del 16/12/2026). Ese día solo se
+   agrega la fila en SERVICIOS-WEB.md y se actualiza la fecha de revisión. Si no hay cambios, solo la fecha.
+   Precios: la única fuente es PLANES.md en main de wmagne/tibolivia-skills (privado); nunca escribir precios de memoria.
 5. Unir: `python3 -I tools/prospeccion/unir.py TMP/ronda TMP/unido.csv TMP/existentes.txt`
    Si salieron 0 filas, no publicar; solo avanzar estado.txt.
 6. Copiar a `src/TiBolivia.Prospeccion/Data/Listas/web-diaria-AAAA-MM-DD.csv` (el sistema la carga sola al reiniciar, una sola vez).
