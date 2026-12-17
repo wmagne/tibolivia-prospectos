@@ -303,6 +303,15 @@ if (args.Contains("--revisar-plantillas-sistema"))
             && (p.Canal != Canal.Email || (c.Contains("GRATIS") && c.Contains(PaqueteCampanas.UrlRegistroCrm)));
         Console.WriteLine($"{(bien ? "OK " : "ERR")} {p.Nombre}{(prohibido is null ? "" : $" | dice «{prohibido}»")}");
     }
+    // Facturador y Novedades: el diagnóstico no muestra sus asuntos, así que esta es la única forma de confirmar que en la base
+    // quedó el texto de la opción A (alta ante Impuestos incluida, instalación aparte). Solo lee.
+    var facturador = await db.Plantillas.Where(p => p.Nombre.StartsWith("Facturación web ") || p.Nombre.StartsWith("Novedades "))
+        .OrderBy(p => p.Nombre).ToListAsync();
+    foreach (var p in facturador)
+    {
+        var problema = PaqueteCampanas.ProblemaEnFacturador(p.Nombre, p.Asunto, p.Cuerpo);
+        Console.WriteLine($"{(problema is null ? "OK " : "ERR")} {p.Nombre}{(problema is null ? "" : $" | {problema}")}");
+    }
     var inscritos = await db.Inscripciones.CountAsync(i => i.Campana.Nombre.StartsWith("Sistema TIBolivia"));
     Console.WriteLine($"OK plantillas: {lista.Count} · inscritos en las campañas del Sistema TIBolivia: {inscritos}");
     return;

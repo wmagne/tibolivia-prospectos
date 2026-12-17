@@ -43,4 +43,18 @@ public class CampanasFacturadorTests
         Assert.Contains("alta ante Impuestos", p1.Cuerpo);
         Assert.Contains("alta ante Impuestos", p2.Cuerpo);
     }
+
+    // La revisión del servidor tiene que aprobar lo que el paquete instala y rechazar el texto viejo; si no, su OK no dice nada.
+    [Fact]
+    public async Task La_revision_del_servidor_aprueba_el_texto_nuevo_y_atrapa_el_viejo()
+    {
+        var db = new AppDbContext(new DbContextOptionsBuilder<AppDbContext>().UseInMemoryDatabase(Guid.NewGuid().ToString()).Options);
+        await PaqueteCampanas.AplicarAsync(db);
+        var plantillas = await db.Plantillas.Where(p => p.Nombre.StartsWith("Facturación web ") || p.Nombre.StartsWith("Novedades ")).ToListAsync();
+        Assert.Equal(5, plantillas.Count);
+        Assert.All(plantillas, p => Assert.Null(PaqueteCampanas.ProblemaEnFacturador(p.Nombre, p.Asunto, p.Cuerpo)));
+
+        Assert.NotNull(PaqueteCampanas.ProblemaEnFacturador("Facturación web 3 · Seguimiento", "x", "El alta, las pruebas piloto y la capacitación están incluidas."));
+        Assert.NotNull(PaqueteCampanas.ProblemaEnFacturador("Facturación web 1 · Planes desde Bs 79", "Desde Bs 79", "Planes por NIT desde Bs 79."));
+    }
 }

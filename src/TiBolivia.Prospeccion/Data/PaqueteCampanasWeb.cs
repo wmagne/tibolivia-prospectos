@@ -17,6 +17,31 @@ public static partial class PaqueteCampanas
 {
     private const string Sitio = "https://tibolivia.com";
 
+    /// <summary>
+    /// Frases del Facturador anteriores a la opción A (16/12/2026): prometían la capacitación o la instalación dentro de la
+    /// mensualidad, y hoy se cobran aparte.
+    /// </summary>
+    public static readonly string[] ProhibidoEnFacturador = ["capacitación están incluidas", "capacitación incluida", "con el alta incluida"];
+
+    /// <summary>Las plantillas que nombran la mensualidad del Facturador y por eso tienen que decir qué incluye.</summary>
+    public static readonly string[] PlantillasFacturadorConAlta =
+        ["Facturación web 1 · Planes desde Bs 79", "Facturación web 2 · WhatsApp (tarea)", "Novedades 1 · Productos nuevos"];
+
+    /// <summary>
+    /// Lo que la revisión del servidor (--revisar-plantillas-sistema) mira en cada plantilla del Facturador y de Novedades.
+    /// Existe porque el diagnóstico no muestra los asuntos de esos correos: sin esto no hay forma de saber si en la base quedó
+    /// el texto viejo. Devuelve null si está bien, o lo que falla.
+    /// </summary>
+    public static string? ProblemaEnFacturador(string nombre, string? asunto, string? cuerpo)
+    {
+        var texto = (asunto ?? "") + " " + (cuerpo ?? "");
+        var prohibido = ProhibidoEnFacturador.FirstOrDefault(x => texto.Contains(x, StringComparison.OrdinalIgnoreCase));
+        if (prohibido is not null) return $"dice «{prohibido}»";
+        if (PlantillasFacturadorConAlta.Contains(nombre) && !texto.Contains("alta ante Impuestos", StringComparison.OrdinalIgnoreCase))
+            return "no dice «alta ante Impuestos»";
+        return null;
+    }
+
     private static string BotonSitio(string ruta, string texto) =>
         $"<p style=\"margin:18px 0;\"><a href=\"{Sitio}{ruta}\" style=\"display:inline-block;background:#00a8a8;color:#ffffff;text-decoration:none;" +
         $"font-weight:bold;padding:12px 20px;border-radius:8px;\">{texto}</a></p>";
