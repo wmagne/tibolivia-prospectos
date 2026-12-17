@@ -6,7 +6,7 @@ en `src/TiBolivia.Prospeccion/Data/PaqueteCampanasWeb.cs` (correo con enlace a s
 seguimiento y llamada) y su regla en `appsettings.json` (`Campanas:OtrasAutoInscripciones`, antes de las reglas
 generales), se agrega la fila aquí y se avisa en el informe del día.
 
-Revisado por última vez: 2026-12-16 (commit af56ff5 del sitio: sin productos nuevos. Solo cambió la respuesta «¿Cuánto cuesta?» de /cobros-qr/, alineada con PLANES.md: con el Sistema, el QR no tiene costo en el plan gratis y en los demás planes se suma al plan; sin montos.)
+Revisado por última vez: 2026-12-17 (commit b0d97fa del sitio: sin productos nuevos. El Facturador quedó alineado con PLANES.md 16/12/2026 (3): alta ante Impuestos incluida e instalación aparte de Bs 500, igual que las campañas. /sistema/ suma mesas y comandas, tallas y colores y número de serie, que son funciones del Sistema y no piden campaña propia. El sitio todavía dice «Sistema TIBolivia»: se avisó a la central.)
 
 | Producto en el sitio | Página | Campaña en el sistema | A quién se inscribe (regla) |
 | --- | --- | --- | --- |
