@@ -22,7 +22,26 @@ public static partial class PaqueteCampanas
     /// <summary>Lo que se dice de la oferta, igual en todos los correos. Frases que ya no se pueden decir: ver ProhibidoEnCampanas.</summary>
     public const string ParrafoGratisSistema =
         "<b>El Sistema TIB empieza GRATIS*</b> y, en el plan gratis, el <b>cobro con QR no tiene costo</b>: no le pedimos tarjeta ni tiene que instalar nada. " +
-        "Trae miles de productos ya cargados con precio de referencia, listos para vender con un clic, y le damos <b>soporte en línea por WhatsApp</b>.</p>\n<p style=\"font-size:12px;color:#666;\">*TIBolivia se reserva el derecho de definir el tiempo del período gratis.</p>";
+        "Trae miles de productos ya cargados con precio de referencia, listos para vender con un clic, y le damos <b>soporte en línea por WhatsApp</b>.</p>\n" + NotaGratisSistema;
+
+    private const string NotaGratisSistema = "<p style=\"font-size:12px;color:#666;\">*TIBolivia se reserva el derecho de definir el tiempo del período gratis.</p>";
+
+    /// <summary>
+    /// La promoción del QR, con la frase oficial de PLANES.md (wmagne/tibolivia-skills), versión 17/12/2026 (5), tal cual: tutea
+    /// aunque el correo trate de usted, porque así la aprobó Waldo el 18/12. Es solo para planes mensuales: el plan gratis no
+    /// cambia y sigue sin plazo.
+    /// </summary>
+    public const string PromoQrMensual = "3 primeros meses de QR sin costo al suscribirte a un plan mensual";
+
+    /// <summary>Lo que va en el primer correo de cada rubro: el párrafo de GRATIS con el renglón de la promoción y su nota.</summary>
+    public const string ParrafoGratisConPromoQr =
+        "<b>El Sistema TIB empieza GRATIS*</b> y, en el plan gratis, el <b>cobro con QR no tiene costo</b>: no le pedimos tarjeta ni tiene que instalar nada. " +
+        "Trae miles de productos ya cargados con precio de referencia, listos para vender con un clic, y le damos <b>soporte en línea por WhatsApp</b>.</p>\n" +
+        "<p>Y cuando quiera pasar a un plan mensual: <b>" + PromoQrMensual + "</b>.**</p>\n" + NotaGratisSistema +
+        "\n<p style=\"font-size:12px;color:#666;\">**Para empresas nuevas, una vez por empresa. No aplica al QR externo.</p>";
+
+    /// <summary>La misma promoción en las tareas de WhatsApp y el guion de llamada, que no llevan notas al pie.</summary>
+    public const string FrasePromoQrHablada = "Y si más adelante elige un plan mensual: " + PromoQrMensual + " (para empresas nuevas, una vez por empresa).";
 
     /// <summary>
     /// Lo que ya no es cierto (precios, promoción y prueba de 15 días) o todavía no se puede anunciar. Las pruebas revisan que ninguna
@@ -140,7 +159,7 @@ public static partial class PaqueteCampanas
                           <li><b>Cobro con QR</b> del banco que se confirma solo. La <b>facturación electrónica</b> es un módulo aparte.</li>
                           <li><b>Si se corta el internet, sigue vendiendo</b>: todo se guarda y se sube solo cuando vuelve.</li>
                         </ul>
-                        """ + destacado + precios + modulo
+                        """ + destacado + ParrafoGratisConPromoQr + modulo
                         + BotonRegistro("Empezar gratis", UrlRegistro("correo", r.Clave)) + $"""
                         <p style="font-size:14px;color:#6b7280;">El registro toma unos minutos: le enviamos un código a su correo y el sistema crea su empresa.
                         Antes, si quiere, mire <a href="{UrlPaginaSistema}">cómo funciona</a> y la <a href="{UrlGuiaSistema}">guía con videos</a>.</p>
@@ -157,7 +176,7 @@ public static partial class PaqueteCampanas
                         {{BotonesContacto}}
                         """ + firma)),
                     new(3, await TareaVigenteAsync(db, $"CRM {r.Clave} 3 · Llamada (tarea)", $"Llamar a {{{{Empresa}}}} por el Sistema TIB gratis",
-                        $"Guion: \"Buenos días, soy {{{{Comercial}}}} de TIBolivia. Les escribimos sobre el Sistema TIB para {r.Para}, que empieza gratis, y en el plan gratis el cobro con QR no tiene costo. ¿Qué usan hoy para vender y controlar el inventario?\" " +
+                        $"Guion: \"Buenos días, soy {{{{Comercial}}}} de TIBolivia. Les escribimos sobre el Sistema TIB para {r.Para}, que empieza gratis, y en el plan gratis el cobro con QR no tiene costo. " + FrasePromoQrHablada + $" ¿Qué usan hoy para vender y controlar el inventario?\" " +
                         $"Si le interesa, ayúdele a registrarse en {UrlRegistro("llamada", r.Clave)} durante la llamada.")),
                 ], activa: true);
         }

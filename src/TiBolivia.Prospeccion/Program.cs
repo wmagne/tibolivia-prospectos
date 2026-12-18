@@ -312,6 +312,9 @@ if (args.Contains("--revisar-plantillas-sistema"))
         var problema = PaqueteCampanas.ProblemaEnFacturador(p.Nombre, p.Asunto, p.Cuerpo);
         Console.WriteLine($"{(problema is null ? "OK " : "ERR")} {p.Nombre}{(problema is null ? "" : $" | {problema}")}");
     }
+    // Promoción del QR (aprobada el 18/12): cuántas plantillas del Sistema la llevan, para confirmar que llegó a la base.
+    var conPromo = lista.Count(p => (p.Cuerpo ?? "").Contains(PaqueteCampanas.PromoQrMensual));
+    Console.WriteLine($"OK plantillas del Sistema con la promoción del QR: {conPromo}");
     var inscritos = await db.Inscripciones.CountAsync(i => i.Campana.Nombre.StartsWith("Sistema TIBolivia"));
     Console.WriteLine($"OK plantillas: {lista.Count} · inscritos en las campañas del Sistema TIBolivia: {inscritos}");
     return;
