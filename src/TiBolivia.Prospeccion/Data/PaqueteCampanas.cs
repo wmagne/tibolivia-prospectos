@@ -523,39 +523,49 @@ public static partial class PaqueteCampanas
                     "Guion: \"Buenos días, soy {{Comercial}} de TIBolivia. Les escribimos sobre un sistema para preparar planillas, aportes y aguinaldo de todos sus clientes. ¿Con quién puedo coordinar una demo de 15 minutos?\"")),
             ], activa: true);
 
-        var hotel = await ServicioAsync(db, "Sistema para hoteles y hostales",
-            "Sistema hotelero en la nube: registro de huéspedes con una sola carga para los reportes a Migración e Impuestos, reservas directas con confirmación por WhatsApp, cobro con QR y reportes de ocupación.");
+        // Textos aprobados por Waldo el 18/12/2026 (pedido de la sesión «Campaña WhatsApp para CRM»): GRATIS* sin plazo en vez del
+        // «piloto de 60 días», y solo lo que el rubro Hotel del CRM hace hoy (docs/HOTELES.md): todavía no hay reservas en línea,
+        // envío a Migración ni QR automático en el hotel. Las plantillas usan la versión «Vigente» para que el texto nuevo
+        // reemplace al guardado en el servidor; los nombres no cambian, así que nadie recibe de nuevo un paso que ya recibió.
+        var hotel = await ServicioAsync(db, "Sistema para hoteles y hostales", DescripcionHoteles);
+        hotel.Descripcion = DescripcionHoteles;
+        const string notaGratis = "*TIBolivia se reserva el derecho de definir el tiempo del período gratis.";
         await CampanaAsync(db, "Hoteles y hostales: sistema hotelero en la nube",
             "Para hoteles pequeños, hostales, residenciales y apart hoteles. Correo, WhatsApp (tarea), seguimiento a los 4 días y llamada a los 6.",
             hotel,
             [
-                new(0, await CorreoAsync(db, "Hoteles 1 · Presentación",
-                    "{{Empresa}}: registro de huéspedes y reservas directas en un solo sistema",
-                    titulo + "Menos papeleo en recepción, más reservas directas</h2>" + """
+                new(0, await CorreoVigenteAsync(db, "Hoteles 1 · Presentación",
+                    "{{Empresa}}: recepción, reservas y limpieza en un solo sistema",
+                    titulo + "Su hotel ordenado desde el celular</h2>" + """
                     <p>Estimados de {{Empresa}}:</p>
-                    <p>Soy {{Comercial}}, de <b>TIBolivia</b>. Tenemos un <b>sistema hotelero en la nube</b> para hoteles pequeños y hostales:</p>
+                    <p>Somos <b>TIB</b>. Con el <b>Sistema TIB</b> manejan su hotel u hostal desde el celular o la computadora:</p>
                     <ul>
-                      <li><b>Check-in con una sola carga</b> de los datos del huésped, que sirve para los reportes que piden Migración e Impuestos.</li>
-                      <li><b>Reservas directas</b> desde su web o redes, con confirmación por WhatsApp (sin pagar comisiones).</li>
-                      <li><b>Cobro con QR</b>, control de habitaciones y reportes de ocupación.</li>
+                      <li><b>Tablero de habitaciones</b>: libre, reservada, ocupada o en limpieza.</li>
+                      <li><b>Reservas con calendario</b>, precio calculado y aviso si la habitación ya está tomada.</li>
+                      <li><b>Cuenta del huésped</b> con sus consumos, adelantos y check-out.</li>
+                      <li><b>Libro de huéspedes</b>, que se descarga en Excel.</li>
+                      <li><b>Reportes de ocupación</b>.</li>
                     </ul>
-                    <p style="background:#e8f1fb;border-left:4px solid #1565c0;padding:12px 16px;border-radius:4px;">Le ofrecemos un <b>piloto gratuito de 60 días</b>. ¿Le muestro el sistema en 20 minutos?</p>
+                    """ + "<p style=\"background:#e8f1fb;border-left:4px solid #1565c0;padding:12px 16px;border-radius:4px;\">Hoy es <b>GRATIS*</b> y no pide tarjeta: " +
+                    $"<a href=\"{UrlRegistro("correo", "Hoteles")}\">sistema.tibolivia.com/registro</a></p>\n<p>¿Le mostramos el sistema en 20 minutos?</p>\n" +
+                    $"<p style=\"font-size:12px;color:#666;\">{notaGratis}</p>\n" + """
                     {{BotonesContacto}}
                     """ + firma)),
-                new(0, await TareaAsync(db, "Hoteles 2 · WhatsApp de presentación (tarea)",
+                new(0, await TareaVigenteAsync(db, "Hoteles 2 · WhatsApp de presentación (tarea)",
                     "Enviar WhatsApp a {{Empresa}} (sistema hotelero)",
-                    "Buenos días, le saluda {{Comercial}} de TIBolivia. Tenemos un sistema en la nube para hoteles y hostales: check-in con una sola carga para los reportes de Migración e Impuestos, reservas directas por WhatsApp y cobro con QR. Estamos ofreciendo un piloto gratis de 60 días. ¿Le muestro cómo funciona en 20 minutos?")),
-                new(4, await CorreoAsync(db, "Hoteles 3 · Seguimiento",
-                    "Re: {{Empresa}}: registro de huéspedes y reservas directas",
+                    "Buenos días, le escribe el equipo de TIB. Tenemos un sistema para hoteles y hostales: tablero de habitaciones, reservas, cuenta del huésped y libro de huéspedes en Excel. Hoy es GRATIS*. ¿Se lo mostramos en 20 minutos?\n" + notaGratis)),
+                new(4, await CorreoVigenteAsync(db, "Hoteles 3 · Seguimiento",
+                    "Re: {{Empresa}}: recepción, reservas y limpieza en un solo sistema",
                     """
                     <p>Estimados de {{Empresa}}:</p>
-                    <p>Les escribo para retomar mi correo sobre el piloto gratuito del sistema hotelero. En temporada alta es cuando más se nota: menos tiempo en recepción y más reservas sin comisiones.
+                    <p>Les escribo para retomar mi correo sobre el sistema para hoteles, que hoy es <b>GRATIS*</b>.
                     Si les interesa, coordinamos 20 minutos; si no es el momento, me lo indican y no les vuelvo a escribir.</p>
+                    """ + $"<p style=\"font-size:12px;color:#666;\">{notaGratis}</p>\n" + """
                     {{BotonesContacto}}
                     """ + firma)),
-                new(2, await TareaAsync(db, "Hoteles 4 · Llamada (tarea)",
+                new(2, await TareaVigenteAsync(db, "Hoteles 4 · Llamada (tarea)",
                     "Llamar a {{Empresa}} por el sistema hotelero",
-                    "Guion: \"Buenos días, soy {{Comercial}} de TIBolivia. Les escribimos sobre un sistema para el registro de huéspedes, reservas directas y cobro con QR, con 60 días de prueba gratis. ¿Con quién puedo coordinar una demo de 20 minutos?\"")),
+                    "Guion: \"Buenos días, le llamamos de TIB por un sistema para hoteles: habitaciones, reservas, cuenta del huésped y limpieza. Hoy empieza gratis; TIBolivia define el tiempo del período gratis. ¿Con quién coordino una demostración de 20 minutos?\"")),
             ], activa: true);
 
         var colegios = await ServicioAsync(db, "Cobro de pensiones con QR para colegios",
@@ -598,6 +608,10 @@ public static partial class PaqueteCampanas
         await db.Plantillas.FirstOrDefaultAsync(x => x.Nombre == nombre)
         ?? db.Plantillas.Local.FirstOrDefault(x => x.Nombre == nombre)
         ?? db.Plantillas.Add(new Plantilla { Nombre = nombre, Canal = Canal.Tarea, Asunto = titulo, Cuerpo = texto }).Entity;
+
+    /// <summary>Lo que el rubro Hotel del CRM hace hoy (docs/HOTELES.md, 18/12/2026), sin promesas que todavía no cumple.</summary>
+    public const string DescripcionHoteles =
+        "Sistema para hoteles y hostales: tablero de habitaciones, reservas con calendario, cuenta del huésped con consumos y check-out, libro de huéspedes en Excel y reportes de ocupación. Empieza GRATIS.";
 
     private static async Task<Servicio> ServicioAsync(AppDbContext db, string nombre, string descripcion)
     {
