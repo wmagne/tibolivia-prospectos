@@ -6,7 +6,7 @@ en `src/TiBolivia.Prospeccion/Data/PaqueteCampanasWeb.cs` (correo con enlace a s
 seguimiento y llamada) y su regla en `appsettings.json` (`Campanas:OtrasAutoInscripciones`, antes de las reglas
 generales), se agrega la fila aquí y se avisa en el informe del día.
 
-Revisado por última vez: 2026-12-18 (sin cambios en el sitio desde b0d97fa, revisado el 17/12: sin productos ni precios nuevos.)
+Revisado por última vez: 2026-12-19 (commit 612e68e del sitio: sin productos nuevos. Solo se agregó la promoción del QR al suscribirse a un plan mensual, que las campañas del Sistema TIB ya llevan desde el 18/12.)
 
 | Producto en el sitio | Página | Campaña en el sistema | A quién se inscribe (regla) |
 | --- | --- | --- | --- |
