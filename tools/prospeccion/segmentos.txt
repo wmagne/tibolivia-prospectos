@@ -18,7 +18,7 @@
 # agotado 2026-12-07 (2 nuevas; más del 95 % ya cargado, icam.bo no abre): Cochabamba — distribuidoras, importadoras e industrias medianas
 # agotado 2026-12-11 (última pasada: 14 nuevas; amarillas.bo y boliviaentusmanos ya recorridos): Santa Cruz — transporte de carga, logística, almacenes, agencias aduaneras
 # agotado 2026-12-15 (última pasada: 13 nuevas; ya hay más de 1.000 empresas de transporte cargadas): Bolivia — transporte interdepartamental, encomiendas y carga (todas las ciudades)
-Santa Cruz — inmobiliarias, constructoras, materiales de construcción, ferreterías grandes
+# agotado 2026-12-21 (última pasada: 7 nuevas; amarillas.bo, boliviaentusmanos.com y CADECOCRUZ ya cargados): Santa Cruz — inmobiliarias, constructoras, materiales de construcción, ferreterías grandes
 # agotado 2026-12-11 (última pasada: 6 nuevas; amarillas.bo y boliviaentusmanos ya recorridos): La Paz y Cochabamba — inmobiliarias, constructoras, materiales de construcción
 # agotado 2026-11-30 (última pasada: 8 nuevas; directorios ya cubiertos): Santa Cruz — hoteles, apart hoteles, salones de eventos, catering, agencias de viaje
 # agotado 2026-12-07 (4 nuevas; turismo.produccion.gob.bo no abre desde la sesión): La Paz, Cochabamba y Uyuni — hoteles, agencias de turismo, eventos
@@ -27,7 +27,7 @@ Santa Cruz — inmobiliarias, constructoras, materiales de construcción, ferret
 # agotado 2026-12-07 (13 nuevas; no hay lista pública de empresas de seguridad con licencia): Santa Cruz — servicios empresariales: contables, abogados, consultoras, seguridad privada, limpieza, publicidad
 # agotado 2026-12-16 (última pasada: 5 nuevas; ~700 revisadas, casi todas ya en la base): La Paz y Cochabamba — servicios empresariales: contables, consultoras, seguridad, limpieza, publicidad
 # agotado 2026-12-11 (última pasada: 2 nuevas; amarillas.bo y boliviaentusmanos ya recorridos): Montero, Warnes, Cotoca, La Guardia, Yapacaní, Camiri — comercios y agroindustria con WhatsApp publicado
-Tarija y Sucre — comercios, distribuidoras, clínicas, hoteles y colegios
+# agotado 2026-12-21 (última pasada: 8 nuevas; amarillas.bo y boliviaentusmanos.com de Tarija y Sucre recorridos enteros): Tarija y Sucre — comercios, distribuidoras, clínicas, hoteles y colegios
 # agotado 2026-12-16 (última pasada: 8 nuevas; 449 ya en la base): Oruro, Potosí, Trinidad, Riberalta, Cobija — comercios, distribuidoras, hoteles y clínicas
 # agotado 2026-12-12 (última pasada: 0 nuevas; los directorios abiertos ya están cargados): Santa Cruz — veterinarias, pet shops, agroveterinarias, viveros
 # agotado 2026-12-02 (última pasada: 13 nuevas; directorios ya cubiertos y amarillas.bo caído): Bolivia — supermercados regionales, minimarkets en cadena, panificadoras y pastelerías con sucursales
@@ -64,7 +64,7 @@ Tarija y Sucre — comercios, distribuidoras, clínicas, hoteles y colegios
 # agotado 2026-11-28 (última pasada: 7 nuevas; los directorios abiertos ya no traen más): Santa Cruz de la Sierra, El Alto, Cochabamba — talleres de conversión a gas natural vehicular (GNV) y cooperativas de micros del programa PATRIA (contacto publicado)
 # agotado 2026-11-28 (última pasada: 13 nuevas; los directorios abiertos ya no traen más): Santa Cruz de la Sierra — clínicas privadas, laboratorios clínicos y centros de imagen y diagnóstico (contacto publicado)
 # agotado 2026-12-09 (última pasada: 13 nuevas; casi todo ya cargado, sitios propios y otros directorios no abren desde la sesión): Santa Cruz de la Sierra — restaurantes, pensiones, panaderías, heladerías, catering y distribuidoras de bebidas que necesitan la autorización sanitaria del SEDES y el carnet sanitario de su personal (contacto publicado)
-Santa Cruz de la Sierra — pymes proveedoras del Estado con RUPE (constructoras chicas, distribuidoras de material de oficina, limpieza e insumos médicos, imprentas, catering, seguridad y consultoras) (contacto publicado)
+# agotado 2026-12-21 (última pasada: 21 nuevas; amarillas.bo y boliviaentusmanos.com ya cargados): Santa Cruz de la Sierra — pymes proveedoras del Estado con RUPE (constructoras chicas, distribuidoras de material de oficina, limpieza e insumos médicos, imprentas, catering, seguridad y consultoras) (contacto publicado)
 # agotado 2026-12-04 (última pasada: son entidades del Estado, que el BRIEF excluye): Santa Cruz de la Sierra, Montero, Warnes, La Guardia, Cotoca — gobiernos municipales, entidades públicas descentralizadas y colegios profesionales con ventanilla de trámites (contacto publicado)
 # agotado 2026-12-04 (última pasada: 7 nuevas): Santa Cruz de la Sierra, Montero y Warnes — farmacias independientes, cadenas de farmacias y distribuidoras o droguerías de medicamentos (contacto publicado)
 # agotado 2026-12-04 (última pasada: 1 nueva): Santa Cruz, Puerto Suárez, Puerto Quijarro, San Matías, Yacuiba — distribuidoras mayoristas que despachan a la frontera, comerciantes de frontera y transporte de carga interdepartamental (contacto publicado)
@@ -84,6 +84,7 @@ Santa Cruz de la Sierra — pymes proveedoras del Estado con RUPE (constructoras
 # agotado 2026-12-18 (última pasada: 0 nuevas; amarillas.bo y boliviaentusmanos.com ya cargados, portales inmobiliarios bloqueados por la red): Santa Cruz de la Sierra, Cochabamba, La Paz — agentes y corredores inmobiliarios independientes y oficinas de alquiler y venta de inmuebles (contacto publicado)
 # agotado 2026-12-19 (última pasada: 10 nuevas; amarillas.bo y boliviaentusmanos.com de Cochabamba ya cargados y lo que queda son fichas chilenas): Cochabamba — empresas de delivery, mensajerías en moto y restaurantes con repartidores propios (contacto publicado)
 # agotado 2026-12-18 (última pasada: 6 nuevas; las asociaciones publican el celular personal de su dirigente, que no se carga): Sucre y Monteagudo (Chuquisaca) — asociaciones de apicultores, productores y acopiadoras de miel del Chaco chuquisaqueño, como ARACH (contacto publicado)
-Santa Cruz de la Sierra — empresas privadas de recolección de residuos, recicladoras y acopiadoras de material reciclable (contacto publicado)
+# agotado 2026-12-21 (última pasada: 0 nuevas; lo publicado ya está cargado): Santa Cruz de la Sierra — empresas privadas de recolección de residuos, recicladoras y acopiadoras de material reciclable (contacto publicado)
 # agotado 2026-12-20 (última pasada: 6 nuevas; las fumigadoras de amarillas.bo y boliviaentusmanos.com ya estaban cargadas): Santa Cruz de la Sierra, Cochabamba, La Paz — empresas de fumigación y control de plagas (contacto publicado)
 Santa Cruz de la Sierra, La Paz, Cochabamba — ONG y fundaciones, y estudios contables y jurídicos que las atienden (contacto publicado)
+Santa Cruz de la Sierra, La Paz, Cochabamba — parqueos y garajes privados, estacionamientos de edificios, centros comerciales y clínicas (contacto publicado)
