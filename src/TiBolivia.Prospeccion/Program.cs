@@ -242,6 +242,39 @@ if (args.Contains("--crear-plantilla-aviso-interesado"))
 // Respuestas de empresas que nadie contestó todavía (60 días). Sin --aplicar solo cuenta; con --aplicar les responde
 // por correo, avisa por WhatsApp al comercial de las que piden demo o preguntan, y le manda por correo el resumen
 // con lo que escribió cada una. El registro del servidor es público: aquí no se imprime lo que escribieron.
+if (args.Contains("--no-contactar"))
+{
+    // Aplica las bajas de PedidosNoContactar: estado «No contactar» y baja de correo y WhatsApp, para que ninguna campaña
+    // les vuelva a escribir. Sin --aplicar solo muestra a quiénes encontraría.
+    using var scope = app.Services.CreateScope();
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    var aplicar = args.Contains("--aplicar");
+    var nombres = PedidosNoContactar.Lista.Select(x => x.Empresa.ToLower()).ToList();
+    var candidatos = await db.Prospectos.Where(p => nombres.Contains(p.Empresa.ToLower())).ToListAsync();
+    int marcados = 0, yaEstaban = 0;
+    foreach (var p in candidatos)
+    {
+        var pedido = PedidosNoContactar.Buscar(p.Empresa);
+        if (pedido is null) continue;
+        if (p.Estado == EstadoProspecto.NoContactar && p.BajaEmail && p.BajaWhatsApp)
+        { yaEstaban++; Console.WriteLine($"OK ya estaba | {p.Empresa} | {p.Id}"); continue; }
+        marcados++; Console.WriteLine($"OK marcar    | {p.Empresa} | {p.Id} | estaba {p.Estado}");
+        if (aplicar)
+        {
+            p.Estado = EstadoProspecto.NoContactar;
+            p.BajaEmail = true;
+            p.BajaWhatsApp = true;
+            p.ActualizadoEn = DateTime.UtcNow;
+            db.Interacciones.Add(new Interaccion { ProspectoId = p.Id, Tipo = TipoInteraccion.Sistema, Detalle = "No contactar: " + pedido.Motivo });
+        }
+    }
+    foreach (var faltante in PedidosNoContactar.Lista.Where(x => candidatos.All(p => PedidosNoContactar.Buscar(p.Empresa) != x)))
+        Console.WriteLine($"ERR no encontrada | {faltante.Empresa}");
+    if (aplicar) await db.SaveChangesAsync();
+    Console.WriteLine($"OK no contactar: {marcados} por marcar · {yaEstaban} ya estaban{(aplicar ? " · APLICADO" : " · ensayo, nada cambió")}");
+    return;
+}
+
 if (args.Contains("--reclasificar-interesados"))
 {
     // Los «interesados» que entraron antes de que el sistema reconociera los bots de WhatsApp (01/12/2026): saludos
