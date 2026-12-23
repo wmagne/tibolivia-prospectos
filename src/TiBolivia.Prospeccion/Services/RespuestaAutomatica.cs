@@ -41,7 +41,11 @@ public class RespuestaAutomatica(AppDbContext db, IEnviadorEmail enviador, Rende
          "en breve le responderemos", "en breve te responderemos", "en un momento le atenderemos",
          // Bots de WhatsApp que piden datos para derivar o contestan cualquier cosa (vistos el 01/12/2026).
          "no pude identificar su mensaje", "para guiarle mejor", "para guiarte mejor", "catalogo virtual", "catálogo virtual",
-         "así podremos derivarlo", "asi podremos derivarlo", "envíe su solicitud a", "envie su solicitud a"];
+         "así podremos derivarlo", "asi podremos derivarlo", "envíe su solicitud a", "envie su solicitud a",
+         // Avisos de plataformas que llegan al número o al correo (en inglés): no son una empresa respondiendo, y el que
+         // llegó el 01/12/2026 quedó como «interesado» por traer una pregunta.
+         "continue setting up your account", "steps left to get started", "verify your email address", "confirm your email address",
+         "this is an automated message", "do not reply to this email"];
 
     /// <summary>
     /// Respuestas que son un «no» aunque no lo digan con esas palabras: el botón «Ahora no» de la plantilla de WhatsApp

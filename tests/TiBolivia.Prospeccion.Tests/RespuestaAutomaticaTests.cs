@@ -135,6 +135,15 @@ public class MasSaludosTests
     public void Otros_saludos_de_negocio(string texto) => Assert.True(RespuestaAutomatica.EsContestador(texto));
 
     [Theory]
+    [InlineData("*Continue setting up your account* You have a few steps left to get started. Need help?")]
+    [InlineData("Please verify your email address to finish signing up.")]
+    public void Los_avisos_de_plataformas_no_son_interesados(string texto)
+    {
+        Assert.True(RespuestaAutomatica.EsContestador(texto));
+        Assert.Equal(IntencionRespuesta.Otro, RespuestaAutomatica.Clasificar(texto, null));
+    }
+
+    [Theory]
     [InlineData("Tienen alguna empresa con la que trabajan...?")]
     [InlineData("Hola! 😊")]
     public void Una_persona_no_es_contestador(string texto) => Assert.False(RespuestaAutomatica.EsContestador(texto));
