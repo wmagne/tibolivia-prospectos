@@ -93,3 +93,12 @@ Santa Cruz, La Paz, Cochabamba, Sucre, Tarija, Oruro, Potosí, Trinidad — ONG 
 # agotado 2026-12-24 (última pasada: 6 nuevas; unas 62 ópticas ya estaban cargadas): La Paz, Santa Cruz, Cochabamba, Tarija — ópticas y centros ópticos que venden lentes recetados, monturas y lentes de contacto (contacto publicado)
 # agotado 2026-12-24 (primera pasada: 77 nuevas, la fuente quedó recorrida entera): Santa Cruz de la Sierra, Cochabamba, La Paz y Sucre — peluquerías, salones de belleza, barberías, spa y centros de estética corporal y cosmetología (contacto publicado)
 # agotado 2026-12-24 (primera pasada: 106 metalmecánicas y 4 librerías; las demás librerías ya estaban cargadas): Bolivia — talleres metalmecánicos, tornerías, fundiciones, librerías y papelerías (contacto publicado)
+# 2026-12-25: el recorrido de los 2.971 rubros de amarillas.bo mostró que quedan miles de fichas con teléfono sin cargar (solo S.R.L., Ltda. o S.A.; las de personas no). Abrir la ficha de cada empresa para el teléfono completo.
+La Paz, Santa Cruz, Cochabamba — empresas constructoras de edificaciones (amarillas.bo, rubro construcción de edificaciones; ~990 sin cargar) (contacto publicado)
+La Paz, Santa Cruz, Cochabamba — estudios de arquitectura, ingeniería y consultoría técnica (amarillas.bo; ~650 sin cargar) (contacto publicado)
+Bolivia — empresas de obras de ingeniería civil (amarillas.bo; ~350 sin cargar) (contacto publicado)
+Bolivia — instaladoras de plomería, calefacción, aire acondicionado y sistemas eléctricos (amarillas.bo; ~320 sin cargar) (contacto publicado)
+Bolivia — agencias de viajes, imprentas y restaurantes con razón social (amarillas.bo; ~300 sin cargar) (contacto publicado)
+Bolivia — consultoras y otras actividades profesionales y técnicas, contabilidad y auditoría (amarillas.bo) (contacto publicado)
+Bolivia — hoteles y residenciales, despachantes de aduana, transporte de carga y radio móviles con razón social (amarillas.bo) (contacto publicado)
+Oruro, La Paz, Potosí — federaciones y asociaciones de criadores de llamas y alpacas de alta genética y acopiadoras de fibra de camélido (contacto publicado)
