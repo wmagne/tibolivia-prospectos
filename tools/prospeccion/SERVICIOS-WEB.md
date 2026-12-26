@@ -6,7 +6,7 @@ en `src/TiBolivia.Prospeccion/Data/PaqueteCampanasWeb.cs` (correo con enlace a s
 seguimiento y llamada) y su regla en `appsettings.json` (`Campanas:OtrasAutoInscripciones`, antes de las reglas
 generales), se agrega la fila aquí y se avisa en el informe del día.
 
-Revisado por última vez: 2026-12-25 (sin cambios en el sitio desde 612e68e.)
+Revisado por última vez: 2026-12-26 (cambió el sitio: PR #27 y #28 agregan en /w/ un enlace de WhatsApp que cuenta los clics por red y video; es medición, no un servicio nuevo, sin campaña.)
 
 | Producto en el sitio | Página | Campaña en el sistema | A quién se inscribe (regla) |
 | --- | --- | --- | --- |
