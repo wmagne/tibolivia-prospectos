@@ -6,7 +6,7 @@ en `src/TiBolivia.Prospeccion/Data/PaqueteCampanasWeb.cs` (correo con enlace a s
 seguimiento y llamada) y su regla en `appsettings.json` (`Campanas:OtrasAutoInscripciones`, antes de las reglas
 generales), se agrega la fila aquí y se avisa en el informe del día.
 
-Revisado por última vez: 2026-12-27 (cambió el sitio: PR #25 y #26 agregan los tutoriales «Cobra con QR» y «Crea un cajero» y corrigen el precio del QR externo con el recargo del 16 % con factura; ninguna campaña habla del QR externo, sin cambios en campañas.)
+Revisado por última vez: 2026-12-28 (sin cambios en el sitio desde 1330947.)
 
 | Producto en el sitio | Página | Campaña en el sistema | A quién se inscribe (regla) |
 | --- | --- | --- | --- |
