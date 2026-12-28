@@ -182,6 +182,7 @@ public static partial class PaqueteCampanas
         await ServiciosDelSitioWebAsync(db);
         await SistemaTiboliviaAsync(db);
         await SistemaPorWhatsAppAsync(db);
+        await LlamadasSistemaTibAsync(db);
         await db.SaveChangesAsync();
     }
 
@@ -376,6 +377,32 @@ public static partial class PaqueteCampanas
                 new(5, await TareaAsync(db, "Llamada 2 · Segundo intento (tarea)",
                     "Volver a llamar a {{Empresa}}",
                     "Segundo intento. Si no contestan o no hay interés, registre el resultado y cierre la tarea. Si consiguió un correo, edítelo en la ficha e inscríbala en \"Publicidad por rubro (correo)\".")),
+            ], activa: true);
+    }
+
+    public const string CampanaLlamadasSistemaTib = "Llamadas Sistema TIB (teléfono fijo)";
+
+    /// <summary>
+    /// Empresas con solo teléfono fijo de los rubros donde el Sistema TIB ya sirve (tiendas, restaurantes, farmacias,
+    /// ferreterías, hoteles, colegios, talleres, peluquerías, gimnasios). Sin esta campaña nadie las llamaba: la regla general de
+    /// llamadas deja afuera lo que reclaman las campañas específicas, y las de esos rubros son de correo o celular.
+    /// Guion revisado por la coordinadora el 27/12/2026: sin factura (es un módulo aparte y todavía no emite), la nota del
+    /// período gratis se dice siempre, y la carga gratis sale del guion al llenarse los 20 cupos o el 16/01/2027.
+    /// Funerarias e inmobiliarias quedan afuera: no hay módulo de funerarias y el de inmobiliarias no va gratis.
+    /// </summary>
+    private static async Task LlamadasSistemaTibAsync(AppDbContext db)
+    {
+        var sistema = await ServicioAsync(db, "Sistema TIBolivia (CRM): prueba gratis", "");
+        await CampanaAsync(db, CampanaLlamadasSistemaTib,
+            "Para empresas con solo teléfono fijo de rubros donde el Sistema TIB ya sirve. El objetivo es conseguir el celular o el correo del encargado, con permiso para escribirle.",
+            sistema,
+            [
+                new(0, await TareaAsync(db, "Llamada Sistema TIB 1 · Presentación (tarea)",
+                    "Llamar a {{Empresa}} (Sistema TIB gratis)",
+                    "Guion: \"Buenos días, le habla {{Comercial}} de TIBolivia, de Santa Cruz. Tenemos el Sistema TIB, un sistema de ventas que {{Empresa}} puede empezar a usar gratis: ventas, inventario y cobro con QR. TIBolivia se reserva el derecho de definir el tiempo del período gratis. Y hasta el 15 de enero, a los primeros 20 negocios que nos manden su lista, les cargamos gratis sus productos. ¿Con quién puedo hablar sobre el sistema de ventas?\" Antes de la jornada, confirme con Campaña cuántos cupos de carga gratis quedan; si no quedan, no la mencione. Si preguntan por factura: \"la facturación es un módulo aparte; le averiguo y le aviso\", sin fecha ni precio. Pida el celular (WhatsApp) o el correo del encargado, con permiso para escribirle, y anótelo en la ficha.")),
+                new(5, await TareaAsync(db, "Llamada Sistema TIB 2 · Segundo intento (tarea)",
+                    "Volver a llamar a {{Empresa}} (Sistema TIB)",
+                    "Segundo intento. Si consiguió el celular, inscríbala en \"WhatsApp por rubro (envío manual)\"; si consiguió el correo, en \"Publicidad por rubro (correo)\". Si no contestan o no hay interés, registre el resultado y cierre la tarea.")),
             ], activa: true);
     }
 
