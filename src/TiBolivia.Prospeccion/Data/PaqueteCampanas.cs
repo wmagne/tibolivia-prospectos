@@ -595,39 +595,49 @@ public static partial class PaqueteCampanas
                     "Guion: \"Buenos días, le llamamos de TIB por un sistema para hoteles: habitaciones, reservas, cuenta del huésped y limpieza. Hoy empieza gratis; TIBolivia define el tiempo del período gratis. ¿Con quién coordino una demostración de 20 minutos?\"")),
             ], activa: true);
 
-        var colegios = await ServicioAsync(db, "Cobro de pensiones con QR para colegios",
-            "Cada cuota con su QR de pago, registro automático del pago, factura electrónica, recordatorios de mora a los padres por WhatsApp y reportes para la dirección.");
+        // Texto revisado el 01/01/2027 con la coordinadora (pendiente de la orden de Waldo para instalar): el Facturador no emite la
+        // factura del sector educativo (documento sector 11), así que no se promete factura; el «piloto de 2 meses sin costo» ponía
+        // plazo al período gratis; WhatsApp es un botón que abre el mensaje escrito, no un envío solo; el recargo por mora nace
+        // apagado porque las pensiones privadas las regula el Ministerio cada año; y el QR lo paga la familia desde su banca móvil.
+        // Las plantillas usan la versión «Vigente» para reemplazar el texto guardado en el servidor; el nombre de la campaña no
+        // cambia, así que no se duplica y nadie recibe de nuevo un paso que ya recibió.
+        var colegios = await ServicioAsync(db, "Cobro de pensiones con QR para colegios", DescripcionColegios);
+        colegios.Descripcion = DescripcionColegios;
+        const string notaGratisColegios = "*TIBolivia se reserva el derecho de definir el tiempo del período gratis.";
         await CampanaAsync(db, "Colegios: cobro de pensiones con QR y factura automática",
             "Para colegios privados, institutos y academias. Correo, WhatsApp (tarea), seguimiento a los 4 días y llamada a los 6.",
             colegios,
             [
-                new(0, await CorreoAsync(db, "Colegios 1 · Presentación",
-                    "{{Empresa}}: cobro de pensiones con QR y factura automática",
+                new(0, await CorreoVigenteAsync(db, "Colegios 1 · Presentación",
+                    "{{Empresa}}: cobro de pensiones con QR y avisos de cuotas por WhatsApp",
                     titulo + "Pensiones al día, sin filas ni planillas en Excel</h2>" + """
                     <p>Estimados de {{Empresa}}:</p>
-                    <p>Soy {{Comercial}}, de <b>TIBolivia</b>. Desarrollamos un sistema para que los colegios cobren las pensiones de forma simple:</p>
+                    <p>Soy {{Comercial}}, de <b>TIBolivia</b>. Con el <b>Sistema TIB</b> el colegio lleva las pensiones de forma simple:</p>
                     <ul>
-                      <li>Cada cuota con su <b>QR de pago</b>: los padres pagan desde su banca móvil.</li>
-                      <li>El pago se registra solo y se emite la <b>factura electrónica</b>.</li>
-                      <li><b>Recordatorios por WhatsApp</b> a las familias con cuotas pendientes y reportes de mora para la dirección.</li>
+                      <li>Cada familia paga con <b>QR</b> desde su banca móvil.</li>
+                      <li>El pago queda registrado en la cuenta de cada alumno.</li>
+                      <li><b>Inscripciones y mensualidades</b>, cuotas con su vencimiento y reporte de cuotas atrasadas para la dirección.</li>
+                      <li>Avise por <b>WhatsApp</b>, con un toque, a las familias con cuotas pendientes.</li>
                     </ul>
-                    <p style="background:#e8f1fb;border-left:4px solid #1565c0;padding:12px 16px;border-radius:4px;">Le ofrecemos un <b>piloto de 2 meses sin costo</b> para empezar la gestión 2027 con el sistema funcionando.</p>
+                    """ + "<p style=\"background:#e8f1fb;border-left:4px solid #1565c0;padding:12px 16px;border-radius:4px;\">Puede empezar a usar el sistema <b>GRATIS*</b>, a tiempo para la gestión 2027.</p>\n" +
+                    $"<p style=\"font-size:12px;color:#666;\">{notaGratisColegios}</p>\n" + """
                     {{BotonesContacto}}
                     """ + firma)),
-                new(0, await TareaAsync(db, "Colegios 2 · WhatsApp de presentación (tarea)",
+                new(0, await TareaVigenteAsync(db, "Colegios 2 · WhatsApp de presentación (tarea)",
                     "Enviar WhatsApp a {{Empresa}} (cobro de pensiones con QR)",
-                    "Buenos días, le saluda {{Comercial}} de TIBolivia. Ayudamos a colegios a cobrar las pensiones con QR: el pago se registra solo, se emite la factura y las familias reciben recordatorios por WhatsApp. Ofrecemos un piloto de 2 meses sin costo antes de las inscripciones 2027. ¿Le muestro cómo funciona?")),
-                new(4, await CorreoAsync(db, "Colegios 3 · Seguimiento",
+                    "Buenos días, le saluda {{Comercial}} de TIBolivia. Ayudamos a colegios a llevar las pensiones: cada familia paga con QR desde su banca móvil, el pago queda en la cuenta del alumno y con un toque avisa por WhatsApp a las familias con cuotas pendientes. Puede empezar GRATIS*. ¿Le mostramos el sistema en 20 minutos?\n" + notaGratisColegios + "\nSi preguntan por factura: «consúltenos», sin prometerla.")),
+                new(4, await CorreoVigenteAsync(db, "Colegios 3 · Seguimiento",
                     "Re: {{Empresa}}: cobro de pensiones con QR",
                     """
                     <p>Estimados de {{Empresa}}:</p>
-                    <p>Les escribo para retomar mi correo sobre el cobro de pensiones con QR. Implementarlo antes de las inscripciones permite empezar el año con todas las familias en el sistema.
+                    <p>Les escribo para retomar mi correo sobre el cobro de pensiones con QR, que pueden empezar a usar <b>GRATIS*</b>. Tenerlo antes de las inscripciones permite empezar el año con todas las familias en el sistema.
                     Si les interesa, coordinamos 20 minutos; si no es el momento, me lo indican y no les vuelvo a escribir.</p>
+                    """ + $"<p style=\"font-size:12px;color:#666;\">{notaGratisColegios}</p>\n" + """
                     {{BotonesContacto}}
                     """ + firma)),
-                new(2, await TareaAsync(db, "Colegios 4 · Llamada (tarea)",
+                new(2, await TareaVigenteAsync(db, "Colegios 4 · Llamada (tarea)",
                     "Llamar a {{Empresa}} por el cobro de pensiones con QR",
-                    "Guion: \"Buenos días, soy {{Comercial}} de TIBolivia. Les escribimos sobre un sistema de cobro de pensiones con QR y factura automática, con 2 meses de prueba sin costo. ¿Con quién de administración puedo coordinar una reunión de 20 minutos?\"")),
+                    "Guion: \"Buenos días, soy {{Comercial}} de TIBolivia. Les escribimos sobre un sistema para llevar inscripciones y mensualidades, con cobro por QR desde la banca móvil de cada familia y avisos por WhatsApp de las cuotas pendientes. Pueden empezar gratis; TIBolivia define el tiempo del período gratis. ¿Con quién de administración puedo coordinar una reunión de 20 minutos?\" Si preguntan por factura: «consúltenos», sin prometerla.")),
             ], activa: true);
     }
 
@@ -635,6 +645,10 @@ public static partial class PaqueteCampanas
         await db.Plantillas.FirstOrDefaultAsync(x => x.Nombre == nombre)
         ?? db.Plantillas.Local.FirstOrDefault(x => x.Nombre == nombre)
         ?? db.Plantillas.Add(new Plantilla { Nombre = nombre, Canal = Canal.Tarea, Asunto = titulo, Cuerpo = texto }).Entity;
+
+    /// <summary>Lo que el sistema hace hoy para colegios (revisado con la coordinadora el 01/01/2027), sin factura electrónica.</summary>
+    public const string DescripcionColegios =
+        "Cobro de pensiones para colegios: cada familia paga con QR desde su banca móvil, el pago queda en la cuenta del alumno, inscripciones y mensualidades con vencimiento, reporte de cuotas atrasadas y aviso por WhatsApp con un toque. Empieza GRATIS.";
 
     /// <summary>Lo que el rubro Hotel del CRM hace hoy (docs/HOTELES.md, 18/12/2026), sin promesas que todavía no cumple.</summary>
     public const string DescripcionHoteles =
